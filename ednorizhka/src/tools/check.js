@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const dir = path.join(__dirname, '..', 'js');
-const order = ['art.js', 'world.js', 'art2.js', 'art3.js', 'art4.js', 'art5.js', 'art6.js', 'art7.js', 'art8.js', 'art9.js', 'art10.js', 'art11.js', 'art12.js', 'art13.js', 'art14.js', 'art15.js', 'art16.js', 'art17.js', 'art18.js', 'art19.js', 'art20.js', 'art21.js', 'art22.js', 'art23.js', 'art24.js', 'art25.js', 'art26.js', 'art27.js', 'art28.js', 'art29.js', 'art30.js', 'art31.js', 'art32.js', 'art33.js', 'art34.js', 'art35.js', 'art36.js', 'art37.js', 'art38.js', 'art39.js', 'art40.js', 'art41.js', 'art42.js', 'levels.js', 'engine.js', 'engine2.js', 'engine3.js', 'engine4.js', 'engine5.js', 'engine6.js', 'engine7.js', 'engine8.js', 'engine9.js', 'engine10.js', 'engine11.js', 'engine12.js', 'engine13.js', 'engine14.js', 'engine15.js', 'engine16.js', 'engine17.js', 'engine18.js', 'engine19.js', 'engine20.js', 'engine21.js', 'engine22.js', 'engine23.js', 'engine24.js', 'engine25.js', 'engine26.js', 'engine27.js', 'engine28.js', 'engine29.js', 'engine30.js', 'engine31.js', 'engine32.js', 'engine33.js', 'engine34.js', 'engine35.js', 'engine36.js', 'engine37.js', 'engine38.js'].filter(f => fs.existsSync(path.join(dir, f)));
+const order = ['art.js', 'world.js', 'art2.js', 'art3.js', 'art4.js', 'art5.js', 'art6.js', 'art7.js', 'art8.js', 'art9.js', 'art10.js', 'art11.js', 'art12.js', 'art13.js', 'art14.js', 'art15.js', 'art16.js', 'art17.js', 'art18.js', 'art19.js', 'art20.js', 'art21.js', 'art22.js', 'art23.js', 'art24.js', 'art25.js', 'art26.js', 'art27.js', 'art28.js', 'art29.js', 'art30.js', 'art31.js', 'art32.js', 'art33.js', 'art34.js', 'art35.js', 'art36.js', 'art37.js', 'art38.js', 'art39.js', 'art40.js', 'art41.js', 'art42.js', 'art43.js', 'levels.js', 'engine.js', 'engine2.js', 'engine3.js', 'engine4.js', 'engine5.js', 'engine6.js', 'engine7.js', 'engine8.js', 'engine9.js', 'engine10.js', 'engine11.js', 'engine12.js', 'engine13.js', 'engine14.js', 'engine15.js', 'engine16.js', 'engine17.js', 'engine18.js', 'engine19.js', 'engine20.js', 'engine21.js', 'engine22.js', 'engine23.js', 'engine24.js', 'engine25.js', 'engine26.js', 'engine27.js', 'engine28.js', 'engine29.js', 'engine30.js', 'engine31.js', 'engine32.js', 'engine33.js', 'engine34.js', 'engine35.js', 'engine36.js', 'engine37.js', 'engine38.js', 'engine39.js'].filter(f => fs.existsSync(path.join(dir, f)));
 let src = order.map(f => fs.readFileSync(path.join(dir, f), 'utf8').replace(/^'use strict';$/m, '')).join('\n');
 src += `
 var save = { profile: { name: 'Тест', body: 'white', mane: 'rainbow', acc: [], friend: 'cat', easy: true }, unlocked: 99, best: {}, bestR: {}, bestF: {}, record: 0 };
@@ -409,6 +409,15 @@ function runLevel(idx, maxT) {
       if (!P.charging) { In.shootP = true; In.shoot = true; }
       else { const pts = slingPath(s, P.charge), end = pts[pts.length - 1]; if (end.x >= s.aim * T + 12 || P.charge >= SLING_CH) { In.shoot = false; In.shootR = true; } else In.shoot = true; }
     }
+    // зибучий пісок: у піску безперервно стрибаємо вперед і тримаємо «Стрибок»
+    if (P.inSand) { In.right = true; In.left = false; In.jumpP = true; In.jump = true; }
+    else if (G.qsands && G.qsands.length && !P.onGround && P.vy < 0 && sandAt(P)) In.jump = true;
+    // піщана буря: коли попереджає чи дме — стаємо за найближчий камінь попереду й чекаємо
+    const sz44 = G.sstorms && G.sstorms.length ? stormAt(P) : null;
+    if (sz44 && !P.inSand && stormPhase(sz44) !== 'calm') {
+      if (sheltered(P)) { In.right = In.left = false; In.jumpP = false; In.jump = false; }
+      else { In.right = true; In.left = false; }
+    }
     // катапульта-терези: стаємо на сидіння, стріляємо в мішень на стовпі й летимо праворуч
     const ss = G.seesaws && G.seesaws.find(q => pcxB() > q.x * T - 4 * T && pcxB() < (q.x + 7) * T && P.y + P.h > q.gy - 40);
     if (ss && P.onGround) {
@@ -670,7 +679,24 @@ function fightBoss(idx) {
           if (danger && P.onGround && Math.abs(d) > 40) { In.jumpP = true; In.jump = true; }
         }
       }
-      if (i % 10 === 0 && B.kind !== 'pecker' && B.kind !== 'hatrabbit' && B.kind !== 'soapy' && B.kind !== 'vacuum' && B.kind !== 'gloom' && B.kind !== 'shark' && B.kind !== 'gnome' && B.kind !== 'popper' && B.kind !== 'tinknight' && B.kind !== 'comet') fire(false);
+      // Сфінкс Загадко: перестрибуємо кулі, стукаємо кубик із правильною відповіддю, а приголомшеного — по голові
+      if (B.kind === 'sphinx') {
+        In.left = In.right = false; In.jumpP = false; In.jump = false;
+        const home = G.arena.x0 + 9 * T, ball = G.bolts.find(b => b.kind === 'sball44' && !b.dead && b.x > pcx - 6 && b.x - pcx < 64 + b.r);
+        let goal = home;
+        if (B.state === 'riddle' && B.blocks) {
+          const o = B.blocks.find(o => o.n === B.q.ans); goal = o.tx * T + 12;
+          if (P.onGround && Math.abs(pcx - goal) <= 3 && !ball) { In.jumpP = true; In.jump = true; }
+        } else if (B.state === 'dizzy') {
+          goal = B.x - 29; P.dir = goal > pcx ? 1 : -1;
+          if (Math.abs(goal - pcx) < 46 && P.onGround) { In.jumpP = true; In.jump = true; }
+          if (i % 9 === 0) fire(false);
+        }
+        const gd = goal - pcx; if (Math.abs(gd) > 3) { In.right = gd > 0; In.left = gd < 0; }
+        if (ball && P.onGround) { In.jumpP = true; In.jump = true; }
+        if (!P.onGround && P.vy < 0) In.jump = true;
+      }
+      if (i % 10 === 0 && B.kind !== 'sphinx' && B.kind !== 'pecker' && B.kind !== 'hatrabbit' && B.kind !== 'soapy' && B.kind !== 'vacuum' && B.kind !== 'gloom' && B.kind !== 'shark' && B.kind !== 'gnome' && B.kind !== 'popper' && B.kind !== 'tinknight' && B.kind !== 'comet') fire(false);
       if (!P.onGround && P.vy < 0 && !(B.kind === 'comet' && B.lane === 'mid' && (B.state === 'warn' || B.state === 'pass'))) In.jump = true;
     } else if (!G.bossActive) In.right = true;
     else { if (G.gate.x > pcx) In.right = true; else In.left = true; if (waterAt(pcx, P.y + P.h / 2)) { In.jump = true; if (i % 12 === 0) In.jumpP = true; } }

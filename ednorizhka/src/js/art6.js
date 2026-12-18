@@ -483,6 +483,7 @@ function drawBolt2(c, b) {
     case 'kshield': drawKShield41(c, b); return true;
     case 'acorn43': drawAcorn43(c, b); return true;
     case 'chip43': drawChip43(c, b); return true;
+    case 'sball44': drawSBall44(c, b); return true;
   }
   return false;
 }

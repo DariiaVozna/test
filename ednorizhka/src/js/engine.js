@@ -275,6 +275,7 @@ function updatePlayer(dt) {
   if (P.hook) return hookStep(P, dt);
   if (P.dashT > 0) return dashStep(P, dt);
   if (P.sling) return slingStep(P, dt);
+  if (sandHook(P, dt)) return;
   if (P.ship) return shipStep(P, dt);
   if (P.zeroG) return zeroGStep(P, dt);
   flipCheck(P);
@@ -448,6 +449,7 @@ function updateBoss(dt) {
   if (B.kind === 'tinknight') return updateKnightBoss(dt);
   if (B.kind === 'comet') return updateCometBoss(dt);
   if (B.kind === 'pecker') return updatePeckerBoss(dt);
+  if (B.kind === 'sphinx') return updateSphinxBoss(dt);
   if (B.kind === 'wizard') return updateWizardBoss(dt);
   if (B.kind === 'medusa') return updateMedusaBoss(dt);
   if (B.kind === 'robot') return updateRobotBoss(dt);
