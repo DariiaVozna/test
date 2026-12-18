@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const dir = path.join(__dirname, '..', 'js');
-const order = ['art.js', 'world.js', 'art2.js', 'art3.js', 'art4.js', 'art5.js', 'art6.js', 'art7.js', 'art8.js', 'art9.js', 'art10.js', 'art11.js', 'art12.js', 'art13.js', 'art14.js', 'art15.js', 'art16.js', 'art17.js', 'art18.js', 'art19.js', 'art20.js', 'art21.js', 'art22.js', 'art23.js', 'art24.js', 'art25.js', 'art26.js', 'art27.js', 'art28.js', 'art29.js', 'art30.js', 'art31.js', 'art32.js', 'art33.js', 'art34.js', 'art35.js', 'art36.js', 'art37.js', 'art38.js', 'art39.js', 'art40.js', 'art41.js', 'levels.js', 'engine.js', 'engine2.js', 'engine3.js', 'engine4.js', 'engine5.js', 'engine6.js', 'engine7.js', 'engine8.js', 'engine9.js', 'engine10.js', 'engine11.js', 'engine12.js', 'engine13.js', 'engine14.js', 'engine15.js', 'engine16.js', 'engine17.js', 'engine18.js', 'engine19.js', 'engine20.js', 'engine21.js', 'engine22.js', 'engine23.js', 'engine24.js', 'engine25.js', 'engine26.js', 'engine27.js', 'engine28.js', 'engine29.js', 'engine30.js', 'engine31.js', 'engine32.js', 'engine33.js', 'engine34.js', 'engine35.js', 'engine36.js', 'engine37.js'].filter(f => fs.existsSync(path.join(dir, f)));
+const order = ['art.js', 'world.js', 'art2.js', 'art3.js', 'art4.js', 'art5.js', 'art6.js', 'art7.js', 'art8.js', 'art9.js', 'art10.js', 'art11.js', 'art12.js', 'art13.js', 'art14.js', 'art15.js', 'art16.js', 'art17.js', 'art18.js', 'art19.js', 'art20.js', 'art21.js', 'art22.js', 'art23.js', 'art24.js', 'art25.js', 'art26.js', 'art27.js', 'art28.js', 'art29.js', 'art30.js', 'art31.js', 'art32.js', 'art33.js', 'art34.js', 'art35.js', 'art36.js', 'art37.js', 'art38.js', 'art39.js', 'art40.js', 'art41.js', 'art42.js', 'levels.js', 'engine.js', 'engine2.js', 'engine3.js', 'engine4.js', 'engine5.js', 'engine6.js', 'engine7.js', 'engine8.js', 'engine9.js', 'engine10.js', 'engine11.js', 'engine12.js', 'engine13.js', 'engine14.js', 'engine15.js', 'engine16.js', 'engine17.js', 'engine18.js', 'engine19.js', 'engine20.js', 'engine21.js', 'engine22.js', 'engine23.js', 'engine24.js', 'engine25.js', 'engine26.js', 'engine27.js', 'engine28.js', 'engine29.js', 'engine30.js', 'engine31.js', 'engine32.js', 'engine33.js', 'engine34.js', 'engine35.js', 'engine36.js', 'engine37.js', 'engine38.js'].filter(f => fs.existsSync(path.join(dir, f)));
 let src = order.map(f => fs.readFileSync(path.join(dir, f), 'utf8').replace(/^'use strict';$/m, '')).join('\n');
 src += `
 var save = { profile: { name: 'Тест', body: 'white', mane: 'rainbow', acc: [], friend: 'cat', easy: true }, unlocked: 99, best: {}, bestR: {}, bestF: {}, record: 0 };
@@ -394,6 +394,21 @@ function runLevel(idx, maxT) {
       if (!onBulb && P.onGround && pcxB() < gl.x0 * T) In.right = pcxB() < gl.x0 * T - 30 || (gl.p >= 0.3 && gl.p < 1.6);
       else In.right = true;
     }
+    // «Склади слово»: стукаємо кубики зі складами в правильному порядку
+    const sy43 = G.sylls && G.sylls.find(q => !q.done && pcxB() > q.cards[0].tx * T - 80 && pcxB() < q.door * T + 12);
+    if (sy43) {
+      const sc = sy43.cards.find(c => c.s === sy43.parts[sy43.step]), sx = sc.tx * T + 12;
+      In.right = pcxB() < sx - 3; In.left = pcxB() > sx + 3; In.jumpP = false;
+      if (P.onGround && Math.abs(pcxB() - sx) <= 3 && cool <= 0) { In.jumpP = true; In.jump = true; cool = 0.5; }
+    }
+    // рогатка: підходимо, не перестрибуючи; натягуємо, поки кінець пунктиру не дійде до цілі, і відпускаємо
+    const sl43 = !P.sling && G.slings && G.slings.find(s => s.aim != null && s.cool <= 0 && pcxB() > s.x - 4 * T && pcxB() < s.x + 2 && Math.abs(P.y + P.h - s.gy) < 30);
+    if (sl43 && P.onGround) { In.jumpP = false; In.jump = false; In.right = pcxB() < sl43.x; In.left = !In.right; }
+    if (P.sling) {
+      const s = P.sling; In.left = In.right = false; In.jumpP = false; In.jump = false; In.shootP = false; In.shootR = false;
+      if (!P.charging) { In.shootP = true; In.shoot = true; }
+      else { const pts = slingPath(s, P.charge), end = pts[pts.length - 1]; if (end.x >= s.aim * T + 12 || P.charge >= SLING_CH) { In.shoot = false; In.shootR = true; } else In.shoot = true; }
+    }
     // катапульта-терези: стаємо на сидіння, стріляємо в мішень на стовпі й летимо праворуч
     const ss = G.seesaws && G.seesaws.find(q => pcxB() > q.x * T - 4 * T && pcxB() < (q.x + 7) * T && P.y + P.h > q.gy - 40);
     if (ss && P.onGround) {
@@ -448,6 +463,16 @@ function runLevel(idx, maxT) {
     if (Math.abs(P.x - lastX) < 0.2) stuck += STEP; else stuck = 0; lastX = P.x;
   }
   return { idx, name: LEVELS[idx].name, done: G.done, t: +t.toFixed(1), points: G.points, need: G.need };
+}
+// заряд рогатки, з яким політ пройде крізь дятла (симуляція тим самим кроком, що й гра; беремо середину вдалого проміжку)
+function peckCharge(s, B) {
+  const P = G.P, box = { x: B.x - 14, y: B.y - 16, w: 28, h: 32 }, ok = [];
+  for (let k = 1; k <= Math.round(SLING_CH * 60); k++) {
+    const v = slingVel(k / 60); let x = s.x - P.w / 2 + 4, y = s.gy - 24 - P.h, vx = v.vx, vy = v.vy, hit = false;
+    for (let i = 0; i < 120 && y < VIEW_H; i++) { vy = Math.min(vy + GRAV * STEP, 620); x += vx * STEP; y += vy * STEP; if (x < box.x + box.w && x + P.w > box.x && y < box.y + box.h && y + P.h > box.y) { hit = true; break; } if (solid(tileAt(Math.floor((x + P.w / 2) / T), Math.floor((y + P.h) / T)))) break; }
+    if (hit) ok.push(k / 60);
+  }
+  return ok.length ? ok[Math.floor(ok.length / 2)] : null;
 }
 function fightBoss(idx) {
   startLevel(idx); mode = 'play';
@@ -627,7 +652,25 @@ function fightBoss(idx) {
         } else { const d = mid - pcx; if (Math.abs(d) > 30) { In.right = d > 0; In.left = d < 0; } }
         if (!P.onGround && P.vy < 0 && B.lane !== 'mid') In.jump = true;
       }
-      if (i % 10 === 0 && B.kind !== 'hatrabbit' && B.kind !== 'soapy' && B.kind !== 'vacuum' && B.kind !== 'gloom' && B.kind !== 'shark' && B.kind !== 'gnome' && B.kind !== 'popper' && B.kind !== 'tinknight' && B.kind !== 'comet') fire(false);
+      // Дятел Тук-Тук: стаємо в рогатку, натягуємо рівно стільки, щоб політ пройшов крізь дятла, і летимо; збитого — добиваємо
+      if (B.kind === 'pecker') {
+        In.left = In.right = false; In.jumpP = false; In.jump = false;
+        const sl = G.slings.find(q => q.x > G.arena.x0);
+        if (B.state === 'dizzy' || B.state === 'fall') {
+          const d = B.x - pcx; P.dir = d > 0 ? 1 : -1;
+          if (Math.abs(d) > 26) { In.right = d > 0; In.left = d < 0; }
+          if (Math.abs(d) < 40 && P.onGround) { In.jumpP = true; In.jump = true; }
+          if (i % 9 === 0) fire(false);
+        } else if (P.sling) {
+          if (!P.charging) { if (B.state === 'peck' && B.st < 0.35) { G._pk = peckCharge(sl, B); if (G._pk != null) { In.shootP = true; In.shoot = true; } } }
+          else if (P.charge >= G._pk - 0.001) { In.shoot = false; In.shootR = true; } else In.shoot = true;
+        } else if (!P.slingFly) {
+          const d = sl.x - pcx;
+          if (Math.abs(d) > 4) { In.right = d > 0; In.left = d < 0; }
+          if (danger && P.onGround && Math.abs(d) > 40) { In.jumpP = true; In.jump = true; }
+        }
+      }
+      if (i % 10 === 0 && B.kind !== 'pecker' && B.kind !== 'hatrabbit' && B.kind !== 'soapy' && B.kind !== 'vacuum' && B.kind !== 'gloom' && B.kind !== 'shark' && B.kind !== 'gnome' && B.kind !== 'popper' && B.kind !== 'tinknight' && B.kind !== 'comet') fire(false);
       if (!P.onGround && P.vy < 0 && !(B.kind === 'comet' && B.lane === 'mid' && (B.state === 'warn' || B.state === 'pass'))) In.jump = true;
     } else if (!G.bossActive) In.right = true;
     else { if (G.gate.x > pcx) In.right = true; else In.left = true; if (waterAt(pcx, P.y + P.h / 2)) { In.jump = true; if (i % 12 === 0) In.jumpP = true; } }

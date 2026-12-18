@@ -3045,6 +3045,8 @@ function drawBolt2(c, b) {
     case 'popbomb': drawPopBomb40(c, b); return true;
     case 'confetti': drawConfetti40(c, b); return true;
     case 'kshield': drawKShield41(c, b); return true;
+    case 'acorn43': drawAcorn43(c, b); return true;
+    case 'chip43': drawChip43(c, b); return true;
   }
   return false;
 }
@@ -13262,6 +13264,245 @@ function drawCometBoss(c, B, t) {
   }
 }
 
+/* ===== Частина 43 «Літній табір»: теми й фони, рогатка з пунктиром, світлячки й баночка, «Склади слово», Дятел Тук-Тук ===== */
+const CAMP_DAY = { sky: ['#8fd8ff', '#c8eeff', '#fff6dc'], panel: '#2a4a2a', top: '#7ddc6e', topHi: '#aef09a', topLo: '#4fae4f', fill: '#b8885a', fillLo: '#a0744a', dots: ['#c89a6a', '#8a5a30', '#e0b080'], block: 'crate', ice: false, topStyle: 'grass', dotShape: 'pebble' };
+Object.assign(THEMES, {
+  campmeadow: Object.assign({}, THEMES.forest, CAMP_DAY),
+  campnight: Object.assign({}, THEMES.forest, { sky: ['#0a0c2a', '#1a1c4a', '#2c2a62'] }),
+  lakecamp: Object.assign({}, THEMES.forest, CAMP_DAY, { sky: ['#9ad8ff', '#d0f0ff', '#fff0e0'] }),
+  campfire: Object.assign({}, THEMES.forest, CAMP_DAY, { sky: ['#4a2a6a', '#c86a6a', '#ffc08a'], top: '#5aa85a', topHi: '#8ac87a', topLo: '#3a7a3a' }),
+  woodpeckeroak: Object.assign({}, THEMES.forest, CAMP_DAY, { sky: ['#a8e0ff', '#d8f2ff', '#fff8e0'] }),
+});
+
+/* ===== Фони табору ===== */
+function pine43(c, x, base, h, col) {
+  c.fillStyle = '#6a4a2a'; c.fillRect(x - 2, base - h * 0.2, 4, h * 0.2);
+  c.fillStyle = col; for (let i = 0; i < 3; i++) { const w = h * (0.34 - i * 0.08), y0 = base - h * 0.15 - i * h * 0.25; c.beginPath(); c.moveTo(x - w, y0); c.lineTo(x, y0 - h * 0.42); c.lineTo(x + w, y0); c.closePath(); c.fill(); }
+}
+function tent43(c, x, base, w, col) {
+  c.fillStyle = col; c.beginPath(); c.moveTo(x - w / 2, base); c.lineTo(x, base - w * 0.7); c.lineTo(x + w / 2, base); c.closePath(); c.fill();
+  c.fillStyle = 'rgba(0,0,0,.22)'; c.beginPath(); c.moveTo(x, base); c.lineTo(x, base - w * 0.7); c.lineTo(x + w / 2, base); c.closePath(); c.fill();
+  c.fillStyle = 'rgba(40,20,20,.55)'; c.beginPath(); c.moveTo(x - w * 0.12, base); c.lineTo(x, base - w * 0.4); c.lineTo(x + w * 0.12, base); c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(80,50,30,.7)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x, base - w * 0.7); c.lineTo(x, base - w * 0.8); c.stroke();
+}
+function fire43(c, x, base, t, s) {
+  c.save(); c.translate(x, base); c.scale(s, s);
+  c.fillStyle = '#7a4a2a'; c.save(); c.rotate(0.3); c.fillRect(-14, -3, 28, 5); c.restore(); c.save(); c.rotate(-0.3); c.fillRect(-14, -3, 28, 5); c.restore();
+  for (let i = 0; i < 3; i++) { const f = 1 + Math.sin(t * 10 + i * 2) * 0.15; c.fillStyle = ['#ff7a3d', '#ffb23f', '#ffe68a'][i]; c.beginPath(); c.moveTo(-9 + i * 3, -1); c.quadraticCurveTo(-8 + i * 2, -14 * f + i * 3, 0, -22 * f + i * 5); c.quadraticCurveTo(8 - i * 2, -14 * f + i * 3, 9 - i * 3, -1); c.closePath(); c.fill(); }
+  c.restore();
+}
+function bgCampMeadow(c, viewW, camX, t) {
+  for (let i = 0; i < 4; i++) { const x = wrapX(i * 260 - camX * 0.06 + t * 5, viewW + 300) - 150; puffCloud(c, x, 34 + (i % 2) * 20, 0.9, 'rgba(255,255,255,.95)'); }
+  hill(c, viewW, 176, 16, 0.008, 0.3, camX * 0.1, '#a8dca0');
+  for (let i = 0; i < 10; i++) { const x = wrapX(i * 95 - camX * 0.18, viewW + 120) - 60; pine43(c, x, 190 + (i % 3) * 5, 70 + (i % 4) * 10, '#3a8a5a'); }
+  hill(c, viewW, 200, 8, 0.016, 1.2, camX * 0.35, '#8fd67a');
+  for (let i = 0; i < 4; i++) { const x = wrapX(i * 230 + 80 - camX * 0.4, viewW + 260) - 130; tent43(c, x, 214, 46 + (i % 2) * 10, ['#ff7a5a', '#4c9cff', '#ffc23f', '#7fd06a'][i]); }
+}
+function bgCampNight(c, viewW, camX, t) {
+  nightStars40(c, viewW, camX, t, 60); moon40(c, viewW * 0.8, 44);
+  hill(c, viewW, 172, 14, 0.008, 0.6, camX * 0.1, '#1e2a4a');
+  for (let i = 0; i < 12; i++) { const x = wrapX(i * 80 - camX * 0.2, viewW + 100) - 50; pine43(c, x, 200 + (i % 3) * 6, 80 + (i % 4) * 12, '#142034'); }
+  for (let i = 0; i < 14; i++) { const R = rng(70 + i), x = wrapX(R() * 1200 - camX * 0.3, viewW + 40) - 20, y = 120 + R() * 90 + Math.sin(t * 1.5 + i) * 6, a = 0.4 + 0.5 * Math.sin(t * 3 + i * 1.7); c.fillStyle = `rgba(230,255,120,${a})`; circ(c, x, y, 1.6); c.fill(); }
+}
+function bgLakeCamp(c, viewW, camX, t) {
+  for (let i = 0; i < 4; i++) { const x = wrapX(i * 250 - camX * 0.06 + t * 4, viewW + 300) - 150; puffCloud(c, x, 30 + (i % 2) * 22, 0.9, 'rgba(255,255,255,.95)'); }
+  hill(c, viewW, 160, 20, 0.006, 0.8, camX * 0.08, '#9ac8e8');
+  for (let i = 0; i < 10; i++) { const x = wrapX(i * 110 - camX * 0.15, viewW + 140) - 70; pine43(c, x, 178, 60 + (i % 3) * 10, '#3a7a6a'); }
+  c.fillStyle = '#6ac0f0'; c.fillRect(0, 178, viewW + 1, 40);
+  c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 1.2; for (let i = 0; i < 12; i++) { const x = wrapX(i * 70 - camX * 0.3 + t * 8, viewW + 60) - 30, y = 186 + (i % 4) * 7; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 14, y); c.stroke(); }
+  const bx = wrapX(300 - camX * 0.3 + t * 6, viewW + 400) - 200; c.fillStyle = '#c98a4a'; c.beginPath(); c.moveTo(bx - 18, 190); c.lineTo(bx + 18, 190); c.lineTo(bx + 12, 197); c.lineTo(bx - 12, 197); c.closePath(); c.fill(); c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(bx, 160); c.lineTo(bx, 188); c.lineTo(bx + 16, 188); c.closePath(); c.fill();
+}
+function bgCampfire(c, viewW, camX, t) {
+  const sx = viewW * 0.3, g = c.createRadialGradient(sx, 150, 6, sx, 150, 70); g.addColorStop(0, 'rgba(255,220,150,.9)'); g.addColorStop(0.3, 'rgba(255,170,90,.5)'); g.addColorStop(1, 'rgba(255,150,90,0)'); c.fillStyle = g; circ(c, sx, 150, 70); c.fill();
+  hill(c, viewW, 168, 14, 0.008, 0.5, camX * 0.1, '#7a4a7a');
+  for (let i = 0; i < 10; i++) { const x = wrapX(i * 100 - camX * 0.2, viewW + 120) - 60; pine43(c, x, 196 + (i % 3) * 5, 74 + (i % 4) * 10, '#3a2a4a'); }
+  for (let i = 0; i < 3; i++) { const x = wrapX(i * 340 + 160 - camX * 0.4, viewW + 360) - 180; tent43(c, x - 50, 214, 44, ['#ff7a5a', '#4c9cff', '#ffc23f'][i]); fire43(c, x + 20, 212, t, 1); }
+}
+function bgOak(c, viewW, camX, t) {
+  for (let i = 0; i < 4; i++) { const x = wrapX(i * 250 - camX * 0.06 + t * 4, viewW + 300) - 150; puffCloud(c, x, 30 + (i % 2) * 22, 0.9, 'rgba(255,255,255,.95)'); }
+  hill(c, viewW, 170, 16, 0.008, 0.2, camX * 0.1, '#b0e0a0');
+  for (let i = 0; i < 6; i++) { const x = wrapX(i * 170 - camX * 0.25, viewW + 200) - 100; c.fillStyle = '#7a5a3a'; c.fillRect(x - 5, 150, 10, 64); c.fillStyle = '#5aae5a'; circ(c, x, 140, 30); c.fill(); circ(c, x - 22, 156, 20); c.fill(); circ(c, x + 22, 154, 22); c.fill(); }
+  hill(c, viewW, 206, 8, 0.02, 1, camX * 0.4, '#8fd67a');
+}
+Object.assign(BG2, { campmeadow: bgCampMeadow, campnight: bgCampNight, lakecamp: bgLakeCamp, campfire: bgCampfire, woodpeckeroak: bgOak });
+
+/* ===== Рогатка ===== */
+function drawSling43(c, s, t) {
+  const P = G.P, inS = P.sling === s, pull = inS && P.charging ? P.charge / SLING_CH : 0;
+  const x = s.x, gy = s.gy, top = gy - 46;
+  c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+  // пунктир — шлях польоту
+  if (inS && P.charging) {
+    const pts = slingPath(s, P.charge);
+    for (let i = 0; i < pts.length; i++) { const p = pts[i]; c.fillStyle = p.end ? '#ff4fa3' : `rgba(255,255,255,${0.95 - i * 0.012})`; circ(c, p.x, p.y, p.end ? 4 : 2.4); c.fill(); if (!p.end) { c.strokeStyle = 'rgba(255,79,163,.6)'; c.lineWidth = 1; c.stroke(); } }
+  }
+  // рогатина
+  c.strokeStyle = INK; c.lineWidth = 9; c.beginPath(); c.moveTo(x - 4, gy); c.lineTo(x - 4, top + 22); c.lineTo(x - 18, top); c.moveTo(x - 4, top + 22); c.lineTo(x + 10, top); c.stroke();
+  c.strokeStyle = '#a8743f'; c.lineWidth = 6; c.beginPath(); c.moveTo(x - 4, gy); c.lineTo(x - 4, top + 22); c.lineTo(x - 18, top); c.moveTo(x - 4, top + 22); c.lineTo(x + 10, top); c.stroke();
+  // гумка й шкіряна кишенька
+  const px = x + 2 - pull * 18, py = gy - 30 + pull * 6;
+  c.strokeStyle = '#ff4f7a'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(x - 18, top + 2); c.lineTo(px - 10, py); c.moveTo(x + 10, top + 2); c.lineTo(px + 6, py); c.stroke();
+  if (!inS) { c.fillStyle = '#8a5a3a'; c.strokeStyle = INK; c.lineWidth = 1.2; rr(c, px - 12, py - 4, 20, 8, 3); c.fill(); c.stroke(); }
+  c.restore();
+  if (!inS && s.cool <= 0 && Math.abs(P.x + P.w / 2 - x) < 5 * T) { c.save(); c.globalAlpha = 0.7; c.fillStyle = '#ffffff'; const ay = gy - 60 + Math.sin(t * 5) * 3; c.beginPath(); c.moveTo(x - 6, ay - 6); c.lineTo(x + 6, ay - 6); c.lineTo(x, ay + 2); c.closePath(); c.fill(); c.restore(); }
+}
+function drawSlingPouchOver43(c, P, t) {
+  if (!P.sling) return;
+  const s = P.sling, pull = P.charging ? P.charge / SLING_CH : 0, px = s.x + 2 - pull * 18, py = s.gy - 30 + pull * 6;
+  c.save(); c.fillStyle = '#8a5a3a'; c.strokeStyle = INK; c.lineWidth = 1.2; rr(c, px - 12, py - 4, 20, 8, 3); c.fill(); c.stroke();
+  // смужка сили
+  const w = 34, k = pull; c.fillStyle = 'rgba(255,255,255,.9)'; rr(c, s.x - w / 2, s.gy - 96, w, 7, 3.5); c.fill(); c.strokeStyle = INK; c.lineWidth = 1; c.stroke();
+  c.fillStyle = k > 0.95 ? '#ff4f7a' : '#7fe08a'; rr(c, s.x - w / 2 + 1, s.gy - 95, (w - 2) * k, 5, 2.5); c.fill();
+  c.restore();
+}
+
+/* ===== Світлячки й баночка ===== */
+function drawFly43(c, f, t) {
+  const a = 0.6 + 0.4 * Math.sin(t * 6 + f.ph);
+  c.save(); const g = c.createRadialGradient(f.x, f.y, 0, f.x, f.y, 12); g.addColorStop(0, `rgba(230,255,120,${a})`); g.addColorStop(1, 'rgba(230,255,120,0)'); c.fillStyle = g; circ(c, f.x, f.y, 12); c.fill();
+  c.fillStyle = '#3a3a2a'; ell(c, f.x - 2, f.y, 2.6, 1.8); c.fill(); c.fillStyle = `rgba(240,255,150,${0.8 + 0.2 * a})`; circ(c, f.x + 1.5, f.y + 0.5, 2); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.7)'; ell(c, f.x - 2, f.y - 2.6, 2.2, 1.2, Math.sin(t * 30) * 0.5); c.fill();
+  c.restore();
+}
+function drawJar43(c, P, t) {
+  if (!G.jarN) return;
+  const x = P.x + P.w / 2 - P.dir * 14, y = P.y + 14;
+  c.save(); c.lineJoin = 'round';
+  c.fillStyle = 'rgba(220,250,255,.55)'; c.strokeStyle = INK; c.lineWidth = 1; rr(c, x - 5, y - 6, 10, 12, 3); c.fill(); c.stroke();
+  c.fillStyle = '#c98a4a'; c.fillRect(x - 5, y - 8, 10, 3); c.strokeRect(x - 5, y - 8, 10, 3);
+  for (let i = 0; i < Math.min(G.jarN, 6); i++) { const a = 0.6 + 0.4 * Math.sin(t * 7 + i * 2); c.fillStyle = `rgba(230,255,120,${a})`; circ(c, x - 2.5 + (i % 3) * 2.5, y - 2 + Math.floor(i / 3) * 4, 1.3); c.fill(); }
+  c.restore();
+}
+
+/* ===== «Склади слово» ===== */
+function drawSylPic43(c, k, x, y, s, t) {
+  if (k === 'fish' || k === 'starfish' || k === 'jelly') drawSeaIcon38(c, k, x, y, s, t);
+  else if (k === 'duck' || k === 'hen') drawAnimal27(c, k, x, y + 10 * s, 1, t, 0.62 * s);
+  else if (k === 'sled' || k === 'watermelon' || k === 'snowman' || k === 'butterfly') drawSeasonIcon39(c, k, x, y, s, t);
+  else drawItem26(c, k, x, y, s, t);
+}
+function drawSyllBoard43(c, q, t) {
+  const cx = q.cards[1].tx * T + 12, y = 2 * T - 8, n = q.parts.length, w = Math.max(104, n * 34 + 52), h = 62;
+  c.save(); c.lineJoin = 'round';
+  c.strokeStyle = '#8a6a4a'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(cx - 34, y); c.lineTo(cx - 26, y - 22); c.moveTo(cx + 34, y); c.lineTo(cx + 26, y - 22); c.stroke();
+  c.fillStyle = '#3a7a4a'; c.strokeStyle = INK; c.lineWidth = 1.4; rr(c, cx - w / 2 - 4, y - 4, w + 8, h + 8, 7); c.fill(); c.stroke();
+  const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, q.done ? '#e8ffe0' : '#fffbe8'); g.addColorStop(1, q.done ? '#c8f4c0' : '#f4e8c0');
+  c.fillStyle = g; rr(c, cx - w / 2, y, w, h, 5); c.fill();
+  txt24(c, 'Склади слово', cx, y + 11, 11, '#2a5a3a', '#ffffff', 3);
+  drawSylPic43(c, q.pic, cx - w / 2 + 22, y + 38, 1.1, t);
+  const x0 = cx - w / 2 + 48;
+  for (let i = 0; i < n; i++) {
+    const x = x0 + i * 34, got = i < q.step || q.done;
+    c.fillStyle = got ? '#7fe08a' : '#ffffff'; c.strokeStyle = got ? INK : '#c8a868'; c.lineWidth = 1.2; if (!got) c.setLineDash([3, 2]);
+    rr(c, x, y + 26, 30, 22, 5); c.fill(); c.stroke(); c.setLineDash([]);
+    if (got) txt24(c, q.parts[i], x + 15, y + 38, 11, INK, '#ffffff', 0.1);
+    if (i < n - 1) { c.fillStyle = '#8a6a4a'; c.fillRect(x + 30.5, y + 36, 3, 2); }
+  }
+  c.restore();
+}
+function drawSyllCard43(c, q, card, t) {
+  const good = q.done || (q.okT > 0 && q.okTx === card.tx), bad = q.wrongT > 0 && q.wrongTx === card.tx, wob = bad ? Math.sin(q.wrongT * 40) * 3 : 0;
+  const x = card.tx * T + 12 + wob, y = card.ty * T;
+  c.save(); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 1.4;
+  c.fillStyle = good ? '#7fe08a' : bad ? '#ffb0b0' : '#fff8e0';
+  rr(c, x - 17, y - 10, 34, T + 10, 6); c.fill(); c.stroke();
+  txt24(c, card.s, x, y + T / 2 - 3, 13, INK, '#ffffff', 3);
+  if (!q.done) { c.globalAlpha = 0.4 + 0.3 * Math.sin(t * 5 + card.tx); c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(x - 4, y + T + 3); c.lineTo(x + 4, y + T + 3); c.lineTo(x, y + T + 8); c.closePath(); c.fill(); }
+  c.restore();
+}
+
+/* ===== Світ і поверх єдиноріжки ===== */
+function drawWorld42(c, t, vis) {
+  const Lg = G.extraLights;
+  if (G.slings) for (const s of G.slings) if (vis(s.x, 300)) {
+    drawSling43(c, s, t);
+    if (Lg) { Lg.push({ x: s.x, y: s.gy - 30, r: 34, a: 0.7 }); if (G.P.sling === s && G.P.charging) { const pts = slingPath(s, G.P.charge); for (let i = 0; i < pts.length; i += 2) Lg.push({ x: pts[i].x, y: pts[i].y, r: 12, a: 0.8 }); } }
+  }
+  if (G.sylls) for (const q of G.sylls) if (vis(q.cards[1].tx * T, 120)) {
+    drawSyllBoard43(c, q, t); for (const cd of q.cards) drawSyllCard43(c, q, cd, t);
+    if (Lg) { Lg.push({ x: q.cards[1].tx * T + 12, y: 2 * T + 22, r: 70, a: 0.85 }); for (const cd of q.cards) Lg.push({ x: cd.tx * T + 12, y: cd.ty * T + 6, r: 24, a: 0.75 }); }
+  }
+  if (G.flies43) for (const f of G.flies43) if (!f.got && vis(f.x)) { drawFly43(c, f, t); if (G.extraLights) G.extraLights.push({ x: f.x, y: f.y, r: 18, a: 0.8 }); }
+}
+const drawWorld41base43 = drawWorld41;
+drawWorld41 = function (c, t, vis) { drawWorld41base43(c, t, vis); drawWorld42(c, t, vis); };
+const drawOver37base43 = drawOver37;
+drawOver37 = function (c, P, t) { drawOver37base43(c, P, t); drawSlingPouchOver43(c, P, t); drawJar43(c, P, t); };
+
+/* ===== Наліпки ===== */
+const drawSticker36base43 = drawSticker36;
+drawSticker36 = function (c, k) {
+  c.strokeStyle = INK; c.lineWidth = 1.3; c.lineJoin = 'round'; c.lineCap = 'round';
+  if (k === 'sling43') {
+    c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.moveTo(0, 13); c.lineTo(0, 0); c.lineTo(-8, -11); c.moveTo(0, 0); c.lineTo(8, -11); c.stroke();
+    c.strokeStyle = '#a8743f'; c.lineWidth = 3.8; c.stroke();
+    c.strokeStyle = '#ff4f7a'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-8, -10); c.quadraticCurveTo(0, -2, 8, -10); c.stroke();
+  } else if (k === 'jar43') {
+    c.fillStyle = 'rgba(220,250,255,.7)'; rr(c, -8, -8, 16, 20, 5); c.fill(); c.stroke();
+    c.fillStyle = '#c98a4a'; c.fillRect(-8, -12, 16, 5); c.strokeRect(-8, -12, 16, 5);
+    for (const [x, y] of [[-3, -2], [3, 1], [-2, 6], [4, 7], [0, 2]]) { c.fillStyle = '#e8ff8a'; circ(c, x, y, 2); c.fill(); }
+  } else if (k === 'tent43') { tent43(c, 0, 10, 28, '#ff7a5a'); c.strokeStyle = INK; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-14, 10); c.lineTo(0, -10); c.lineTo(14, 10); c.closePath(); c.stroke(); }
+  else if (k === 'marsh43') {
+    c.strokeStyle = '#8a5a3a'; c.lineWidth = 2; c.beginPath(); c.moveTo(-12, 12); c.lineTo(4, -4); c.stroke();
+    c.fillStyle = '#fff4e8'; c.strokeStyle = INK; c.lineWidth = 1.2; rr(c, 0, -12, 11, 10, 3); c.fill(); c.stroke();
+    c.fillStyle = '#e0a060'; c.fillRect(1, -12, 9, 3);
+    fire43(c, -6, 14, 0, 0.35);
+  } else if (k === 'pecker43') { c.save(); c.scale(0.9, 0.9); drawPeckerBody43(c, 0, 'happy', 1); c.restore(); }
+  else drawSticker36base43(c, k);
+};
+
+/* ===== Дятел Тук-Тук і дуб ===== */
+function drawPeckerBody43(c, t, mood, dir) {
+  c.save(); c.scale(dir || 1, 1); c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = 1.4;
+  // хвіст і тулуб
+  c.fillStyle = '#2a2a3a'; c.beginPath(); c.moveTo(-4, 10); c.lineTo(-8, 22); c.lineTo(2, 12); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = '#2a2a3a'; ell(c, 0, 2, 10, 13); c.fill(); c.stroke();
+  c.fillStyle = '#ffffff'; ell(c, 4, 4, 5.5, 9); c.fill();
+  c.fillStyle = '#ffffff'; for (const [x, y] of [[-6, -2], [-6, 4], [-5, 10]]) { c.fillRect(x, y, 4, 2); }
+  // голова з червоною шапочкою
+  c.fillStyle = '#ffffff'; circ(c, 3, -12, 8); c.fill(); c.stroke();
+  c.fillStyle = '#e0303a'; c.beginPath(); c.arc(1, -14, 7.6, Math.PI * 1.05, Math.PI * 1.95); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = '#2a2a3a'; c.fillRect(-4, -12, 3, 6);
+  // дзьоб
+  c.fillStyle = '#ffc23f'; c.beginPath(); c.moveTo(9, -13); c.lineTo(20, -11); c.lineTo(9, -8); c.closePath(); c.fill(); c.stroke();
+  if (mood === 'dizzy') { c.lineWidth = 1; c.beginPath(); c.arc(5, -12, 2, 0, TAU * 0.8); c.stroke(); }
+  else { c.fillStyle = INK; circ(c, 5, -12, 1.6); c.fill(); c.fillStyle = '#ffffff'; circ(c, 5.6, -12.6, 0.6); c.fill(); if (mood === 'grumpy') { c.beginPath(); c.moveTo(2, -16); c.lineTo(7, -14.5); c.stroke(); } }
+  c.restore();
+}
+function drawOakTree43(c, B) {
+  const x = B.tx, gy = B.gy;
+  c.save(); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 1.5;
+  c.fillStyle = '#8a5a30'; c.beginPath(); c.moveTo(x - 16, gy); c.lineTo(x - 13, 0); c.lineTo(x + 13, 0); c.lineTo(x + 16, gy); c.closePath(); c.fill(); c.stroke();
+  c.strokeStyle = 'rgba(59,31,79,.35)'; c.lineWidth = 1; for (let y = 20; y < gy; y += 26) { c.beginPath(); c.moveTo(x - 8, y); c.quadraticCurveTo(x, y + 8, x + 6, y + 2); c.stroke(); }
+  // дупла на висотах, де сидить дятел
+  for (const r of PECK_ROWS) { c.fillStyle = '#3a2a1a'; ell(c, x - 6, r * T + 4, 4, 6); c.fill(); }
+  c.fillStyle = '#4aa84a'; c.strokeStyle = INK; c.lineWidth = 1.4; for (const [dx, dy, r] of [[-30, -6, 30], [24, -2, 28], [0, -16, 32]]) { circ(c, x + dx, dy, r); c.fill(); c.stroke(); }
+  c.restore();
+}
+function drawPeckerBoss(c, B, t) {
+  drawOakTree43(c, B);
+  const st = B.state, mood = B.dead ? 'happy' : st === 'dizzy' ? 'dizzy' : 'grumpy';
+  c.save(); c.translate(B.x, B.y); c.scale(1.2, 1.2); if (B.flash > 0) c.globalAlpha = 0.6;
+  if (st === 'peck') c.rotate(Math.sin(t * 50) > 0 ? 0.18 : 0);
+  if (st === 'dizzy') c.rotate(-1.2);
+  drawPeckerBody43(c, t, mood, st === 'dizzy' ? 1 : 1);
+  c.restore();
+  if (st === 'dizzy' && !B.dead) for (let i = 0; i < 3; i++) { const a = t * 5 + i * TAU / 3; c.save(); c.fillStyle = '#ffe14d'; c.strokeStyle = INK; c.lineWidth = 0.8; starPath(c, B.x + Math.cos(a) * 14, B.y - 22 + Math.sin(a) * 4, 4, 1.8, a); c.fill(); c.stroke(); c.restore(); }
+  if (B.dead) { c.save(); c.globalAlpha = 0.6 + 0.4 * Math.sin(t * 4); c.fillStyle = '#ff4f9a'; c.translate(B.x - 14, B.y - 26 + Math.sin(t * 2) * 4); heart21(c, 0, 0, 0.6); c.fill(); c.restore(); }
+}
+function drawAcorn43(c, b) {
+  c.save(); c.translate(b.x, b.y); c.rotate(b.t * 8); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 1.1;
+  c.fillStyle = '#c98a4a'; ell(c, 0, 2, 5, 6); c.fill(); c.stroke();
+  c.fillStyle = '#7a4a2a'; c.beginPath(); c.arc(0, -1, 5.6, Math.PI, TAU); c.closePath(); c.fill(); c.stroke(); c.fillRect(-0.8, -8, 1.6, 3);
+  c.restore();
+}
+function drawChip43(c, b) {
+  const gy = fallGround(b.x, Math.max(0, b.y)), k = clamp(1 - (gy - b.y) / 260, 0.15, 1);
+  c.save(); c.fillStyle = `rgba(60,40,30,${0.15 + k * 0.3})`; ell(c, b.x, gy - 1, 5 + k * 7, 2 + k * 1.5); c.fill();
+  c.translate(b.x, b.y); c.rotate(b.t * 6); c.fillStyle = '#e0b080'; c.strokeStyle = INK; c.lineWidth = 1; rr(c, -6, -3, 12, 6, 2); c.fill(); c.stroke();
+  c.restore();
+}
+
 /* ===== Рівні. Координати в плитках: x — стовпчик, y — рядок (0 угорі, земля з рядка 10) ===== */
 const LEVELS = [
   {
@@ -21326,6 +21567,173 @@ const LEVELS = [
       L.gate(164);
     }
   },
+  {
+    id: 'campmeadow', theme: 'campmeadow', name: 'Табірна галявина', blurb: 'Рогатка перекидає через річку, а склади стають словами', w: 200,
+    build(L) {
+      L.ground(0, 30);
+      L.sign(3, 'Літній табір! Тут живуть у наметах, а через річку перелітають із рогатки');
+      L.row(6, 9, 3);
+      L.enemy('mosquito', 12, 6);
+      L.qblock(15, 6, 'star'); L.qblock(16, 6, 'rainbow');
+      L.sling(26, 38);
+      L.river(30, 40); L.arc(30, 6, 10, 4);
+      L.ground(40, 136);
+      L.check(44);
+      L.syllq(48, 'fish', ['БА', 'РИ', 'КО'], ['РИ', 'БА'], 59);
+      L.power('magnet', 62, 8);
+      L.enemy('frog', 66, 10);
+      L.row(68, 9, 4);
+      L.sling(76, 88); L.ground(84, 96, 4); L.row(85, 3, 4); L.rainbow(90, 2); L.sticker(93, 3);
+      L.check(99);
+      L.enemy('bee', 104, 6);
+      L.qblock(108, 6, 'shield');
+      L.syllq(112, 'pear', ['ША', 'ГРУ', 'МА'], ['ГРУ', 'ША'], 123);
+      L.row(126, 9, 4);
+      L.sling(133, 150);
+      L.river(136, 147); L.arc(136, 6, 11, 4);
+      L.ground(147, 200);
+      L.check(151);
+      L.enemy('squirrel', 160, 10);
+      L.row(166, 9, 6);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'campnight', theme: 'campnight', name: 'Нічний ліс', blurb: 'Темно! Збирай світлячків — і світла стане більше', w: 200, dark: true, jar: true,
+    build(L) {
+      L.ground(0, 76);
+      L.sign(3, 'Нічний ліс! Темно, і світла зовсім мало. Лови світлячків — у баночці вони світять яскравіше');
+      L.fireflies(8, 7, 3);
+      L.row(10, 9, 3);
+      L.fireflies(18, 6, 3);
+      L.enemy('owl', 22, 3);
+      L.lantern(26);
+      L.fireflies(29, 8, 2);
+      L.ground(32, 40, 6); L.row(33, 5, 6);
+      L.fireflies(36, 3, 2);
+      L.check(43);
+      L.syllq(47, 'duck', ['КА', 'КАЧ', 'ЛА'], ['КАЧ', 'КА'], 58);
+      L.fireflies(52, 3, 2);
+      L.power('magnet', 61, 8);
+      L.enemy('moth', 64, 6);
+      L.row(64, 9, 5);
+      L.lantern(70);
+      L.sling(72, 90);
+      L.river(76, 87); L.arc(76, 6, 11, 4);
+      L.ground(87, 200);
+      L.fireflies(95, 7, 3);
+      L.check(100);
+      L.ground(106, 114, 6); L.secret(106, 7, 8, 3); L.sticker(110, 8); L.rainbow(112, 8);
+      L.fireflies(120, 6, 2);
+      L.enemy('owl', 124, 3);
+      L.syllq(128, 'sled', ['НИ', 'СИ', 'СА'], ['СА', 'НИ'], 139);
+      L.fireflies(144, 7, 3);
+      L.lantern(150);
+      L.qblock(154, 6, 'star5');
+      L.enemy('moth', 160, 6);
+      L.row(164, 9, 6);
+      L.fireflies(172, 6, 2);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'lakecamp', theme: 'lakecamp', name: 'Табірне озеро', blurb: 'Рогатка, кільця й човен з вітрилом над озером', w: 200,
+    build(L) {
+      L.ground(0, 26);
+      L.sign(3, 'Табірне озеро! Перелітай із рогатки, гойдайся на кільцях і пливи на човні');
+      L.row(6, 9, 3);
+      L.enemy('frog', 12, 10);
+      L.sling(22, 38);
+      L.river(26, 36); L.arc(26, 6, 10, 4);
+      L.ground(36, 70);
+      L.check(39);
+      L.syllq(43, 'carrot', ['КВА', 'МОР', 'КА'], ['МОР', 'КВА'], 54);
+      L.power('magnet', 57, 8);
+      L.enemy('mosquito', 61, 6);
+      L.row(62, 9, 4);
+      L.ring(72, 2); L.ring(77, 2); L.ring(82, 2); L.ring(87, 2);
+      L.row(74, 5, 2); L.row(79, 5, 2); L.row(84, 5, 2);
+      L.river(70, 91);
+      L.ground(91, 104);
+      L.check(94);
+      L.qblock(97, 6, 'star'); L.qblock(98, 6, 'shield'); L.qblock(99, 6, 'star');
+      L.ground(104, 108, 8);
+      L.sailboat(108, 122, 8);
+      L.row(111, 6, 4); L.rainbow(117, 6);
+      L.ground(122, 126, 8);
+      L.ground(126, 200);
+      L.check(128);
+      L.enemy('bee', 130, 6);
+      L.syllq(133, 'watermelon', ['ВУН', 'КА', 'ЛО'], ['КА', 'ВУН'], 144);
+      L.sling(148, 162); L.ground(158, 168, 4); L.row(159, 3, 5); L.sticker(166, 2);
+      L.enemy('frog', 174, 10);
+      L.row(178, 9, 4);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'campfire', theme: 'campfire', name: 'Табірне багаття', blurb: 'Рогатка, світлячки в сутінках і довгі слова', w: 200,
+    build(L) {
+      L.ground(0, 34);
+      L.sign(3, 'Табірне багаття! Вечоріє — злітаються світлячки. Тут і рогатка, і склади');
+      L.row(6, 9, 3);
+      L.fireflies(10, 6, 3);
+      L.syllq(14, 'milk', ['ЛО', 'МО', 'КО'], ['МО', 'ЛО', 'КО'], 25);
+      L.sling(30, 46);
+      L.river(34, 44); L.arc(34, 6, 10, 4);
+      L.ground(44, 200);
+      L.check(48);
+      L.enemy('squirrel', 54, 10);
+      L.power('magnet', 57, 8);
+      L.fireflies(60, 7, 2);
+      L.pendulum(66, 0, 9.2, 0.9, 2.4); L.row(65, 9, 3);
+      L.crumble(76, 8, 2); L.crumble(80, 7, 2); L.row(76, 6, 6);
+      L.check(87);
+      L.syllq(91, 'butterfly', ['ЛИК', 'МЕ', 'ТЕ'], ['МЕ', 'ТЕ', 'ЛИК'], 102);
+      L.enemy('moth', 105, 6);
+      L.ground(110, 118, 6); L.secret(110, 7, 8, 3); L.sticker(114, 8); L.rainbow(116, 8);
+      L.qblock(122, 6, 'shield');
+      L.sling(126, 138); L.ground(134, 146, 4); L.row(135, 3, 4); L.rainbow(140, 2);
+      L.check(149);
+      L.fireflies(154, 6, 3);
+      L.enemy('mosquito', 160, 6);
+      L.bumper(166, 9); L.cloud(168, 4, 4); L.row(168, 3, 4);
+      L.row(176, 9, 4);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'woodpeckeroak', theme: 'woodpeckeroak', name: 'Дуб Дятла', blurb: 'Битва з Дятлом Тук-Туком на старому дубі', w: 176, boss: 'pecker',
+    build(L) {
+      L.ground(0, 30);
+      L.sign(3, 'Дуб Дятла! Дятел Тук-Тук захопив старий дуб і закидає всіх жолудями');
+      L.row(6, 9, 3);
+      L.enemy('squirrel', 11, 10);
+      L.syllq(15, 'hen', ['КА', 'МА', 'КУР'], ['КУР', 'КА'], 26);
+      L.sling(27, 44);
+      L.river(30, 40); L.arc(30, 6, 10, 4);
+      L.ground(40, 176);
+      L.check(44);
+      L.power('magnet', 48, 8);
+      L.enemy('bee', 54, 6);
+      L.qblock(58, 6, 'star5'); L.qblock(59, 6, 'rainbow');
+      L.sling(66, 78); L.ground(74, 84, 4); L.row(75, 3, 4); L.sticker(81, 2);
+      L.check(88);
+      L.enemy('frog', 94, 10);
+      L.row(98, 9, 6);
+      L.check(108);
+      L.qblock(113, 6, 'shield');
+      L.sign(121, 'Дятел сидить високо на дубі й ховається за стовбуром. Злети з рогатки й збий його — пунктир покаже, куди полетиш! Збитого дятла добий стрибком і рогом');
+      L.power('candy', 126, 8);
+      L.arena(130, 168);
+      L.sling(145);
+      L.gate(164);
+    }
+  },
 ];
 
 const DECOR_UNDER = {
@@ -21420,6 +21828,11 @@ const DECOR = {
   nyrink: (R, x, y) => DECOR.winterfest(R, x, y),
   nycity: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'lampS', x, y } : r < 0.5 ? { k: 'presentS', x, y, c: ['#ff7ab8', '#7fb8ff', '#ffd23f'][Math.floor(R() * 3)] } : DECOR.winterfest(R, x, y); },
   nysquare: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'presentS', x, y, c: ['#ff7ab8', '#7fb8ff', '#ffd23f'][Math.floor(R() * 3)] } : r < 0.45 ? { k: 'lampS', x, y } : DECOR.winterfest(R, x, y); },
+  campmeadow: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'flower', x, y, c: ['#ff7ab8', '#ffd54a', '#ffffff'][Math.floor(R() * 3)] } : r < 0.45 ? { k: 'mushS', x, y } : { k: 'tuft', x, y }; },
+  campnight: (R, x, y) => { const r = R(); return r < 0.25 ? { k: 'mush', x, y } : r < 0.4 ? { k: 'firefly', x, y } : { k: 'tuft', x, y }; },
+  lakecamp: (R, x, y) => { const r = R(); return r < 0.35 ? { k: 'flower', x, y, c: ['#ffffff', '#ffd54a'][Math.floor(R() * 2)] } : { k: 'tuft', x, y }; },
+  campfire: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'mushS', x, y } : r < 0.5 ? { k: 'flower', x, y, c: '#ffd54a' } : { k: 'tuft', x, y }; },
+  woodpeckeroak: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'mushS', x, y } : r < 0.55 ? { k: 'flower', x, y, c: ['#ff7ab8', '#ffffff'][Math.floor(R() * 2)] } : { k: 'tuft', x, y }; },
   rocketpad: (R, x, y) => DECOR.moon(R, x, y),
   asteroidbelt: (R, x, y) => DECOR.space(R, x, y),
   moontown: (R, x, y) => DECOR.moon(R, x, y),
@@ -21547,7 +21960,7 @@ const DECOR = {
 function buildLevel(idx) {
   const def = LEVELS[idx], W = def.w, map = new Uint8Array(W * ROWS);
   const set = (x, y, v) => { if (x >= 0 && x < W && y >= 0 && y < ROWS) map[y * W + x] = v; };
-  const L = { def, W, map, stars: [], powers: [], enemies: [], movers: [], checks: [], signs: [], springs: [], water: [], winds: [], belts: [], beltDir: new Int8Array(W * ROWS), qContent: new Map(), portals: [], buttons: [], keys: [], hasDoors: false, gate: null, arena: null, decor: [], vines: [], launchers: [], wheels: [], beans: [], lanterns: [], rails: [], zips: [], breezes: [], storms: [], lowgravs: [], kites: [], bumpers: [], lightSets: [], flips: [], buckets: [], plates: [], boosts: [], stones: [], chicks: [], coops: [], duckSets: [], roos: [], totems: [], rings: [], dominoes: [], letterSpots: [], crystals: [], pendulums: [], soaps: [], nutWheels: [], swCannons: [], tramps: [], balls12: [], goals: [], mirrors: [], lamps: [], suns: [], swappers: [], foods: [], animals: [], padSets: [], runners: [], sleds: [], bridges19: [], planeRings: [], seahorses: [], sadClouds: [], tickles: [], mcol: new Map(), ropes: [], rockets: [], parcels: [], lockers: [], pdoors: [], fires: [], switches: [], swBlocks: [], ghosts: [], quizzes: [], words25: [], pots: [], cgates: [], shops26: [], hiders: [], fgates: [], shapes26: [], sdoors: [], candles: [], cakes: [], gifts: [], kdoors: [], planks: [], pbridges: [], babies: [], moms: [], trashes: [], bins: [], cleangates: [], seeds29: [], soils: [], hops: [], snowkits: [], seqs: [], dnBlocks: [], secrets: [], chases: [], races: [], twins: [], splates: [], sgates: [], stickers: [], wardrobes: [], gwalls: [], crates: [], bplates: [], bgates: [], owls: [], pieces: [], ptiles: [], pgates: [], carries: [], dgates: [], critters: [], clams: [], conches: [], anchors: [], icicles: [], garlands: [], starfalls: [], seesaws: [], dbridges: [], asteroids: [], zerogs: [] };
+  const L = { def, W, map, stars: [], powers: [], enemies: [], movers: [], checks: [], signs: [], springs: [], water: [], winds: [], belts: [], beltDir: new Int8Array(W * ROWS), qContent: new Map(), portals: [], buttons: [], keys: [], hasDoors: false, gate: null, arena: null, decor: [], vines: [], launchers: [], wheels: [], beans: [], lanterns: [], rails: [], zips: [], breezes: [], storms: [], lowgravs: [], kites: [], bumpers: [], lightSets: [], flips: [], buckets: [], plates: [], boosts: [], stones: [], chicks: [], coops: [], duckSets: [], roos: [], totems: [], rings: [], dominoes: [], letterSpots: [], crystals: [], pendulums: [], soaps: [], nutWheels: [], swCannons: [], tramps: [], balls12: [], goals: [], mirrors: [], lamps: [], suns: [], swappers: [], foods: [], animals: [], padSets: [], runners: [], sleds: [], bridges19: [], planeRings: [], seahorses: [], sadClouds: [], tickles: [], mcol: new Map(), ropes: [], rockets: [], parcels: [], lockers: [], pdoors: [], fires: [], switches: [], swBlocks: [], ghosts: [], quizzes: [], words25: [], pots: [], cgates: [], shops26: [], hiders: [], fgates: [], shapes26: [], sdoors: [], candles: [], cakes: [], gifts: [], kdoors: [], planks: [], pbridges: [], babies: [], moms: [], trashes: [], bins: [], cleangates: [], seeds29: [], soils: [], hops: [], snowkits: [], seqs: [], dnBlocks: [], secrets: [], chases: [], races: [], twins: [], splates: [], sgates: [], stickers: [], wardrobes: [], gwalls: [], crates: [], bplates: [], bgates: [], owls: [], pieces: [], ptiles: [], pgates: [], carries: [], dgates: [], critters: [], clams: [], conches: [], anchors: [], icicles: [], garlands: [], starfalls: [], seesaws: [], dbridges: [], asteroids: [], zerogs: [], slings: [], flies43: [], sylls: [] };
   const later = [];
   const api = {
     ground(x0, x1, top) { top = top == null ? 10 : top; for (let x = x0; x < x1; x++) for (let y = top; y < ROWS; y++) set(x, y, 1); },
@@ -21962,6 +22375,19 @@ function buildLevel(idx) {
       for (let y = 1; y < 10; y++) set(door, y, 2);
       L.quizzes.push({ kind: 'numseq', seq, ans, opts, door, top: 1 });
     },
+    // річка з течією (частина 43): дно на рядку 11, течія зносить назад, тож уплав не перебратися
+    river(x0, x1) { for (let x = x0; x < x1; x++) set(x, 11, 1); L.water.push({ x0: x0 * T, x1: x1 * T, y: 10 * T + 6, flow: -140 }); },
+    // частина 43: рогатка на землі в x; aim — стовпчик, куди цілиться бот
+    sling(x, aim) { later.push(() => L.slings.push({ x: x * T + 12, gy: groundY(x), aim })); },
+    // n світлячків біля (x, row)
+    fireflies(x, row, n) { n = n || 3; for (let i = 0; i < n; i++) L.flies43.push({ hx: (x + (i - (n - 1) / 2) * 1.6) * T + 12, hy: (row + (i % 2) * 0.8) * T + 12, ph: i * 1.9 + x }); },
+    // «Склади слово»: pic — картинка, cards — склади на кубиках зліва направо, parts — правильний порядок
+    syllq(x, pic, cards, parts, door) {
+      const cs = cards.map((s, j) => ({ tx: x + j * 3, ty: 6, s }));
+      for (const o of cs) set(o.tx, o.ty, 2);
+      for (let y = 1; y < 10; y++) set(door, y, 2);
+      L.sylls.push({ pic, parts, cards: cs, door });
+    },
     // «Хто живе в морі?»: ans — морська тваринка (fish, crab, octopus, starfish, seahorse, whale, turtle, jelly), wrong — дві тваринки з суші (cat, dog, hen, pig)
     seaq(x, ans, wrong, door, pos) {
       const nums = wrong.slice(); nums.splice(pos || 0, 0, ans);
@@ -22310,6 +22736,7 @@ function updatePlayer(dt) {
   if (P.hang) return hangStep(P, dt);
   if (P.hook) return hookStep(P, dt);
   if (P.dashT > 0) return dashStep(P, dt);
+  if (P.sling) return slingStep(P, dt);
   if (P.ship) return shipStep(P, dt);
   if (P.zeroG) return zeroGStep(P, dt);
   flipCheck(P);
@@ -22482,6 +22909,7 @@ function updateBoss(dt) {
   if (B.kind === 'popper') return updatePopperBoss(dt);
   if (B.kind === 'tinknight') return updateKnightBoss(dt);
   if (B.kind === 'comet') return updateCometBoss(dt);
+  if (B.kind === 'pecker') return updatePeckerBoss(dt);
   if (B.kind === 'wizard') return updateWizardBoss(dt);
   if (B.kind === 'medusa') return updateMedusaBoss(dt);
   if (B.kind === 'robot') return updateRobotBoss(dt);
@@ -30123,6 +30551,196 @@ resetBoss19 = function (B) {
   resetBoss19base42(B);
 };
 
+/* ===== Частина 43 «Літній табір»: рогатка з пунктиром, світлячки в баночці, «Склади слово» і Дятел Тук-Тук ===== */
+Object.assign(TUNES, {
+  campmeadow: { base: 587.33, ms: 185, n: [0, 4, 7, 4, 9, null, 7, null, 5, 4, 2, 4, 0, null, null, null, 0, 4, 7, 4, 9, null, 12, null, 11, 9, 7, 5, 4, null, null, null], b: [0, -5, -3, -7] },
+  campnight: { base: 493.88, ms: 240, n: [0, null, 7, null, 12, null, 7, null, 10, null, 7, null, 5, null, null, null, 3, null, 7, null, 10, null, 12, null, 7, null, 5, null, 3, null, null, null], b: [0, -4, -2, -5] },
+  lakecamp: { base: 659.25, ms: 200, n: [0, null, 2, 4, 7, null, 4, 2, 0, null, -3, null, 0, null, null, null, 2, null, 4, 7, 9, null, 7, 4, 2, null, 0, null, 2, null, null, null], b: [0, -5, -7, -3] },
+  campfire: { base: 523.25, ms: 190, n: [0, 0, 4, 4, 7, 7, 4, null, 5, 5, 2, 2, 0, null, null, null, 7, 7, 5, 5, 4, 4, 2, null, 0, 4, 7, 12, 7, null, null, null], b: [0, -5, -3, -7] },
+  woodpeckeroak: { base: 587.33, ms: 150, n: [0, 0, 0, null, 7, null, 0, 0, 0, null, 9, null, 7, 5, 4, null, 0, 0, 0, null, 7, null, 12, 11, 9, 7, 5, 4, 2, null, null, null], b: [0, -3, -5, -7] },
+});
+STICKERS.push(
+  { id: 'campmeadow', k: 'sling43', name: 'Рогатка' },
+  { id: 'campnight', k: 'jar43', name: 'Баночка світлячків' },
+  { id: 'lakecamp', k: 'tent43', name: 'Намет' },
+  { id: 'campfire', k: 'marsh43', name: 'Зефірка на паличці' },
+  { id: 'woodpeckeroak', k: 'pecker43', name: 'Дятел Тук-Тук' },
+);
+const SLING_A = 0.92, SLING_V0 = 330, SLING_V1 = 860, SLING_CH = 1.1;
+const SYL_PIC = { fish: 'РИБА', pear: 'ГРУША', banana: 'БАНАН', carrot: 'МОРКВА', duck: 'КАЧКА', hen: 'КУРКА', sled: 'САНИ', watermelon: 'КАВУН', starfish: 'ЗІРКА', jelly: 'МЕДУЗА', milk: 'МОЛОКО', snowman: 'СНІГОВИК', butterfly: 'МЕТЕЛИК' };
+
+/* ===== Підготовка рівня ===== */
+function initLevel38(G, L) {
+  G.slings = (L.slings || []).map(s => Object.assign({ cool: 0, aimT: 0 }, s));
+  G.flies43 = (L.flies43 || []).map(f => Object.assign({ got: false, t: Math.random() * 6 }, f));
+  G.lightR = L.def.jar ? 56 : null; G.jarN = 0;
+  G.sylls = (L.sylls || []).map(q => Object.assign({ step: 0, done: false, hintT: 0, wrongT: 0, okT: 0 }, q));
+  G.P.sling = null;
+  G.slingHint = false; G.flyHint43 = false;
+}
+
+/* ===== Рогатка: затисни «Ріг» — натягуєш гумку, пунктир показує, куди полетиш; відпусти — летиш ===== */
+function slingVel(ch) { const v = SLING_V0 + (SLING_V1 - SLING_V0) * clamp(ch / SLING_CH, 0, 1); return { vx: Math.cos(SLING_A) * v, vy: -Math.sin(SLING_A) * v }; }
+// той самий шлях, яким полетить єдиноріжка (крок 1/60, як у грі)
+function slingPath(s, ch, n) {
+  const P = G.P, v = slingVel(ch), pts = [];
+  let x = s.x - P.w / 2 + 4, y = s.gy - 24 - P.h, vx = v.vx, vy = v.vy;
+  for (let i = 0; i < (n || 150); i++) {
+    vy = Math.min(vy + GRAV * STEP, 620); x += vx * STEP; y += vy * STEP;
+    if (i % 4 === 0) pts.push({ x: x + P.w / 2, y: y + P.h / 2 });
+    const tl = Math.floor(x / T), tr = Math.floor((x + P.w) / T), tb = Math.floor((y + P.h) / T), tt = Math.floor(y / T);
+    let hit = false; for (let tx = tl; tx <= tr && !hit; tx++) for (let ty = tt; ty <= tb; ty++) if (solid(tileAt(tx, ty)) || (ty === tb && vy > 0 && tileAt(tx, ty) === 3)) { hit = true; break; }
+    if (hit || y > VIEW_H) { pts.push({ x: x + P.w / 2, y: y + P.h / 2, end: true }); break; }
+  }
+  return pts;
+}
+function slingStep(P, dt) {
+  const s = P.sling;
+  if (In.shootP) { P.charging = true; P.charge = 0; }
+  if (P.charging && In.shoot) { P.charge = Math.min(SLING_CH, P.charge + dt); if (Math.floor(P.charge * 10) !== Math.floor((P.charge - dt) * 10)) Snd.tone(300 + P.charge * 500, 0.04, 'triangle', 0.025); }
+  const pull = P.charging ? P.charge / SLING_CH : 0;
+  P.x = s.x - P.w / 2 + 4 - pull * 16; P.y = s.gy - 24 - P.h + pull * 6; P.vx = P.vy = 0; P.onGround = false; P.onMover = null; P.dir = 1;
+  P.shootCd -= dt;
+  if (In.shootR && P.charging) {
+    const v = slingVel(P.charge);
+    P.sling = null; s.cool = 0.7; P.charging = false; P.charge = 0;
+    P.x = s.x - P.w / 2 + 4; P.y = s.gy - 24 - P.h; P.vx = v.vx; P.vy = v.vy; P.launchT = 3; P.cut = true; P.slingFly = true;
+    Snd.boing(); Snd.tone(700, 0.25, 'triangle', 0.05, 300); burst(s.x, s.gy - 30, 14, RAINBOW, 150);
+  } else if (In.jumpP && !P.charging) {
+    // зістрибнути з рогатки без пострілу
+    P.sling = null; s.cool = 0.9; P.vy = -380; P.vx = 120; P.cut = true;
+  }
+}
+function updateSlings(dt) {
+  const P = G.P, pcx = P.x + P.w / 2;
+  if (P.slingFly && (P.onGround || P.launchT <= 0)) P.slingFly = false;
+  for (const s of G.slings) {
+    if (s.cool > 0) s.cool -= dt;
+    if (!P.sling && s.cool <= 0 && P.onGround && !P.ship && Math.abs(pcx - s.x) < 12 && Math.abs(P.y + P.h - s.gy) < 4) {
+      P.sling = s; P.charging = false; P.charge = 0; Snd.tone(400, 0.12, 'triangle', 0.04, 600);
+      if (!G.slingHint) { G.slingHint = true; say('Рогатка! Затисни «Ріг» — гумка натягується, а пунктир покаже, куди полетиш. Відпусти — і лети! «Стрибок» — злізти', 4.2); }
+    }
+  }
+}
+
+/* ===== Світлячки: у темряві кожен спійманий світлячок робить світло навколо єдиноріжки більшим ===== */
+function updateFlies43(dt) {
+  const P = G.P, pcx = P.x + P.w / 2, pcy = P.y + P.h / 2;
+  for (const f of G.flies43) {
+    f.t += dt;
+    if (f.got) continue;
+    f.x = f.hx + Math.sin(f.t * 1.3 + f.ph) * 18 + Math.sin(f.t * 2.9) * 5; f.y = f.hy + Math.sin(f.t * 1.9 + f.ph * 2) * 12;
+    if (Math.abs(f.x - pcx) < 20 && Math.abs(f.y - pcy) < 26) {
+      f.got = true; G.jarN++; if (G.lightR != null) G.lightR = Math.min(132, G.lightR + 13);
+      Snd.tone(1200 + G.jarN * 60, 0.12, 'sine', 0.04, 1600); burst(f.x, f.y, 8, ['#e8ff8a', '#ffffff'], 70);
+      if (!G.flyHint43) { G.flyHint43 = true; say(G.lightR != null ? 'Світлячок у баночці! Що більше світлячків — то ясніше світло' : 'Світлячок у баночці!', 2.6); }
+    }
+  }
+}
+
+/* ===== «Склади слово»: стукай знизу склади по порядку ===== */
+function updateSylls(dt) {
+  const P = G.P, h = P.headHit;
+  for (const q of G.sylls) {
+    if (q.hintT > 0) q.hintT -= dt; if (q.wrongT > 0) q.wrongT -= dt; if (q.okT > 0) q.okT -= dt;
+    if (q.done) continue;
+    if (!(q.hintT > 0) && doorTouch(q.door, 1)) { q.hintT = 4; say('Склади слово до картинки: стукни головою знизу склади по черзі', 3); }
+    if (!h || P.flip) continue;
+    const card = q.cards.find(c => c.tx === h.tx && c.ty === h.ty);
+    if (!card || (q.okT > 0.3 && q.okTx === card.tx)) continue;
+    if (card.s === q.parts[q.step]) {
+      q.step++; q.okT = 0.6; q.okTx = card.tx; G.points++; Snd.star(q.step); burst(card.tx * T + 12, card.ty * T, 10, RAINBOW, 110);
+      if (q.step >= q.parts.length) { q.done = true; openColumn(q.door, 1); G.points += 3; Snd.seq([0, 4, 7, 12, 16], 659, 0.07, 'triangle', 0.08); say('Правильно! ' + q.parts.join('-') + ' — ' + SYL_PIC[q.pic] + '. Двері відчинилися', 2.8); }
+    } else if (q.wrongT <= 0.3) {
+      q.wrongT = 0.8; q.wrongTx = card.tx; q.step = 0; Snd.tone(220, 0.2, 'triangle', 0.05, 180);
+      say('Ой, не той склад. Почни спочатку: слово починається з «' + q.parts[0] + '»', 2.6);
+    }
+  }
+}
+
+function update38(dt) {
+  updateSlings(dt);
+  updateFlies43(dt);
+  updateSylls(dt);
+  if (typeof update39 === 'function') update39(dt);
+}
+const initLevel38base = initLevel38;
+initLevel38 = function (G, L) { initLevel38base(G, L); if (typeof initLevel39 === 'function') initLevel39(G, L); };
+
+/* ===== Дятел Тук-Тук: стукає по дубу, кидає жолуді; збий його з рогатки ===== */
+const PECK_ROWS = [2.2, 4.2, 6.2];
+BOSS2.pecker = L => {
+  const A = L.arena;
+  return { kind: 'pecker', name: 'Дятел Тук-Тук', acc: 'Дятла Тук-Тука', win: ' Тепер він стукає тільки добрі мелодії.', tx: A.x0 + 26 * T, x: A.x0 + 26 * T - 20, y: PECK_ROWS[1] * T, gy: 10 * T, hw: 14, hh: 16, hp: 30, max: 30, t: 0, st: 0, state: 'wait', dir: -1, flash: 0, dead: false, deadT: 0, alpha: 1, spot: 1, throwT: 2, chipT: 1, hpB: 0 };
+};
+function peckerMove(B, spot) { B.state = 'hop'; B.st = 0; B.from = B.y; B.spot = spot; B.to = PECK_ROWS[spot] * T; }
+function updatePeckerBoss(dt) {
+  const B = G.boss, P = G.P, A = G.arena, pcx = P.x + P.w / 2, angry = B.hp <= B.max / 2;
+  B.t += dt; if (B.flash > 0) B.flash -= dt;
+  if (B.dead) { B.deadT += dt; B.state = 'happy'; B.y += (PECK_ROWS[0] * T - B.y) * Math.min(1, dt * 2); B.x = B.tx - 20; return; }
+  if (!G.bossActive) {
+    if (P.x > A.x0 + 2 * T) { G.bossActive = true; G.arenaLock = true; B.state = 'intro'; B.st = 0; Music.start('boss'); G.flash = 0.3; say('Дятел Тук-Тук: «Тук-тук-тук! Цей дуб мій! Хто наблизиться — того жолудем!»', 3); }
+    return;
+  }
+  B.st += dt;
+  const box = { x: B.x - 14, y: B.y - 16, w: 28, h: 32 };
+  if (B.state === 'intro') { if (B.st > 1.8) { B.state = 'peck'; B.st = 0; } }
+  else if (B.state === 'peck' || B.state === 'hop') {
+    if (B.state === 'hop') { const k = Math.min(1, B.st / 0.45); B.y = B.from + (B.to - B.from) * k - Math.sin(k * Math.PI) * 14; if (k >= 1) { B.state = 'peck'; B.st = 0; } }
+    else {
+      if (Math.floor(B.t * 8) !== Math.floor((B.t - dt) * 8) && Math.abs(pcx - B.x) < 500) Snd.tone(900, 0.03, 'square', 0.02);
+      if (B.st > (angry ? 2.2 : 3)) { let ns; do { ns = Math.floor(Math.random() * 3); } while (ns === B.spot); peckerMove(B, ns); }
+    }
+    // кидає жолуді дугою
+    // поки єдиноріжка в рогатці, дятел не кидає: хай спокійно цілиться
+    B.throwT -= dt; if (P.sling) B.throwT = Math.max(B.throwT, 0.9);
+    if (B.throwT <= 0) {
+      B.throwT = angry ? 1.5 : 2.2;
+      const tt = 1, vx = clamp((pcx - B.x) / tt, -260, 260), vy = (P.y + P.h - 8 - B.y - 0.5 * 760 * tt * tt) / tt;
+      G.bolts.push({ kind: 'acorn43', x: B.x - 10, y: B.y, vx, vy: clamp(vy, -560, 200), g: 760, r: 6, t: 0 });
+      Snd.tone(600, 0.08, 'triangle', 0.04, 400);
+    }
+    // від стукоту з дуба падають трісочки (тінь на землі показує, куди)
+    B.chipT -= dt;
+    if (B.chipT <= 0) { B.chipT = angry ? 1.4 : 2; const x = B.tx - 3 * T - Math.random() * 6 * T; G.bolts.push({ kind: 'chip43', x, y: -10, vx: 0, vy: 120, g: 500, r: 6, t: 0, sx: x }); }
+    // єдиноріжка, що летить із рогатки, збиває дятла
+    if (P.slingFly && overlap(P, box)) {
+      hitBoss(4); P.vx = -80; P.vy = 120; P.launchT = 0; P.slingFly = false; G.flash = 0.2;
+      if (!B.dead) { B.state = 'fall'; B.st = 0; B.vy = 0; say(G.peckHit ? 'Влучила!' : 'Влучила! Дятел падає — добий його рогом і стрибком!', 2.4); G.peckHit = true; }
+    } else if (overlap(P, box) && !P.slingFly) hurtPlayer(false);
+  } else if (B.state === 'fall') {
+    B.vy = Math.min(500, (B.vy || 0) + 1200 * dt); B.y += B.vy * dt; B.x -= 30 * dt;
+    if (B.y >= B.gy - 14) { B.y = B.gy - 14; B.state = 'dizzy'; B.st = 0; B.hpB = B.hp; Snd.tone(160, 0.25, 'square', 0.06, 80); burst(B.x, B.gy - 6, 16, ['#c98a4a', '#ffffff'], 130); }
+  } else if (B.state === 'dizzy') {
+    B.dir = pcx > B.x ? 1 : -1;
+    if (overlap(P, box) && P.vy > 40 && P.y + P.h - box.y < 16) { hitBoss(3); P.vy = -480; P.cut = true; }
+    if (B.st > (angry ? 3 : 3.6) || B.hpB - B.hp >= 8) { B.state = 'flyup'; B.st = 0; B.spot = Math.floor(Math.random() * 3); Snd.tone(500, 0.3, 'triangle', 0.04, 1100); }
+  } else if (B.state === 'flyup') {
+    const k = Math.min(1, B.st / 0.9), ty = PECK_ROWS[B.spot] * T;
+    B.x += (B.tx - 20 - B.x) * Math.min(1, dt * 5); B.y += (ty - B.y) * Math.min(1, dt * 5);
+    if (k >= 1) { B.state = 'peck'; B.st = 0; B.x = B.tx - 20; B.y = ty; }
+  }
+}
+SHOOTABLE.acorn43 = 1;
+function updateChips43() { for (const b of G.bolts) if (b.kind === 'chip43' && !b.dead) { b.x = b.sx; if (b.t > 3) b.dead = true; } }
+const update38base44 = update38;
+update38 = function (dt) { update38base44(dt); if (G.boss && G.boss.kind === 'pecker') updateChips43(); };
+const armored19base43 = armored19;
+armored19 = function (s, B) {
+  if (B.kind === 'pecker') {
+    if (B.state === 'dizzy' && !(B.hpB - B.hp >= 8)) return false;
+    Snd.tink(); burst(s.x, s.y, 4, ['#fff'], 70); s.vx *= -0.6; s.life = Math.min(s.life, 0.25);
+    if (!B.armHint) { B.armHint = true; say('Дятел ховається за дубом! Злети з рогатки й збий його — пунктир покаже шлях', 3); }
+    return true;
+  }
+  return armored19base43(s, B);
+};
+const resetBoss19base43 = resetBoss19;
+resetBoss19 = function (B) {
+  if (B.kind === 'pecker') { B.state = 'flyup'; B.st = 0; return; }
+  resetBoss19base43(B);
+};
+
 /* ===== Збереження ===== */
 const SAVE_KEY = 'zoriana-ednorizhka-v1';
 function defaultSave() { return { profile: { name: '', body: 'white', mane: 'rainbow', acc: ['crown', 'stars'], friend: 'cat', easy: false }, unlocked: 1, best: {}, bestR: {}, bestF: {}, record: 0, sound: true, finished: false }; }
@@ -30189,7 +30807,7 @@ function drawDarkness(c, by, bh, camPx, t) {
   d.globalCompositeOperation = 'destination-out'; d.setTransform(ps, 0, 0, ps, -camPx, 0);
   const vis = x => x > G.cam - 60 && x < G.cam + viewW + 60;
   const hole = (x, y, r, a) => { if (!vis(x)) return; const g = d.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(0.55, `rgba(0,0,0,${a * 0.75})`); g.addColorStop(1, 'rgba(0,0,0,0)'); d.fillStyle = g; d.beginPath(); d.arc(x, y, r, 0, TAU); d.fill(); };
-  hole(P.x + P.w / 2, P.y + P.h / 2, 125 + Math.sin(t * 3) * 4, 1);
+  hole(P.x + P.w / 2, P.y + P.h / 2, (G.lightR || 125) + Math.sin(t * 3) * 4, 1);
   if (save.profile.friend !== 'none') hole(G.friend.x, G.friend.y, 40, 0.7);
   for (const s of G.stars) if (!s.got) hole(s.x, s.y, s.rainbow ? 40 : 24, 0.85);
   for (const s of G.drops) if (!s.got) hole(s.x, s.y, 22, 0.8);
@@ -30360,6 +30978,7 @@ function renderGame(dt) {
     else if (B.kind === 'popper') drawPopperBoss(c, B, B.t);
     else if (B.kind === 'tinknight') drawKnightBoss(c, B, B.t);
     else if (B.kind === 'comet') drawCometBoss(c, B, B.t);
+    else if (B.kind === 'pecker') drawPeckerBoss(c, B, B.t);
     else if (B.kind === 'wizard') {
       for (const cl of B.clones) if (!cl.dead) drawWizard(c, cl.x, cl.fy, B.t + 1.3, B.state === 'cast' ? 'laugh' : B.state, B.st, B.dir, cl.alpha, false, false);
       drawWizard(c, B.x, B.fy, B.t, B.state, B.st, B.dir, B.alpha, B.flash > 0, true);
@@ -30580,7 +31199,7 @@ function showCreate() {
   mode = 'create'; Music.stop(); setPlayUi(false); show('scrCreate');
   $('inName').value = save.profile.name || ''; refreshCreate(); requestAnimationFrame(sizePreviews);
 }
-const PARTS = ['Король Похмурої Хмари', 'Пан Колючка', 'Дракон Чхун', 'Чарівник Плутанко', 'Медуза Желейка', 'Робот Брязкало', 'Король Кротів Копайло', 'Будильник Дзеленчик', 'Восьминіжка Ласунка', 'Сорока Блискітка', 'Хамелеон Барвик', 'Кіт Мурко', 'Кубик Кидайло', 'Ведмідь Бурмило', 'Лис Хитрик', 'Павич Пишнохвіст', 'Мавпочка Шкода', 'Пінгвін Ковзанчик', 'Гусениця Ненажерка', 'Жабка Квакуша', 'Сумний Смайлик', 'Сова Ухнюшка', 'Цуцик Гавчик', 'Мишеня Клацик', 'Клякса Бризка', "Хом'ячок Жуйко", 'Єнот Шкодько', 'Бобер Тріско', 'Гусак Шипун', 'Сніговик Хрумко', 'Крокодильчик Буквоїд', 'Хмара Буркотуха', 'Панда Бамбуся', 'Кролик Фокус-Покус', 'Мильний Бульбах', 'Робот-пилосос Хрумчик', 'Пітьмик', 'Акуленя Зубчик', 'Гном Бурчик', 'Хлопавка Бабах', 'Лицар Бляшанко', 'Комета Хвостатка'];
+const PARTS = ['Король Похмурої Хмари', 'Пан Колючка', 'Дракон Чхун', 'Чарівник Плутанко', 'Медуза Желейка', 'Робот Брязкало', 'Король Кротів Копайло', 'Будильник Дзеленчик', 'Восьминіжка Ласунка', 'Сорока Блискітка', 'Хамелеон Барвик', 'Кіт Мурко', 'Кубик Кидайло', 'Ведмідь Бурмило', 'Лис Хитрик', 'Павич Пишнохвіст', 'Мавпочка Шкода', 'Пінгвін Ковзанчик', 'Гусениця Ненажерка', 'Жабка Квакуша', 'Сумний Смайлик', 'Сова Ухнюшка', 'Цуцик Гавчик', 'Мишеня Клацик', 'Клякса Бризка', "Хом'ячок Жуйко", 'Єнот Шкодько', 'Бобер Тріско', 'Гусак Шипун', 'Сніговик Хрумко', 'Крокодильчик Буквоїд', 'Хмара Буркотуха', 'Панда Бамбуся', 'Кролик Фокус-Покус', 'Мильний Бульбах', 'Робот-пилосос Хрумчик', 'Пітьмик', 'Акуленя Зубчик', 'Гном Бурчик', 'Хлопавка Бабах', 'Лицар Бляшанко', 'Комета Хвостатка', 'Дятел Тук-Тук'];
 function showAlbum() {
   show('scrAlbum');
   const n = STICKERS.filter(st => hasSticker(st.id)).length;
@@ -30702,7 +31321,8 @@ function showWin() {
   if (i === 194 && LEVELS[195]) { $('winTitle').textContent = 'Подарунки Миколая знайшлися!'; $('winText').textContent = 'Наближається Новий рік! Гірлянди стали містками — біжи разом із вогниками. З неба падають зірочки, двері питають «Що далі?», а на даху ховається Хлопавка Бабах. Наступна країна: ' + LEVELS[195].name + '.'; }
   if (i === 199 && LEVELS[200]) { $('winTitle').textContent = 'З Новим роком!'; $('winText').textContent = 'Хлопавка Бабах тепер стріляє тільки конфеті! А далі — лицарський замок: підйомні мости, катапульта-терези й загадки «Що зайве?». На турнірному полі чекає Лицар Бляшанко. Наступна країна: ' + LEVELS[200].name + '.'; }
   if (i === 204 && LEVELS[205]) { $('winTitle').textContent = 'Турнір виграно!'; $('winText').textContent = 'Лицар Бляшанко тепер чемний! А далі — космічна подорож: ракета між астероїдами, невагомість і загадки «Яке число пропущено?». У зоряному небі мчить Комета Хвостатка. Наступна країна: ' + LEVELS[205].name + '.'; }
-  if (i === 209 && !LEVELS[210]) { $('winTitle').textContent = 'Комету спіймано!'; $('winText').textContent = 'Комета Хвостатка тепер світить усім мандрівникам! Ти пройшла двісті десять країн! Єдиноріжка пишається тобою. Далі буде ще більше пригод!'; }
+  if (i === 209 && LEVELS[210]) { $('winTitle').textContent = 'Комету спіймано!'; $('winText').textContent = 'Комета Хвостатка тепер світить усім мандрівникам! А далі — літній табір: рогатка з пунктиром, світлячки в баночці й загадки «Склади слово». На старому дубі стукає Дятел Тук-Тук. Наступна країна: ' + LEVELS[210].name + '.'; }
+  if (i === 214 && !LEVELS[215]) { $('winTitle').textContent = 'Дятла заспокоєно!'; $('winText').textContent = 'Дятел Тук-Тук тепер стукає тільки добрі мелодії! Ти пройшла двісті п’ятнадцять країн! Єдиноріжка пишається тобою. Далі буде ще більше пригод!'; }
   if (i === 154) { $('winTitle').textContent = 'Крокодильчик Буквоїд повернув букви!'; $('winText').textContent = 'Далі — пригоди без меж: повітряні змії, вагонетки, гірки, батути й колеса огляду, а в небі бурчить Хмара Буркотуха. Наступна країна: ' + LEVELS[155].name + '.'; }
   if (i === 149 && LEVELS[150]) { $('winTitle').textContent = 'Ура! 150 рівнів!'; $('winText').textContent = 'Сніговик Хрумко переможений, і ти пройшла аж сто п’ятдесят рівнів! А пригоди тривають: далі — абетка й порядок, а за ними ховається Крокодильчик Буквоїд. Наступна країна: ' + LEVELS[150].name + '.'; }
   else   if (i === 149) { $('winTitle').textContent = 'Ура! 150 рівнів!'; $('winText').textContent = 'Сніговик Хрумко переможений, і ти пройшла аж сто п’ятдесят рівнів! Єдиноріжка пишається тобою. Далі буде ще більше пригод!'; }

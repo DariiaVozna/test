@@ -8063,6 +8063,173 @@ const LEVELS = [
       L.gate(164);
     }
   },
+  {
+    id: 'campmeadow', theme: 'campmeadow', name: 'Табірна галявина', blurb: 'Рогатка перекидає через річку, а склади стають словами', w: 200,
+    build(L) {
+      L.ground(0, 30);
+      L.sign(3, 'Літній табір! Тут живуть у наметах, а через річку перелітають із рогатки');
+      L.row(6, 9, 3);
+      L.enemy('mosquito', 12, 6);
+      L.qblock(15, 6, 'star'); L.qblock(16, 6, 'rainbow');
+      L.sling(26, 38);
+      L.river(30, 40); L.arc(30, 6, 10, 4);
+      L.ground(40, 136);
+      L.check(44);
+      L.syllq(48, 'fish', ['БА', 'РИ', 'КО'], ['РИ', 'БА'], 59);
+      L.power('magnet', 62, 8);
+      L.enemy('frog', 66, 10);
+      L.row(68, 9, 4);
+      L.sling(76, 88); L.ground(84, 96, 4); L.row(85, 3, 4); L.rainbow(90, 2); L.sticker(93, 3);
+      L.check(99);
+      L.enemy('bee', 104, 6);
+      L.qblock(108, 6, 'shield');
+      L.syllq(112, 'pear', ['ША', 'ГРУ', 'МА'], ['ГРУ', 'ША'], 123);
+      L.row(126, 9, 4);
+      L.sling(133, 150);
+      L.river(136, 147); L.arc(136, 6, 11, 4);
+      L.ground(147, 200);
+      L.check(151);
+      L.enemy('squirrel', 160, 10);
+      L.row(166, 9, 6);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'campnight', theme: 'campnight', name: 'Нічний ліс', blurb: 'Темно! Збирай світлячків — і світла стане більше', w: 200, dark: true, jar: true,
+    build(L) {
+      L.ground(0, 76);
+      L.sign(3, 'Нічний ліс! Темно, і світла зовсім мало. Лови світлячків — у баночці вони світять яскравіше');
+      L.fireflies(8, 7, 3);
+      L.row(10, 9, 3);
+      L.fireflies(18, 6, 3);
+      L.enemy('owl', 22, 3);
+      L.lantern(26);
+      L.fireflies(29, 8, 2);
+      L.ground(32, 40, 6); L.row(33, 5, 6);
+      L.fireflies(36, 3, 2);
+      L.check(43);
+      L.syllq(47, 'duck', ['КА', 'КАЧ', 'ЛА'], ['КАЧ', 'КА'], 58);
+      L.fireflies(52, 3, 2);
+      L.power('magnet', 61, 8);
+      L.enemy('moth', 64, 6);
+      L.row(64, 9, 5);
+      L.lantern(70);
+      L.sling(72, 90);
+      L.river(76, 87); L.arc(76, 6, 11, 4);
+      L.ground(87, 200);
+      L.fireflies(95, 7, 3);
+      L.check(100);
+      L.ground(106, 114, 6); L.secret(106, 7, 8, 3); L.sticker(110, 8); L.rainbow(112, 8);
+      L.fireflies(120, 6, 2);
+      L.enemy('owl', 124, 3);
+      L.syllq(128, 'sled', ['НИ', 'СИ', 'СА'], ['СА', 'НИ'], 139);
+      L.fireflies(144, 7, 3);
+      L.lantern(150);
+      L.qblock(154, 6, 'star5');
+      L.enemy('moth', 160, 6);
+      L.row(164, 9, 6);
+      L.fireflies(172, 6, 2);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'lakecamp', theme: 'lakecamp', name: 'Табірне озеро', blurb: 'Рогатка, кільця й човен з вітрилом над озером', w: 200,
+    build(L) {
+      L.ground(0, 26);
+      L.sign(3, 'Табірне озеро! Перелітай із рогатки, гойдайся на кільцях і пливи на човні');
+      L.row(6, 9, 3);
+      L.enemy('frog', 12, 10);
+      L.sling(22, 38);
+      L.river(26, 36); L.arc(26, 6, 10, 4);
+      L.ground(36, 70);
+      L.check(39);
+      L.syllq(43, 'carrot', ['КВА', 'МОР', 'КА'], ['МОР', 'КВА'], 54);
+      L.power('magnet', 57, 8);
+      L.enemy('mosquito', 61, 6);
+      L.row(62, 9, 4);
+      L.ring(72, 2); L.ring(77, 2); L.ring(82, 2); L.ring(87, 2);
+      L.row(74, 5, 2); L.row(79, 5, 2); L.row(84, 5, 2);
+      L.river(70, 91);
+      L.ground(91, 104);
+      L.check(94);
+      L.qblock(97, 6, 'star'); L.qblock(98, 6, 'shield'); L.qblock(99, 6, 'star');
+      L.ground(104, 108, 8);
+      L.sailboat(108, 122, 8);
+      L.row(111, 6, 4); L.rainbow(117, 6);
+      L.ground(122, 126, 8);
+      L.ground(126, 200);
+      L.check(128);
+      L.enemy('bee', 130, 6);
+      L.syllq(133, 'watermelon', ['ВУН', 'КА', 'ЛО'], ['КА', 'ВУН'], 144);
+      L.sling(148, 162); L.ground(158, 168, 4); L.row(159, 3, 5); L.sticker(166, 2);
+      L.enemy('frog', 174, 10);
+      L.row(178, 9, 4);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'campfire', theme: 'campfire', name: 'Табірне багаття', blurb: 'Рогатка, світлячки в сутінках і довгі слова', w: 200,
+    build(L) {
+      L.ground(0, 34);
+      L.sign(3, 'Табірне багаття! Вечоріє — злітаються світлячки. Тут і рогатка, і склади');
+      L.row(6, 9, 3);
+      L.fireflies(10, 6, 3);
+      L.syllq(14, 'milk', ['ЛО', 'МО', 'КО'], ['МО', 'ЛО', 'КО'], 25);
+      L.sling(30, 46);
+      L.river(34, 44); L.arc(34, 6, 10, 4);
+      L.ground(44, 200);
+      L.check(48);
+      L.enemy('squirrel', 54, 10);
+      L.power('magnet', 57, 8);
+      L.fireflies(60, 7, 2);
+      L.pendulum(66, 0, 9.2, 0.9, 2.4); L.row(65, 9, 3);
+      L.crumble(76, 8, 2); L.crumble(80, 7, 2); L.row(76, 6, 6);
+      L.check(87);
+      L.syllq(91, 'butterfly', ['ЛИК', 'МЕ', 'ТЕ'], ['МЕ', 'ТЕ', 'ЛИК'], 102);
+      L.enemy('moth', 105, 6);
+      L.ground(110, 118, 6); L.secret(110, 7, 8, 3); L.sticker(114, 8); L.rainbow(116, 8);
+      L.qblock(122, 6, 'shield');
+      L.sling(126, 138); L.ground(134, 146, 4); L.row(135, 3, 4); L.rainbow(140, 2);
+      L.check(149);
+      L.fireflies(154, 6, 3);
+      L.enemy('mosquito', 160, 6);
+      L.bumper(166, 9); L.cloud(168, 4, 4); L.row(168, 3, 4);
+      L.row(176, 9, 4);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'woodpeckeroak', theme: 'woodpeckeroak', name: 'Дуб Дятла', blurb: 'Битва з Дятлом Тук-Туком на старому дубі', w: 176, boss: 'pecker',
+    build(L) {
+      L.ground(0, 30);
+      L.sign(3, 'Дуб Дятла! Дятел Тук-Тук захопив старий дуб і закидає всіх жолудями');
+      L.row(6, 9, 3);
+      L.enemy('squirrel', 11, 10);
+      L.syllq(15, 'hen', ['КА', 'МА', 'КУР'], ['КУР', 'КА'], 26);
+      L.sling(27, 44);
+      L.river(30, 40); L.arc(30, 6, 10, 4);
+      L.ground(40, 176);
+      L.check(44);
+      L.power('magnet', 48, 8);
+      L.enemy('bee', 54, 6);
+      L.qblock(58, 6, 'star5'); L.qblock(59, 6, 'rainbow');
+      L.sling(66, 78); L.ground(74, 84, 4); L.row(75, 3, 4); L.sticker(81, 2);
+      L.check(88);
+      L.enemy('frog', 94, 10);
+      L.row(98, 9, 6);
+      L.check(108);
+      L.qblock(113, 6, 'shield');
+      L.sign(121, 'Дятел сидить високо на дубі й ховається за стовбуром. Злети з рогатки й збий його — пунктир покаже, куди полетиш! Збитого дятла добий стрибком і рогом');
+      L.power('candy', 126, 8);
+      L.arena(130, 168);
+      L.sling(145);
+      L.gate(164);
+    }
+  },
 ];
 
 const DECOR_UNDER = {
@@ -8157,6 +8324,11 @@ const DECOR = {
   nyrink: (R, x, y) => DECOR.winterfest(R, x, y),
   nycity: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'lampS', x, y } : r < 0.5 ? { k: 'presentS', x, y, c: ['#ff7ab8', '#7fb8ff', '#ffd23f'][Math.floor(R() * 3)] } : DECOR.winterfest(R, x, y); },
   nysquare: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'presentS', x, y, c: ['#ff7ab8', '#7fb8ff', '#ffd23f'][Math.floor(R() * 3)] } : r < 0.45 ? { k: 'lampS', x, y } : DECOR.winterfest(R, x, y); },
+  campmeadow: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'flower', x, y, c: ['#ff7ab8', '#ffd54a', '#ffffff'][Math.floor(R() * 3)] } : r < 0.45 ? { k: 'mushS', x, y } : { k: 'tuft', x, y }; },
+  campnight: (R, x, y) => { const r = R(); return r < 0.25 ? { k: 'mush', x, y } : r < 0.4 ? { k: 'firefly', x, y } : { k: 'tuft', x, y }; },
+  lakecamp: (R, x, y) => { const r = R(); return r < 0.35 ? { k: 'flower', x, y, c: ['#ffffff', '#ffd54a'][Math.floor(R() * 2)] } : { k: 'tuft', x, y }; },
+  campfire: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'mushS', x, y } : r < 0.5 ? { k: 'flower', x, y, c: '#ffd54a' } : { k: 'tuft', x, y }; },
+  woodpeckeroak: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'mushS', x, y } : r < 0.55 ? { k: 'flower', x, y, c: ['#ff7ab8', '#ffffff'][Math.floor(R() * 2)] } : { k: 'tuft', x, y }; },
   rocketpad: (R, x, y) => DECOR.moon(R, x, y),
   asteroidbelt: (R, x, y) => DECOR.space(R, x, y),
   moontown: (R, x, y) => DECOR.moon(R, x, y),
@@ -8284,7 +8456,7 @@ const DECOR = {
 function buildLevel(idx) {
   const def = LEVELS[idx], W = def.w, map = new Uint8Array(W * ROWS);
   const set = (x, y, v) => { if (x >= 0 && x < W && y >= 0 && y < ROWS) map[y * W + x] = v; };
-  const L = { def, W, map, stars: [], powers: [], enemies: [], movers: [], checks: [], signs: [], springs: [], water: [], winds: [], belts: [], beltDir: new Int8Array(W * ROWS), qContent: new Map(), portals: [], buttons: [], keys: [], hasDoors: false, gate: null, arena: null, decor: [], vines: [], launchers: [], wheels: [], beans: [], lanterns: [], rails: [], zips: [], breezes: [], storms: [], lowgravs: [], kites: [], bumpers: [], lightSets: [], flips: [], buckets: [], plates: [], boosts: [], stones: [], chicks: [], coops: [], duckSets: [], roos: [], totems: [], rings: [], dominoes: [], letterSpots: [], crystals: [], pendulums: [], soaps: [], nutWheels: [], swCannons: [], tramps: [], balls12: [], goals: [], mirrors: [], lamps: [], suns: [], swappers: [], foods: [], animals: [], padSets: [], runners: [], sleds: [], bridges19: [], planeRings: [], seahorses: [], sadClouds: [], tickles: [], mcol: new Map(), ropes: [], rockets: [], parcels: [], lockers: [], pdoors: [], fires: [], switches: [], swBlocks: [], ghosts: [], quizzes: [], words25: [], pots: [], cgates: [], shops26: [], hiders: [], fgates: [], shapes26: [], sdoors: [], candles: [], cakes: [], gifts: [], kdoors: [], planks: [], pbridges: [], babies: [], moms: [], trashes: [], bins: [], cleangates: [], seeds29: [], soils: [], hops: [], snowkits: [], seqs: [], dnBlocks: [], secrets: [], chases: [], races: [], twins: [], splates: [], sgates: [], stickers: [], wardrobes: [], gwalls: [], crates: [], bplates: [], bgates: [], owls: [], pieces: [], ptiles: [], pgates: [], carries: [], dgates: [], critters: [], clams: [], conches: [], anchors: [], icicles: [], garlands: [], starfalls: [], seesaws: [], dbridges: [], asteroids: [], zerogs: [] };
+  const L = { def, W, map, stars: [], powers: [], enemies: [], movers: [], checks: [], signs: [], springs: [], water: [], winds: [], belts: [], beltDir: new Int8Array(W * ROWS), qContent: new Map(), portals: [], buttons: [], keys: [], hasDoors: false, gate: null, arena: null, decor: [], vines: [], launchers: [], wheels: [], beans: [], lanterns: [], rails: [], zips: [], breezes: [], storms: [], lowgravs: [], kites: [], bumpers: [], lightSets: [], flips: [], buckets: [], plates: [], boosts: [], stones: [], chicks: [], coops: [], duckSets: [], roos: [], totems: [], rings: [], dominoes: [], letterSpots: [], crystals: [], pendulums: [], soaps: [], nutWheels: [], swCannons: [], tramps: [], balls12: [], goals: [], mirrors: [], lamps: [], suns: [], swappers: [], foods: [], animals: [], padSets: [], runners: [], sleds: [], bridges19: [], planeRings: [], seahorses: [], sadClouds: [], tickles: [], mcol: new Map(), ropes: [], rockets: [], parcels: [], lockers: [], pdoors: [], fires: [], switches: [], swBlocks: [], ghosts: [], quizzes: [], words25: [], pots: [], cgates: [], shops26: [], hiders: [], fgates: [], shapes26: [], sdoors: [], candles: [], cakes: [], gifts: [], kdoors: [], planks: [], pbridges: [], babies: [], moms: [], trashes: [], bins: [], cleangates: [], seeds29: [], soils: [], hops: [], snowkits: [], seqs: [], dnBlocks: [], secrets: [], chases: [], races: [], twins: [], splates: [], sgates: [], stickers: [], wardrobes: [], gwalls: [], crates: [], bplates: [], bgates: [], owls: [], pieces: [], ptiles: [], pgates: [], carries: [], dgates: [], critters: [], clams: [], conches: [], anchors: [], icicles: [], garlands: [], starfalls: [], seesaws: [], dbridges: [], asteroids: [], zerogs: [], slings: [], flies43: [], sylls: [] };
   const later = [];
   const api = {
     ground(x0, x1, top) { top = top == null ? 10 : top; for (let x = x0; x < x1; x++) for (let y = top; y < ROWS; y++) set(x, y, 1); },
@@ -8698,6 +8870,19 @@ function buildLevel(idx) {
       for (const o of opts) set(o.tx, o.ty, 2);
       for (let y = 1; y < 10; y++) set(door, y, 2);
       L.quizzes.push({ kind: 'numseq', seq, ans, opts, door, top: 1 });
+    },
+    // річка з течією (частина 43): дно на рядку 11, течія зносить назад, тож уплав не перебратися
+    river(x0, x1) { for (let x = x0; x < x1; x++) set(x, 11, 1); L.water.push({ x0: x0 * T, x1: x1 * T, y: 10 * T + 6, flow: -140 }); },
+    // частина 43: рогатка на землі в x; aim — стовпчик, куди цілиться бот
+    sling(x, aim) { later.push(() => L.slings.push({ x: x * T + 12, gy: groundY(x), aim })); },
+    // n світлячків біля (x, row)
+    fireflies(x, row, n) { n = n || 3; for (let i = 0; i < n; i++) L.flies43.push({ hx: (x + (i - (n - 1) / 2) * 1.6) * T + 12, hy: (row + (i % 2) * 0.8) * T + 12, ph: i * 1.9 + x }); },
+    // «Склади слово»: pic — картинка, cards — склади на кубиках зліва направо, parts — правильний порядок
+    syllq(x, pic, cards, parts, door) {
+      const cs = cards.map((s, j) => ({ tx: x + j * 3, ty: 6, s }));
+      for (const o of cs) set(o.tx, o.ty, 2);
+      for (let y = 1; y < 10; y++) set(door, y, 2);
+      L.sylls.push({ pic, parts, cards: cs, door });
     },
     // «Хто живе в морі?»: ans — морська тваринка (fish, crab, octopus, starfish, seahorse, whale, turtle, jelly), wrong — дві тваринки з суші (cat, dog, hen, pig)
     seaq(x, ans, wrong, door, pos) {

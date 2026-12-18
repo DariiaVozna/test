@@ -31,10 +31,12 @@ for (const at of [0.55, 0.75]) ACTS.push({ jump: true, dir: 1, hold: 1, shootAt:
 for (const at of [0.05, 0.7]) ACTS.push({ jump: true, dir: 1, hold: 1, shootAt: at, air: true });
 // парасолька: довгий стрибок, «Стрибок» тримаємо весь політ
 for (const d of [1, -1, 0]) ACTS.push({ jump: true, dir: d, hold: 6, glide: true });
+// рогатка (частина 43): натягуємо гумку різний час і відпускаємо
+if (!process.env.NOSLING) for (const c of [0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.1]) ACTS.push({ sling: c });
 function act(a) {
   const P = G.P, h0 = P.hearts; let t = 0, left = false;
   const bub0 = !!P.bub, hang0 = !!P.hang, can0 = !!P.inCannon;
-  const T_MAX = a.wait || (a.swim ? 1.1 : a.climb ? 2 : a.big ? 1.1 : a.shoot ? 0.3 : a.glide ? 6 : a.hook ? 1.6 : 2.6);
+  const T_MAX = a.wait || (a.swim ? 1.1 : a.climb ? 2 : a.big ? 1.1 : a.shoot ? 0.3 : a.glide ? 6 : a.hook ? 1.6 : a.sling != null ? a.sling + 2.6 : 2.6);
   while (t < T_MAX) {
     In.left = In.right = In.jumpP = In.shootP = In.shootR = In.shoot = false; In.jump = false;
     let d = a.dir || 0; if (a.dd && t < a.dd) d = 0; if (a.back && t > a.back) d = -d;
@@ -45,6 +47,7 @@ function act(a) {
     if (a.hook) { In.left = In.right = false; P.dir = a.dir; if (t === 0) { In.shootP = true; In.shoot = true; } else if (t < STEP * 1.5) In.shootR = true; }
     if (a.shoot) { In.left = In.right = false; P.dir = a.dir; if (t === 0) { In.shootP = true; In.shoot = true; } else if (t < STEP * 1.5) In.shootR = true; }
     if (a.shootAt != null) { if (Math.abs(t - a.shootAt) < STEP / 2) { In.shootP = true; In.shoot = true; } else if (Math.abs(t - a.shootAt - STEP) < STEP / 2) In.shootR = true; }
+    if (a.sling != null) { if (t === 0) { In.shootP = true; In.shoot = true; } else if (t < a.sling - STEP / 2) In.shoot = true; else if (t < a.sling + STEP / 2) In.shootR = true; }
     if (a.big) { In.left = In.right = false; P.dir = a.dir; if (t === 0) { In.shootP = true; In.shoot = true; } else if (t < 0.65) In.shoot = true; else if (t < 0.65 + STEP * 1.5) In.shootR = true; }
     P.inv = 99; P.wingsT = 0; P.magnetT = 0; P.candyT = 0; P.frostT = 0; P.shield = false;
     update(STEP); t += STEP;
@@ -53,7 +56,7 @@ function act(a) {
     if (!P.onGround) left = true;
     if (a.walk) { if (t >= a.walk) break; }
     else if (a.hook) { if (t > 0.05 && (!P.hook || P.hook.phase === 'hang')) break; }
-    else if ((a.jump) && left && P.onGround && t > 0.1) break;
+    else if ((a.jump || a.sling != null) && left && P.onGround && t > 0.1) break;
     if (a.jump && P.cling && t > 0.05) break;
     // сіли в бульбашку чи гармату або вхопилися за поручні — зупиняємося, щоб далі вибирати нову дію
     if (t > 0.05 && ((P.bub && !bub0) || (P.hang && !hang0) || (P.inCannon && !can0))) break;
@@ -76,7 +79,7 @@ function keyOf(TB) {
   // рівень води в лагуні з мушлею-сурмою важить лише тоді, коли єдиноріжка біля цієї лагуни
   const pcx = P.x + P.w / 2, cs = G.conches.map(c => pcx > c.x - 4 * T && pcx < c.zone.x1 + 2 * T ? c.state[0] + (c.state === 'high' ? Math.floor(c.st / 3) : '') : '').join('');
   const gp = (G.garlands || []).map(g => pcx > g.x0 * T - 6 * T && pcx < g.x1 * T + 2 * T ? Math.floor(g.p * 2) : '').join('.');
-  const ssk = (G.seesaws || []).map(q => Math.abs(pcx - (q.x + 2) * T) < 8 * T ? q.state[0] + Math.floor(q.st * 2) : '').join('') + (P.ship ? 'S' + Math.round(P.ship.y / 8) + P.ship.state[0] : '') + (P.zeroG ? 'Z' + Math.round(P.vy / 30) : '');
+  const ssk = (G.seesaws || []).map(q => Math.abs(pcx - (q.x + 2) * T) < 8 * T ? q.state[0] + Math.floor(q.st * 2) : '').join('') + (P.ship ? 'S' + Math.round(P.ship.y / 8) + P.ship.state[0] : '') + (P.zeroG ? 'Z' + Math.round(P.vy / 30) : '') + (P.sling ? 'L' : '');
   return [ssk, gp, cs, P.hook ? 'k' + P.hook.phase[0] : '', P.hookPow ? 1 : 0, Math.round(P.x / 7), Math.round(P.y / 7), mv, P.vine ? 1 : 0, P.mini ? 1 : 0, wz ? 1 : 0, G.keysHeld, G.sw ? 1 : 0, TB ? Math.floor(G.t / TB) % 8 : 0, G.paint || '', (G.doorOpen || []).map(Number).join(''), st, P.boostT > 0 ? 1 : 0, P.big ? Math.ceil(P.bigT / 3) : 0, mv8, G.season || '', P.mount ? 1 : 0, P.swing ? G.rings.indexOf(P.swing) + ':' + Math.round(P.swing.th * 4) + ':' + Math.round(P.swing.om) : '', P.cling || 0, G.crystals.map(c => Math.ceil(c.t / 2)).join(''), G.movers.filter(m => m.pulley && m.lead).map(m => Math.round(m.y / 8)).join('.'), Math.ceil((G.timeStop || 0) / 2), P.bub ? 'b' + G.soaps.indexOf(P.bub) : '', G.soaps.map(q => q.state === 'idle' ? 1 : 0).join(''), P.hang ? 'h' : '', G.nutWheels.map(w => Math.round(w.p * 8) + (w.full ? 'f' + Math.ceil(w.hold) : '')).join('.'), P.inCannon && P.inCannon.swc ? Math.round(P.inCannon.ang * 12) : '', P.tramp + (P.trampT > 0 ? 't' : ''), G.balls12.map(b => Math.round(b.x / 12) + ':' + Math.round(b.y / 12)).join('.'), G.goals.map(g => g.scored ? 1 : 0).join(''), G.mirrors.map(m => m.d > 0 ? 1 : 0).join(''), G.suns.map(q => q.on ? 1 : 0).join(''), G.swappers.map(w => Math.round(w.x / 12) + ':' + Math.round(w.y / 12)).join('.'), G.movers.filter(m => m.sailboat).map(m => Math.round(m.x / 12) + ':' + Math.round(m.vx / 50)).join('.'), G.foods.map(f => f.state[0]).join(''), G.animals.map(a => (a.fed ? 1 : 0) + (a.m ? (a.m.hippo ? a.m.state[0] : Math.round(a.m.y / 12)) : '')).join('.'), G.padSets.map(q => q.solved ? 's' : q.prog).join(''), P.hotair ? 'H' + Math.round(P.hotair.vy / 30) : '', G.movers.filter(m => m.hotair).map(m => m.state[0] + Math.round(m.x / 8) + ':' + Math.round(m.y / 8)).join('.'), G.movers.filter(m => m.snowball).map(m => Math.round(m.cx / 8) + ':' + Math.round(m.r / 3)).join('.'), G.runners.map(r => r.state === 'caught' ? 'c' : Math.round(r.x / 12)).join('.'), P.sled ? 'S' + Math.round(P.sledStun * 4) : '', G.sleds.map(q => q.state[0]).join(''), Math.ceil((P.pogoT || 0) / 2), P.cloudN || 0, G.movers.filter(m => m.pump).map(m => m.level).join(''), G.bridges19.map(b => b.on ? Math.ceil(b.t / 2) : 0).join(''), G.movers.filter(m => m.lift19 || m.stork).map(m => (m.state || '')[0] + Math.round(m.x / 8) + ':' + Math.round(m.y / 8) + (m.level || '')).join('.'), G.movers.filter(m => m.tmpCloud && m.state !== 'gone').map(m => Math.round(m.x / 8) + ':' + Math.round(m.y / 8) + ':' + Math.ceil(m.life)).join('.'), P.plane ? 'P' + Math.round(P.plane.vy / 20) + ':' + P.plane.puffs : '', G.movers.filter(m => m.plane).map(m => m.state[0] + Math.round(m.x / 8) + ':' + Math.round(m.y / 8)).join('.'), G.planeRings.map(r => r.got ? 1 : 0).join(''), G.movers.filter(m => m.scoop && Math.abs(m.x - P.x) < 8 * T).map(m => m.state[0] + Math.round(m.life * 3) + (m.state === 'gone' ? Math.ceil(m.t) : '')).join(''), Math.ceil((P.rainbowT || 0) / 2), P.rainbowT > 0 && P.rbY != null ? Math.round(P.rbY / 12) : '', (P.onMover && P.onMover.rbSeg ? 'R' + Math.ceil(P.onMover.life) : ''), G.powers.filter(p => p.k === 'rainbow').map(p => p.got ? 1 : 0).join(''), P.seahorse ? 'SH' : '', G.seahorses.map(q => q.state[0] + Math.round(q.hx / 24) + ':' + Math.round(q.hy / 24)).join('.'), G.sadClouds.map(q => q.happy ? 1 : 0).join(''), G.tickles.map(f => f.happy ? 1 : 0).join(''), G.movers.filter(m => m.mood).map(m => m.state[0] + Math.round(m.y / 8)).join('.'), Math.ceil((P.umbT || 0) / 5), Math.ceil((P.airT || 0) / 3), P.airT > 0 && P.airY != null ? Math.round(P.airY / 12) : '', G.rockets.map(r => r.state[0]).join(''), Math.ceil((P.gloveT || 0) / 5)].join(',');
 }
 function explore(idx, opts) {
@@ -87,7 +90,9 @@ function explore(idx, opts) {
   // ворота частини 37 (розфарбуй плитки, віднеси річ) відчиняємо одразу: їх проходить бот у check.js, а тут шукаємо, куди можна дострибнути
   for (const g of (G.pgates || []).concat(G.dgates || [])) { g.open = true; for (let y = g.top; y < 10; y++) if (G.map[y * G.Wt + g.x] === 2) G.map[y * G.Wt + g.x] = 0; }
   // двері «Хто живе в морі?» (частина 38) теж: правильний кубик стукає бот у check.js
-  for (const q of (G.quizzes || [])) if (['sea', 'pattern', 'oddq', 'numseq', 'syll', 'coins', 'legs'].includes(q.kind)) { q.solved = true; for (let y = q.top; y < 10; y++) if (G.map[y * G.Wt + q.door] === 2) G.map[y * G.Wt + q.door] = 0; }
+  for (const q of (G.quizzes || [])) if (['sea', 'pattern', 'odd', 'numseq', 'coins', 'legs', 'bugs'].includes(q.kind)) { q.solved = true; for (let y = q.top; y < 10; y++) if (G.map[y * G.Wt + q.door] === 2) G.map[y * G.Wt + q.door] = 0; }
+  // «Склади слово» (частина 43): склади по черзі стукає бот у check.js
+  for (const q of (G.sylls || [])) { q.done = true; for (let y = 1; y < 10; y++) if (G.map[y * G.Wt + q.door] === 2) G.map[y * G.Wt + q.door] = 0; }
   // підйомні мости частини 41 опускаємо одразу: мішень у стрибку збиває бот у check.js
   for (const q of (G.dbridges || [])) { q.state = 'down'; q.ang = 0; for (let y = 10 - q.n; y < 10; y++) if (G.map[y * G.Wt + q.x1 - 1] === 24) G.map[y * G.Wt + q.x1 - 1] = 0; for (let x = q.x0; x < q.x1; x++) G.map[10 * G.Wt + x] = 24; }
   const limitX = G.arena ? G.arena.x0 : Infinity;
@@ -103,6 +108,7 @@ function explore(idx, opts) {
     for (const a of ACTS) {
       if (a.swim && !waterAt(s.P.x + s.P.w / 2, s.P.y + s.P.h / 2)) continue;
       if (a.climb && !s.vines.length) continue;
+      if (a.sling != null && !s.P.sling) continue;
       if (a.hook && !(s.P.hookPow && s.anchors.length)) continue;
       const sail = s.movers.some(m => m.sailboat);
       if (a.big && s.map.indexOf(18) < 0 && !s.crystals.length && !s.mirrors.length && !s.swappers.length) continue;
