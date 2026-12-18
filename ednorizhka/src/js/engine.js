@@ -450,6 +450,7 @@ function updateBoss(dt) {
   if (B.kind === 'comet') return updateCometBoss(dt);
   if (B.kind === 'pecker') return updatePeckerBoss(dt);
   if (B.kind === 'sphinx') return updateSphinxBoss(dt);
+  if (B.kind === 'spider') return updateSpiderBoss(dt);
   if (B.kind === 'wizard') return updateWizardBoss(dt);
   if (B.kind === 'medusa') return updateMedusaBoss(dt);
   if (B.kind === 'robot') return updateRobotBoss(dt);

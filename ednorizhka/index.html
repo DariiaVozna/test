@@ -3048,6 +3048,7 @@ function drawBolt2(c, b) {
     case 'acorn43': drawAcorn43(c, b); return true;
     case 'chip43': drawChip43(c, b); return true;
     case 'sball44': drawSBall44(c, b); return true;
+    case 'web45': drawWeb45(c, b); return true;
   }
   return false;
 }
@@ -13785,6 +13786,280 @@ function drawSBall44(c, b) {
   c.save(); c.fillStyle = 'rgba(230,190,120,.6)'; for (let i = 0; i < 3; i++) { circ(c, b.x + b.r + 4 + i * 6, b.y + b.r - 3 - i, 3 - i * 0.7); c.fill(); } c.restore();
 }
 
+/* ===== Частина 45 «Мурашине царство»: теми й фони, мурахи з листочками, крилатки, «Скільки ніжок?», Павук Плетун ===== */
+const MEADOW45 = { sky: ['#a8e4ff', '#d8f4ff', '#f4ffe8'], panel: '#2a4a2a', top: '#6fd65e', topHi: '#a8f08a', topLo: '#43a843', fill: '#8a5a3a', fillLo: '#74482c', dots: ['#a8744a', '#5a3a20', '#c8946a'], block: 'leafblock', ice: false, topStyle: 'grass', dotShape: 'pebble' };
+Object.assign(THEMES, {
+  grassjungle: Object.assign({}, THEMES.forest, MEADOW45),
+  anthill: Object.assign({}, THEMES.forest, MEADOW45, { sky: ['#6a4428', '#8a5c36', '#a8744a'], top: '#b8885a', topHi: '#d8a878', topLo: '#8a5a3a', topStyle: 'stone', block: 'stumpblock' }),
+  maplegrove: Object.assign({}, THEMES.forest, MEADOW45, { sky: ['#ffd8a0', '#ffe8c8', '#fff6e8'], top: '#e8a040', topHi: '#ffc870', topLo: '#c07a28', topStyle: 'leaves' }),
+  dewgarden: Object.assign({}, THEMES.forest, MEADOW45, { sky: ['#ffd0e8', '#e8e8ff', '#f0fff4'] }),
+  spiderweb: Object.assign({}, THEMES.forest, MEADOW45, { sky: ['#5a4a8a', '#8a76b0', '#c8b8d8'], top: '#5aa85a', topHi: '#8ac87a', topLo: '#3a7a3a' }),
+});
+
+/* ===== Фони: велетенська трава, мурашник, клени, роса, павутина ===== */
+function blade45(c, x, base, h, bend, col) {
+  c.fillStyle = col; c.beginPath(); c.moveTo(x - 5, base); c.quadraticCurveTo(x - 4 + bend * 0.4, base - h * 0.6, x + bend, base - h); c.quadraticCurveTo(x + 4 + bend * 0.4, base - h * 0.6, x + 5, base); c.closePath(); c.fill();
+}
+function daisy45(c, x, y, r, col) {
+  c.fillStyle = col; for (let i = 0; i < 8; i++) { const a = i * TAU / 8; ell(c, x + Math.cos(a) * r, y + Math.sin(a) * r, r * 0.7, r * 0.35, a); c.fill(); }
+  c.fillStyle = '#ffd23f'; circ(c, x, y, r * 0.55); c.fill();
+}
+function bgGrassJungle(c, viewW, camX, t) {
+  for (let i = 0; i < 4; i++) { const x = wrapX(i * 260 - camX * 0.05 + t * 4, viewW + 300) - 150; puffCloud(c, x, 30 + (i % 2) * 22, 0.85, 'rgba(255,255,255,.95)'); }
+  for (let i = 0; i < 18; i++) { const x = wrapX(i * 60 - camX * 0.15, viewW + 80) - 40; blade45(c, x, 230, 150 + (i % 4) * 26, Math.sin(t * 0.8 + i) * 6 + (i % 3 - 1) * 14, '#8fd67a'); }
+  for (let i = 0; i < 5; i++) { const x = wrapX(i * 210 + 60 - camX * 0.22, viewW + 220) - 110, y = 70 + (i % 3) * 26; c.strokeStyle = '#5aae5a'; c.lineWidth = 4; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 4, 240); c.stroke(); daisy45(c, x, y, 18, ['#ffffff', '#ffb0d8', '#ffe08a'][i % 3]); }
+  for (let i = 0; i < 22; i++) { const x = wrapX(i * 44 - camX * 0.35, viewW + 60) - 30; blade45(c, x, 240, 90 + (i % 5) * 18, Math.sin(t + i * 1.7) * 4 + (i % 3 - 1) * 10, '#5ec05a'); }
+}
+function bgAnthill(c, viewW, camX, t) {
+  const off = camX * 0.3;
+  c.fillStyle = '#7a5434'; c.fillRect(0, 0, viewW + 1, 240);
+  // тунелі мурашника
+  c.fillStyle = '#5a3a20';
+  for (let i = 0; i < 6; i++) { const x = wrapX(i * 190 - off, viewW + 220) - 110, y = 50 + (i % 3) * 50; ell(c, x, y, 46, 16); c.fill(); c.fillRect(x + 30, y - 6, 120, 12); ell(c, x + 150, y + 20, 22, 14); c.fill(); }
+  // зернятка й мурашки в тунелях
+  for (let i = 0; i < 10; i++) { const R = rng(30 + i), x = wrapX(R() * 1400 - off - t * 18 * (i % 2 ? 1 : -1), viewW + 40) - 20, y = 50 + Math.floor(R() * 3) * 50 + 4; c.fillStyle = '#2a1a10'; ell(c, x, y, 4, 2.4); c.fill(); circ(c, x + 4, y - 1, 2); c.fill(); c.fillStyle = '#f0e0a0'; ell(c, x - 1, y - 5, 3, 2); c.fill(); }
+  for (let i = 0; i < 30; i++) { const R = rng(90 + i), x = wrapX(R() * 1600 - off * 1.2, viewW + 20) - 10, y = R() * 230; c.fillStyle = 'rgba(40,24,12,.35)'; circ(c, x, y, 1.5 + R() * 2); c.fill(); }
+}
+function bgMapleGrove(c, viewW, camX, t) {
+  for (let i = 0; i < 3; i++) { const x = wrapX(i * 300 - camX * 0.05 + t * 4, viewW + 300) - 150; puffCloud(c, x, 34 + (i % 2) * 20, 0.85, 'rgba(255,255,255,.9)'); }
+  hill(c, viewW, 170, 14, 0.008, 0.4, camX * 0.08, '#f0c890');
+  for (let i = 0; i < 7; i++) {
+    const x = wrapX(i * 150 - camX * 0.2, viewW + 180) - 90;
+    c.fillStyle = '#7a4a2a'; c.fillRect(x - 6, 120, 12, 100);
+    for (const [dx, dy, r, col] of [[-26, -4, 30, '#ff8a3d'], [24, 0, 28, '#ffb03d'], [0, -24, 34, '#ff6a3d'], [0, 10, 26, '#ffc84a']]) { c.fillStyle = col; circ(c, x + dx, 110 + dy, r); c.fill(); }
+  }
+  // кружляють листочки й крилатки
+  for (let i = 0; i < 9; i++) { const R = rng(120 + i), x = wrapX(R() * 1200 - camX * 0.3 + Math.sin(t + i) * 20, viewW + 40) - 20, y = (R() * 260 + t * 26) % 260; c.save(); c.translate(x, y); c.rotate(t * 3 + i); c.fillStyle = ['#ff8a3d', '#ffb03d', '#c86a2a'][i % 3]; ell(c, 0, 0, 5, 2.5); c.fill(); c.restore(); }
+  hill(c, viewW, 214, 8, 0.02, 1.1, camX * 0.45, '#f4b860');
+}
+function bgDewGarden(c, viewW, camX, t) {
+  const sx = viewW * 0.2, g = c.createRadialGradient(sx, 60, 4, sx, 60, 70); g.addColorStop(0, 'rgba(255,250,230,1)'); g.addColorStop(0.4, 'rgba(255,230,200,.6)'); g.addColorStop(1, 'rgba(255,230,200,0)'); c.fillStyle = g; circ(c, sx, 60, 70); c.fill();
+  for (let i = 0; i < 6; i++) {
+    const x = wrapX(i * 170 + 40 - camX * 0.18, viewW + 200) - 100, y = 90 + (i % 3) * 24;
+    c.strokeStyle = '#6ac06a'; c.lineWidth = 4; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 10, 170, x + 2, 240); c.stroke();
+    // тюльпан
+    c.fillStyle = ['#ff7ab8', '#ffb03d', '#c890ff'][i % 3]; c.beginPath(); c.moveTo(x - 14, y); c.quadraticCurveTo(x - 16, y - 24, x - 6, y - 26); c.lineTo(x, y - 16); c.lineTo(x + 6, y - 26); c.quadraticCurveTo(x + 16, y - 24, x + 14, y); c.quadraticCurveTo(x, y + 10, x - 14, y); c.fill();
+    // росинка на листку
+    c.fillStyle = '#6ac06a'; ell(c, x + 14, 190, 18, 6, -0.4); c.fill();
+    c.fillStyle = 'rgba(200,240,255,.8)'; circ(c, x + 20, 182, 5); c.fill(); c.fillStyle = 'rgba(255,255,255,.9)'; circ(c, x + 18, 180, 1.6); c.fill();
+  }
+  for (let i = 0; i < 20; i++) { const x = wrapX(i * 50 - camX * 0.35, viewW + 60) - 30; blade45(c, x, 240, 60 + (i % 5) * 14, Math.sin(t + i) * 3, '#7ad070'); }
+}
+function bgSpiderWeb(c, viewW, camX, t) {
+  moon40(c, viewW * 0.78, 52);
+  for (let i = 0; i < 16; i++) { const x = wrapX(i * 70 - camX * 0.15, viewW + 90) - 45; blade45(c, x, 236, 130 + (i % 4) * 24, (i % 3 - 1) * 12, '#4a6a5a'); }
+  // павутина
+  const off = camX * 0.2;
+  for (let i = 0; i < 3; i++) {
+    const cx = wrapX(i * 380 + 120 - off, viewW + 400) - 200, cy = 70;
+    c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 1;
+    for (let k = 0; k < 10; k++) { const a = k * TAU / 10; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * 90, cy + Math.sin(a) * 90); c.stroke(); }
+    for (let r = 14; r < 90; r += 14) { c.beginPath(); for (let k = 0; k <= 10; k++) { const a = k * TAU / 10, rr2 = r + Math.sin(k * 2) * 2; const px = cx + Math.cos(a) * rr2, py = cy + Math.sin(a) * rr2; if (k === 0) c.moveTo(px, py); else c.lineTo(px, py); } c.stroke(); }
+  }
+  for (let i = 0; i < 20; i++) { const x = wrapX(i * 48 - camX * 0.35, viewW + 60) - 30; blade45(c, x, 240, 70 + (i % 5) * 16, Math.sin(t * 0.7 + i) * 4, '#3a7a4a'); }
+}
+Object.assign(BG2, { grassjungle: bgGrassJungle, anthill: bgAnthill, maplegrove: bgMapleGrove, dewgarden: bgDewGarden, spiderweb: bgSpiderWeb });
+
+/* ===== Мурахи з листочками ===== */
+function antBody45(c, x, y, dir, t, s) {
+  // мураха стоїть на (x, y) — лапки внизу, голова в бік руху
+  c.save(); c.translate(x, y); c.scale((dir || 1) * (s || 1), s || 1); c.lineJoin = 'round'; c.lineCap = 'round';
+  c.strokeStyle = INK; c.lineWidth = 1.2;
+  for (let i = 0; i < 3; i++) { const k = Math.sin(t * 14 + i * 2) * 2.5; c.beginPath(); c.moveTo(-4 + i * 4, -7); c.lineTo(-7 + i * 4 + k, 0); c.stroke(); }
+  c.fillStyle = '#3a2418'; ell(c, -7, -9, 5, 4); c.fill(); c.stroke(); ell(c, 0, -9, 3, 2.6); c.fill(); c.stroke(); circ(c, 6, -11, 3.6); c.fill(); c.stroke();
+  c.fillStyle = '#ffffff'; circ(c, 7.4, -12, 1.2); c.fill(); c.fillStyle = INK; circ(c, 7.8, -12, 0.6); c.fill();
+  c.beginPath(); c.moveTo(7, -14); c.quadraticCurveTo(9, -19, 12, -19); c.stroke();
+  // лапки-руки тримають листочок угорі
+  c.beginPath(); c.moveTo(1, -11); c.lineTo(0, -17); c.moveTo(5, -13); c.lineTo(5, -18); c.stroke();
+  c.restore();
+}
+function leaf45(c, x, y, w, col) {
+  c.save(); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 1.3; c.fillStyle = col || '#6ccf58';
+  c.beginPath(); c.moveTo(x, y + 3); c.quadraticCurveTo(x + w * 0.5, y - 7, x + w, y + 3); c.quadraticCurveTo(x + w * 0.5, y + 9, x, y + 3); c.closePath(); c.fill(); c.stroke();
+  c.strokeStyle = 'rgba(40,90,30,.6)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + 3, y + 3); c.lineTo(x + w - 3, y + 2); c.stroke();
+  for (let i = 1; i < 4; i++) { const xx = x + w * i / 4; c.beginPath(); c.moveTo(xx, y + 2.5); c.lineTo(xx + 4, y - 1); c.moveTo(xx, y + 2.5); c.lineTo(xx + 4, y + 6); c.stroke(); }
+  c.restore();
+}
+function drawAntLoop45(c, a, t) {
+  // стебла, якими мурахи лізуть, і гілочка-місток угорі
+  c.save(); c.lineCap = 'round';
+  for (const [x, gy] of [[a.cx0, a.gy0], [a.cx1, a.gy1]]) {
+    c.strokeStyle = '#3a8a3a'; c.lineWidth = 7; c.beginPath(); c.moveTo(x + 14, gy); c.lineTo(x + 14, a.top + 24); c.stroke();
+    c.strokeStyle = '#6ccf58'; c.lineWidth = 4; c.beginPath(); c.moveTo(x + 14, gy); c.lineTo(x + 14, a.top + 24); c.stroke();
+    // мурашник біля землі
+    c.fillStyle = '#a8744a'; c.strokeStyle = INK; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x - 30, gy); c.quadraticCurveTo(x, gy - 30, x + 30, gy); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#3a2418'; ell(c, x, gy - 6, 9, 6); c.fill();
+  }
+  c.strokeStyle = '#8a5a30'; c.lineWidth = 6; c.beginPath(); c.moveTo(a.cx0 + 10, a.top + 22); c.lineTo(a.cx1 + 18, a.top + 22); c.stroke();
+  c.strokeStyle = '#b8844a'; c.lineWidth = 3; c.beginPath(); c.moveTo(a.cx0 + 10, a.top + 21); c.lineTo(a.cx1 + 18, a.top + 21); c.stroke();
+  c.restore();
+}
+function drawLeafMover45(c, m) {
+  if (m.state === 'gone') return;
+  const a = G.antLoops[m.loop], t = G.t, cx = m.x + m.w / 2;
+  const vertical = Math.abs(cx - a.cx0) < 2 || Math.abs(cx - a.cx1) < 2, dir = Math.abs(cx - a.cx1) < 2 && vertical ? 1 : 1;
+  const gy = cx < (a.cx0 + a.cx1) / 2 ? a.gy0 : a.gy1;
+  if (vertical && m.y + 22 < gy) { c.save(); c.translate(cx + 8, m.y + 14); c.rotate(Math.abs(cx - a.cx0) < 2 ? -Math.PI / 2 : Math.PI / 2); antBody45(c, 0, 0, 1, t, 1); c.restore(); }
+  else if (!vertical) antBody45(c, cx - 4, m.y + 21, dir, t, 1);
+  leaf45(c, m.x, m.y, m.w);
+}
+function drawMaple45(c, m) {
+  if (m.state === 'gone') return;
+  const x = m.x + m.w / 2, y = m.y + 3, sp = Math.sin(m.ph * 5);
+  c.save(); c.translate(x, y); c.lineJoin = 'round'; c.lineCap = 'round';
+  // пара крилаток кленового насіння: два прозорі крильця з жилками ростуть від горішків угору-вбік
+  for (const s of [-1, 1]) {
+    c.save(); c.scale(s * (0.7 + 0.3 * Math.abs(sp)), 1); c.rotate(-0.32);
+    const g = c.createLinearGradient(0, 0, 20, 0); g.addColorStop(0, '#d9a040'); g.addColorStop(1, '#ffe08a');
+    c.fillStyle = g; c.strokeStyle = '#8a5a20'; c.lineWidth = 1.1;
+    c.beginPath(); c.moveTo(1, 1); c.quadraticCurveTo(8, -7, 19, -6); c.quadraticCurveTo(23, -2, 19, 2); c.quadraticCurveTo(10, 4, 1, 3); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle = 'rgba(140,90,30,.55)'; c.lineWidth = 0.8;
+    for (let k = 0; k < 4; k++) { c.beginPath(); c.moveTo(3 + k * 3, 1); c.quadraticCurveTo(7 + k * 3, -3, 10 + k * 3, -5 + k * 0.5); c.stroke(); }
+    c.restore();
+  }
+  c.fillStyle = '#9a5a24'; c.strokeStyle = INK; c.lineWidth = 1.1;
+  ell(c, -3, 3, 4, 3.4); c.fill(); c.stroke(); ell(c, 3, 3, 4, 3.4); c.fill(); c.stroke();
+  c.restore();
+}
+const drawMover21base45 = drawMover21;
+drawMover21 = function (c, m) {
+  if (m.leaf45) { drawLeafMover45(c, m); return true; }
+  if (m.maple45) { drawMaple45(c, m); return true; }
+  return drawMover21base45(c, m);
+};
+
+/* ===== «Скільки ніжок?» ===== */
+function drawCritter45(c, k, x, y, s, t) {
+  c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = 1.2;
+  if (k === 'ant') { antBody45(c, 0, 8, 1, 0, 1); }
+  else if (k === 'spider') {
+    for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(sd * 4, -2 + i * 2); c.quadraticCurveTo(sd * 10, -8 + i * 3, sd * 13, 2 + i * 2.5); c.stroke(); }
+    c.fillStyle = '#4a3a6a'; ell(c, 0, 0, 6, 7); c.fill(); c.stroke(); circ(c, 0, -7, 4); c.fill(); c.stroke();
+    c.fillStyle = '#ffffff'; circ(c, -1.6, -8, 1.3); c.fill(); circ(c, 1.6, -8, 1.3); c.fill();
+  } else if (k === 'ladybug') {
+    for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(sd * 6, -2 + i * 4); c.lineTo(sd * 10, i * 4); c.stroke(); }
+    c.fillStyle = '#e8303a'; circ(c, 0, 1, 8); c.fill(); c.stroke(); c.fillStyle = INK; circ(c, 0, -8, 4); c.fill(); c.beginPath(); c.moveTo(0, -6); c.lineTo(0, 9); c.stroke();
+    for (const [dx, dy] of [[-4, -1], [4, -1], [-3, 4], [3, 4]]) { circ(c, dx, dy, 1.6); c.fill(); }
+  } else if (k === 'bird') {
+    c.fillStyle = '#7ac0ff'; ell(c, 0, 0, 8, 6.5); c.fill(); c.stroke(); circ(c, 6, -5, 4.4); c.fill(); c.stroke();
+    c.fillStyle = '#ffc23f'; c.beginPath(); c.moveTo(10, -5); c.lineTo(14, -4); c.lineTo(10, -3); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = INK; circ(c, 7, -6, 0.9); c.fill();
+    c.strokeStyle = '#e09030'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(-2, 6); c.lineTo(-3, 11); c.moveTo(2, 6); c.lineTo(3, 11); c.stroke();
+  } else if (k === 'cat') {
+    c.fillStyle = '#ffb060'; ell(c, -2, 0, 9, 6); c.fill(); c.stroke(); circ(c, 7, -5, 5); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(4, -9); c.lineTo(5, -13); c.lineTo(7, -10); c.moveTo(8, -10); c.lineTo(10, -13); c.lineTo(11, -8); c.fill(); c.stroke();
+    for (const x of [-8, -4, 2, 5]) { c.beginPath(); c.moveTo(x, 5); c.lineTo(x, 11); c.stroke(); }
+    c.fillStyle = INK; circ(c, 6, -6, 0.8); c.fill(); circ(c, 9, -6, 0.8); c.fill();
+  } else if (k === 'snail') {
+    c.fillStyle = '#c8e090'; c.beginPath(); c.moveTo(-10, 6); c.lineTo(10, 6); c.quadraticCurveTo(14, 4, 12, -2); c.lineTo(10, 2); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#e8a050'; circ(c, -1, -1, 7); c.fill(); c.stroke(); c.beginPath(); c.arc(-1, -1, 3.5, 0, TAU * 0.8); c.stroke();
+    c.beginPath(); c.moveTo(11, -1); c.lineTo(12, -7); c.moveTo(12, 0); c.lineTo(15, -5); c.stroke();
+  }
+  c.restore();
+}
+function drawLegsBoard45(c, q, t) {
+  const o = q.opts[1], cx = o.tx * T + 12, y = 2 * T - 8, n = q.who.length, w = Math.max(100, n * 36 + 24), h = 62;
+  c.save(); c.lineJoin = 'round';
+  c.strokeStyle = '#6a8a4a'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(cx - 34, y); c.lineTo(cx - 26, y - 22); c.moveTo(cx + 34, y); c.lineTo(cx + 26, y - 22); c.stroke();
+  c.fillStyle = '#4a7a3a'; c.strokeStyle = INK; c.lineWidth = 1.4; rr(c, cx - w / 2 - 4, y - 4, w + 8, h + 8, 7); c.fill(); c.stroke();
+  const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, q.solved ? '#e8ffe0' : '#f4ffe8'); g.addColorStop(1, q.solved ? '#c8f4c0' : '#d8f0c0');
+  c.fillStyle = g; rr(c, cx - w / 2, y, w, h, 5); c.fill();
+  txt24(c, 'Скільки ніжок?', cx, y + 11, 11, '#2a5a2a', '#ffffff', 3);
+  const x0 = cx - (n - 1) * 36 / 2;
+  for (let i = 0; i < n; i++) { const x = x0 + i * 36; drawCritter45(c, q.who[i], x, y + 36 + Math.sin(t * 3 + i) * 1, 1.2, t); if (i < n - 1) txt24(c, '+', x + 18, y + 36, 11, '#2a5a2a', '#ffffff', 0.1); if (q.solved) txt24(c, String(LEGS45[q.who[i]]), x, y + 54, 9, '#2a7a2a', '#ffffff', 2); }
+  if (!q.solved) txt24(c, '?', cx + w / 2 - 10, y + 54, 12, '#ff4fa3', '#ffffff', 2);
+  c.restore();
+}
+function drawLegsCard45(c, q, o, t) {
+  const good = q.solved && o.n === q.ans, bad = q.wrongT > 0 && q.wrongTx === o.tx, wob = bad ? Math.sin(q.wrongT * 40) * 3 : 0;
+  const x = o.tx * T + 12 + wob, y = o.ty * T;
+  c.save(); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 1.4;
+  c.fillStyle = good ? '#7fe08a' : bad ? '#ffb0b0' : '#f4ffe8';
+  rr(c, x - 17, y - 10, 34, T + 10, 6); c.fill(); c.stroke();
+  txt24(c, String(o.n), x, y + T / 2 - 3, 15, INK, '#ffffff', 3);
+  if (!q.solved) { c.globalAlpha = 0.4 + 0.3 * Math.sin(t * 5 + o.tx); c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(x - 4, y + T + 3); c.lineTo(x + 4, y + T + 3); c.lineTo(x, y + T + 8); c.closePath(); c.fill(); }
+  c.restore();
+}
+const drawQuizBoardBase45 = drawQuizBoard;
+drawQuizBoard = function (c, q, t) { if (q.kind === 'legs') return drawLegsBoard45(c, q, t); return drawQuizBoardBase45(c, q, t); };
+const drawAnswerCardBase45 = drawAnswerCard;
+drawAnswerCard = function (c, q, o, t) { if (q.kind === 'legs') return drawLegsCard45(c, q, o, t); return drawAnswerCardBase45(c, q, o, t); };
+
+/* ===== Світ ===== */
+function drawWorld44(c, t, vis) {
+  if (G.antLoops) for (const a of G.antLoops) if (vis(a.cx0, a.cx1 - a.cx0 + 60)) drawAntLoop45(c, a, t);
+  const B = G.boss;
+  if (B && B.kind === 'spider') drawSpiderArena45(c, B, t);
+}
+const drawWorld43base45 = drawWorld43;
+drawWorld43 = function (c, t, vis) { drawWorld43base45(c, t, vis); drawWorld44(c, t, vis); };
+
+/* ===== Наліпки ===== */
+const drawSticker36base45 = drawSticker36;
+drawSticker36 = function (c, k) {
+  c.strokeStyle = INK; c.lineWidth = 1.3; c.lineJoin = 'round'; c.lineCap = 'round';
+  if (k === 'ant45') { leaf45(c, -14, -14, 28); antBody45(c, -2, 10, 1, 0, 1.1); }
+  else if (k === 'anthill45') { c.fillStyle = '#a8744a'; c.beginPath(); c.moveTo(-15, 12); c.quadraticCurveTo(0, -22, 15, 12); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#3a2418'; ell(c, 0, 6, 4, 3); c.fill(); ell(c, -5, -2, 2, 1.6); c.fill(); ell(c, 5, 0, 2, 1.6); c.fill(); }
+  else if (k === 'maple45') { drawMaple45(c, { x: -18, y: -4, w: 36, ph: 0.3, state: 'on' }); }
+  else if (k === 'ladybug45') { c.save(); c.scale(1.4, 1.4); drawCritter45(c, 'ladybug', 0, 1, 1, 0); c.restore(); }
+  else if (k === 'spider45') { c.save(); c.scale(0.5, 0.5); drawSpiderBody45(c, 0, 'happy'); c.restore(); }
+  else drawSticker36base45(c, k);
+};
+
+/* ===== Павук Плетун ===== */
+function drawSpiderBody45(c, t, mood) {
+  c.save(); c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = 2;
+  for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) { const w = Math.sin(t * 8 + i) * 2; c.beginPath(); c.moveTo(sd * 8, -4 + i * 4); c.quadraticCurveTo(sd * 22, -18 + i * 7 + w, sd * 28, 6 + i * 5); c.stroke(); }
+  c.fillStyle = '#5a3a8a'; ell(c, 0, 6, 15, 13); c.fill(); c.stroke();
+  c.fillStyle = '#7a5aaa'; for (const [dx, dy] of [[-6, 4], [6, 4], [0, 11]]) { circ(c, dx, dy, 3); c.fill(); }
+  c.fillStyle = '#6a4a9a'; circ(c, 0, -9, 10); c.fill(); c.stroke();
+  if (mood === 'dizzy') { c.lineWidth = 1.4; for (const x of [-4, 4]) { c.beginPath(); c.arc(x, -10, 2.6, 0, TAU * 0.8); c.stroke(); } }
+  else {
+    c.fillStyle = '#ffffff'; for (const x of [-4, 4]) { circ(c, x, -10, 3.4); c.fill(); c.stroke(); }
+    c.fillStyle = INK; for (const x of [-4, 4]) { circ(c, x + 0.6, -10, 1.6); c.fill(); }
+    c.fillStyle = '#ffffff'; circ(c, -8, -14, 1.4); c.fill(); circ(c, 8, -14, 1.4); c.fill();
+    c.lineWidth = 1.6; c.beginPath(); if (mood === 'happy') c.arc(0, -5, 3.4, 0.2, Math.PI - 0.2); else { c.moveTo(-3, -4); c.quadraticCurveTo(0, -6, 3, -4); } c.stroke();
+    if (mood === 'grumpy') { c.beginPath(); c.moveTo(-7, -15); c.lineTo(-2, -13); c.moveTo(7, -15); c.lineTo(2, -13); c.stroke(); }
+  }
+  c.restore();
+}
+function drawSpiderArena45(c, B, t) {
+  const A = G.arena;
+  // павутина вгорі арени
+  c.save(); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 1.2;
+  c.beginPath(); c.moveTo(A.x0, B.top - 26); c.lineTo(A.x1, B.top - 26); c.stroke();
+  for (let x = A.x0 + 40; x < A.x1; x += 80) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 40, B.top - 26); c.lineTo(x + 80, 0); c.stroke(); }
+  c.restore();
+  if (B.state === 'aim') { const k = clamp(B.st / 0.9, 0, 1); c.save(); c.fillStyle = `rgba(40,20,60,${0.15 + 0.3 * k})`; ell(c, B.tx, B.gy - 1, 16 + 6 * k, 4); c.fill(); c.restore(); }
+}
+function drawSpiderBoss(c, B, t) {
+  const st = B.state, mood = B.dead ? 'happy' : st === 'dizzy' || st === 'snap' ? 'dizzy' : 'grumpy';
+  // ниточка
+  if (st !== 'dizzy' && st !== 'snap') { c.save(); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = st === 'bottom' ? 2 : 1.4; c.beginPath(); c.moveTo(B.x, B.top - 26); c.lineTo(B.x, B.y - 16); c.stroke(); if (st === 'bottom') { c.globalAlpha = 0.5 + 0.5 * Math.sin(t * 10); c.strokeStyle = '#ff4fa3'; c.lineWidth = 1; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(B.x - 6, B.y - 70); c.lineTo(B.x - 6, B.y - 24); c.stroke(); c.setLineDash([]); } c.restore(); }
+  else if (st === 'snap') { c.save(); c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(B.x, B.top - 26); c.lineTo(B.x + Math.sin(t * 20) * 6, B.top + 30 - B.st * 60); c.stroke(); c.restore(); }
+  c.save(); c.translate(B.x, B.y); if (B.flash > 0) c.globalAlpha = 0.6;
+  if (st === 'dizzy') c.rotate(Math.PI); else if (st === 'climb' || st === 'drop') c.rotate(0);
+  drawSpiderBody45(c, t, mood);
+  c.restore();
+  if (st === 'dizzy' && !B.dead) for (let i = 0; i < 3; i++) { const a = t * 5 + i * TAU / 3; c.save(); c.fillStyle = '#ffe14d'; c.strokeStyle = INK; c.lineWidth = 0.8; starPath(c, B.x + Math.cos(a) * 16, B.y - 18 + Math.sin(a) * 4, 4, 1.8, a); c.fill(); c.stroke(); c.restore(); }
+  if (B.dead) { c.save(); c.globalAlpha = 0.6 + 0.4 * Math.sin(t * 4); c.fillStyle = '#ff4f9a'; c.translate(B.x - 20, B.y - 30 + Math.sin(t * 2) * 4); heart21(c, 0, 0, 0.6); c.fill(); c.restore(); }
+}
+function drawWeb45(c, b) {
+  c.save(); c.translate(b.x, b.y); c.rotate(b.t * 4);
+  c.fillStyle = 'rgba(255,255,255,.9)'; c.strokeStyle = 'rgba(120,100,160,.8)'; c.lineWidth = 1; circ(c, 0, 0, 6.5); c.fill(); c.stroke();
+  c.beginPath(); for (let k = 0; k < 4; k++) { const a = k * Math.PI / 4; c.moveTo(Math.cos(a) * -6, Math.sin(a) * -6); c.lineTo(Math.cos(a) * 6, Math.sin(a) * 6); } c.stroke();
+  c.restore();
+}
+function drawWebbed45(c, P, t) {
+  if (!(P.webT > 0)) return;
+  c.save(); c.globalAlpha = Math.min(1, P.webT); c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 1;
+  const x = P.x + P.w / 2, y = P.y + P.h / 2;
+  for (let k = 0; k < 5; k++) { const a = k * 1.3 + 0.3; c.beginPath(); c.moveTo(x + Math.cos(a) * 14, y + Math.sin(a) * 14); c.lineTo(x - Math.cos(a) * 14, y - Math.sin(a) * 12); c.stroke(); }
+  c.restore();
+}
+const drawOver37base45 = drawOver37;
+drawOver37 = function (c, P, t) { drawOver37base45(c, P, t); drawWebbed45(c, P, t); };
+
 /* ===== Рівні. Координати в плитках: x — стовпчик, y — рядок (0 угорі, земля з рядка 10) ===== */
 const LEVELS = [
   {
@@ -22172,6 +22447,170 @@ const LEVELS = [
       L.gate(164);
     }
   },
+  {
+    id: 'grassjungle', theme: 'grassjungle', name: 'Трав\'яні джунглі', blurb: 'Мурашки переносять на листочках через провалля й стіни', w: 200,
+    build(L) {
+      L.ground(0, 40);
+      L.sign(3, 'Мурашине царство! Тут травинки як дерева, а мурашки носять листочки. Стань біля мурашника — листочок підхопить тебе');
+      L.row(6, 9, 3);
+      L.enemy('ladybug', 12, 10);
+      L.qblock(15, 6, 'star'); L.qblock(16, 6, 'shield');
+      L.legsq(20, ['ant'], [4, 8], 31, 1);
+      L.check(34);
+      L.antloop(38, 50, 3, 5); L.row(41, 2, 7);
+      L.ground(49, 200);
+      L.check(53);
+      L.enemy('beetle', 58, 10);
+      L.power('magnet', 62, 8);
+      L.ground(66, 74, 6); L.secret(66, 7, 8, 3); L.sticker(70, 8); L.rainbow(72, 8);
+      L.enemy('bee', 78, 6);
+      L.legsq(82, ['spider'], [6, 10], 93, 0);
+      L.check(96);
+      L.antloop(99, 112, 2, 5); L.block(103, 3, 5, 7); L.row(103, 1, 5);
+      L.check(116);
+      L.enemy('snail', 122, 10);
+      L.qblock(126, 6, 'star5');
+      L.row(130, 9, 5);
+      L.legsq(136, ['ant', 'bird'], [7, 9], 147, 1);
+      L.enemy('butterfly', 152, 6);
+      L.row(160, 9, 4);
+      L.enemy('worm', 168, 10);
+      L.row(174, 7, 3);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'anthill', theme: 'anthill', name: 'Мурашник', blurb: 'Тунелі, листочки-ліфти й високі уступи', w: 200,
+    build(L) {
+      L.ground(0, 28);
+      L.sign(3, 'Мурашник! Мурашки носять листочки вгору й униз. Чекай біля мурашника, поки підхопить листочок');
+      L.row(6, 9, 3);
+      L.enemy('ant', 9, 10);
+      L.legsq(12, ['ladybug', 'bird'], [6, 10], 23, 1);
+      L.antloop(26, 38, 3, 5); L.row(29, 2, 7);
+      L.ground(37, 60);
+      L.check(41);
+      L.enemy('beetle', 46, 10);
+      L.power('magnet', 50, 8);
+      L.row(52, 9, 4);
+      L.ground(60, 68);
+      L.antloop(62, 70, 2, 4); L.ground(68, 92, 4); L.row(71, 3, 6); L.sticker(84, 3);
+      L.enemy('ant', 78, 4);
+      L.ground(92, 200);
+      L.rainbow(94, 6);
+      L.check(98);
+      L.legsq(102, ['cat'], [2, 6], 113, 1);
+      L.enemy('worm', 118, 10);
+      L.qblock(122, 6, 'shield');
+      L.antloop(128, 141, 2, 5); L.block(132, 3, 5, 7); L.row(132, 1, 5);
+      L.check(145);
+      L.enemy('ant', 152, 10);
+      L.ground(156, 164, 6); L.secret(156, 7, 8, 3); L.rainbow(160, 8); L.row(158, 9, 2);
+      L.enemy('beetle', 170, 10);
+      L.row(176, 9, 5);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'maplegrove', theme: 'maplegrove', name: 'Кленовий гай', blurb: 'Крилатки клена падають, кружляючи, — по них можна перебратися', w: 200,
+    build(L) {
+      L.ground(0, 34);
+      L.sign(3, 'Кленовий гай! Крилатки клена повільно падають, кружляючи. Перестрибуй з однієї на іншу, поки не впала');
+      L.row(6, 9, 3);
+      L.enemy('snail', 12, 10);
+      L.legsq(16, ['bird', 'bird'], [3, 6], 27, 1);
+      L.ground(30, 40, 6); L.row(31, 5, 4);
+      L.maple(42, 1.0); L.maple(45, 0.5); L.maple(48, 0);
+      L.row(42, 4, 7);
+      L.ground(52, 90);
+      L.check(55);
+      L.enemy('ladybug', 60, 10);
+      L.power('magnet', 64, 8);
+      L.ground(68, 76, 6); L.secret(68, 7, 8, 3); L.sticker(72, 8); L.rainbow(74, 8);
+      L.enemy('butterfly', 80, 6);
+      L.ground(84, 92, 6);
+      L.maple(94, 1.6); L.maple(97, 1.1); L.maple(100, 0.6); L.maple(103, 0.1);
+      L.row(94, 4, 10);
+      L.ground(106, 200);
+      L.check(109);
+      L.legsq(113, ['ant', 'snail'], [7, 8], 124, 0);
+      L.enemy('beetle', 128, 10);
+      L.qblock(132, 6, 'star5');
+      L.antloop(136, 148, 3, 5); L.hole(139, 10, 2, 7); L.row(139, 2, 7);
+      L.check(152);
+      L.enemy('worm', 158, 10);
+      L.row(164, 9, 6);
+      L.enemy('dragonfly', 172, 6);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'dewgarden', theme: 'dewgarden', name: 'Сад росинок', blurb: 'Листочки-ліфти, крилатки й складні приклади з ніжками', w: 200,
+    build(L) {
+      L.ground(0, 36);
+      L.sign(3, 'Сад росинок! Тут і мурашки з листочками, і крилатки. А ще — рахуємо ніжки');
+      L.row(6, 9, 3);
+      L.enemy('ladybug', 12, 10);
+      L.legsq(16, ['spider', 'bird'], [8, 12], 27, 1);
+      L.antloop(31, 43, 3, 5); L.row(34, 2, 7);
+      L.ground(42, 60);
+      L.check(45);
+      L.enemy('bee', 50, 6);
+      L.power('magnet', 53, 8);
+      L.ground(56, 62, 6); L.row(57, 5, 4);
+      L.maple(64, 1.2); L.maple(67, 0.7); L.maple(70, 0.2);
+      L.row(64, 4, 7);
+      L.ground(74, 200);
+      L.check(77);
+      L.qblock(81, 6, 'shield');
+      L.legsq(85, ['cat', 'bird'], [4, 8], 96, 1);
+      L.enemy('butterfly', 100, 6);
+      L.antloop(104, 117, 2, 5); L.block(108, 3, 5, 7); L.row(108, 1, 5);
+      L.check(121);
+      L.ground(126, 134, 6); L.secret(126, 7, 8, 3); L.sticker(130, 8); L.rainbow(132, 8);
+      L.enemy('snail', 138, 10);
+      L.ground(142, 148, 6); L.row(143, 5, 4);
+      L.maple(150, 1.0); L.maple(153, 0.5); L.maple(156, 0);
+      L.hole(148, 10, 2, 10);
+      L.row(150, 4, 7);
+      L.check(163);
+      L.enemy('dragonfly', 170, 6);
+      L.row(174, 9, 5);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'spiderweb', theme: 'spiderweb', name: 'Павутина Плетуна', blurb: 'Битва з Павуком Плетуном, що висить на ниточці', w: 176, boss: 'spider',
+    build(L) {
+      L.ground(0, 34);
+      L.sign(3, 'Павутина Плетуна! Павук Плетун обплутав мурашине царство. Мурашки й крилатки допоможуть дістатися до нього');
+      L.row(6, 9, 3);
+      L.enemy('ant', 11, 10);
+      L.legsq(15, ['ladybug', 'cat'], [9, 12], 26, 1);
+      L.antloop(30, 42, 3, 5); L.row(33, 2, 7);
+      L.ground(41, 60);
+      L.check(44);
+      L.enemy('beetle', 50, 10);
+      L.ground(54, 60, 6); L.row(55, 5, 4);
+      L.maple(62, 1.0); L.maple(65, 0.5); L.maple(68, 0);
+      L.row(62, 4, 7); L.sticker(65, 2);
+      L.ground(72, 176);
+      L.check(75);
+      L.power('magnet', 80, 8);
+      L.enemy('snail', 86, 10);
+      L.qblock(92, 6, 'star5');
+      L.check(104);
+      L.qblock(110, 6, 'shield');
+      L.sign(119, 'Павук Плетун плюється липкими клубочками — збивай їх рогом! Коли він упаде донизу, стрибни й стрельни в ниточку над ним, а тоді бий перекинутого павука');
+      L.power('candy', 125, 8);
+      L.arena(130, 168);
+      L.gate(164);
+    }
+  },
 ];
 
 const DECOR_UNDER = {
@@ -22266,6 +22705,11 @@ const DECOR = {
   nyrink: (R, x, y) => DECOR.winterfest(R, x, y),
   nycity: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'lampS', x, y } : r < 0.5 ? { k: 'presentS', x, y, c: ['#ff7ab8', '#7fb8ff', '#ffd23f'][Math.floor(R() * 3)] } : DECOR.winterfest(R, x, y); },
   nysquare: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'presentS', x, y, c: ['#ff7ab8', '#7fb8ff', '#ffd23f'][Math.floor(R() * 3)] } : r < 0.45 ? { k: 'lampS', x, y } : DECOR.winterfest(R, x, y); },
+  grassjungle: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'flower', x, y, c: ['#ff7ab8', '#ffd54a', '#ffffff'][Math.floor(R() * 3)] } : r < 0.45 ? { k: 'mushS', x, y } : { k: 'tuft', x, y }; },
+  anthill: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'mushS', x, y } : r < 0.5 ? { k: 'stumpS', x, y } : { k: 'tuft', x, y }; },
+  maplegrove: (R, x, y) => { const r = R(); return r < 0.35 ? { k: 'leafpile', x, y } : r < 0.5 ? { k: 'mushS', x, y } : { k: 'tuft', x, y }; },
+  dewgarden: (R, x, y) => { const r = R(); return r < 0.4 ? { k: 'flower', x, y, c: ['#ff7ab8', '#c890ff', '#ffd54a'][Math.floor(R() * 3)] } : { k: 'tuft', x, y }; },
+  spiderweb: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'mushS', x, y } : { k: 'tuft', x, y }; },
   dunes: (R, x, y) => { const r = R(); return r < 0.25 ? { k: 'cactusS', x, y } : r < 0.4 ? { k: 'obelisk', x, y } : { k: 'tuft', x, y }; },
   oasis: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'flower', x, y, c: ['#ff7ab8', '#ffd54a'][Math.floor(R() * 2)] } : r < 0.45 ? { k: 'cactusS', x, y } : { k: 'tuft', x, y }; },
   sandstorm: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'cactusS', x, y } : { k: 'tuft', x, y }; },
@@ -22403,7 +22847,7 @@ const DECOR = {
 function buildLevel(idx) {
   const def = LEVELS[idx], W = def.w, map = new Uint8Array(W * ROWS);
   const set = (x, y, v) => { if (x >= 0 && x < W && y >= 0 && y < ROWS) map[y * W + x] = v; };
-  const L = { def, W, map, stars: [], powers: [], enemies: [], movers: [], checks: [], signs: [], springs: [], water: [], winds: [], belts: [], beltDir: new Int8Array(W * ROWS), qContent: new Map(), portals: [], buttons: [], keys: [], hasDoors: false, gate: null, arena: null, decor: [], vines: [], launchers: [], wheels: [], beans: [], lanterns: [], rails: [], zips: [], breezes: [], storms: [], lowgravs: [], kites: [], bumpers: [], lightSets: [], flips: [], buckets: [], plates: [], boosts: [], stones: [], chicks: [], coops: [], duckSets: [], roos: [], totems: [], rings: [], dominoes: [], letterSpots: [], crystals: [], pendulums: [], soaps: [], nutWheels: [], swCannons: [], tramps: [], balls12: [], goals: [], mirrors: [], lamps: [], suns: [], swappers: [], foods: [], animals: [], padSets: [], runners: [], sleds: [], bridges19: [], planeRings: [], seahorses: [], sadClouds: [], tickles: [], mcol: new Map(), ropes: [], rockets: [], parcels: [], lockers: [], pdoors: [], fires: [], switches: [], swBlocks: [], ghosts: [], quizzes: [], words25: [], pots: [], cgates: [], shops26: [], hiders: [], fgates: [], shapes26: [], sdoors: [], candles: [], cakes: [], gifts: [], kdoors: [], planks: [], pbridges: [], babies: [], moms: [], trashes: [], bins: [], cleangates: [], seeds29: [], soils: [], hops: [], snowkits: [], seqs: [], dnBlocks: [], secrets: [], chases: [], races: [], twins: [], splates: [], sgates: [], stickers: [], wardrobes: [], gwalls: [], crates: [], bplates: [], bgates: [], owls: [], pieces: [], ptiles: [], pgates: [], carries: [], dgates: [], critters: [], clams: [], conches: [], anchors: [], icicles: [], garlands: [], starfalls: [], seesaws: [], dbridges: [], asteroids: [], zerogs: [], slings: [], flies43: [], sylls: [], qsands: [], sstorms: [] };
+  const L = { def, W, map, stars: [], powers: [], enemies: [], movers: [], checks: [], signs: [], springs: [], water: [], winds: [], belts: [], beltDir: new Int8Array(W * ROWS), qContent: new Map(), portals: [], buttons: [], keys: [], hasDoors: false, gate: null, arena: null, decor: [], vines: [], launchers: [], wheels: [], beans: [], lanterns: [], rails: [], zips: [], breezes: [], storms: [], lowgravs: [], kites: [], bumpers: [], lightSets: [], flips: [], buckets: [], plates: [], boosts: [], stones: [], chicks: [], coops: [], duckSets: [], roos: [], totems: [], rings: [], dominoes: [], letterSpots: [], crystals: [], pendulums: [], soaps: [], nutWheels: [], swCannons: [], tramps: [], balls12: [], goals: [], mirrors: [], lamps: [], suns: [], swappers: [], foods: [], animals: [], padSets: [], runners: [], sleds: [], bridges19: [], planeRings: [], seahorses: [], sadClouds: [], tickles: [], mcol: new Map(), ropes: [], rockets: [], parcels: [], lockers: [], pdoors: [], fires: [], switches: [], swBlocks: [], ghosts: [], quizzes: [], words25: [], pots: [], cgates: [], shops26: [], hiders: [], fgates: [], shapes26: [], sdoors: [], candles: [], cakes: [], gifts: [], kdoors: [], planks: [], pbridges: [], babies: [], moms: [], trashes: [], bins: [], cleangates: [], seeds29: [], soils: [], hops: [], snowkits: [], seqs: [], dnBlocks: [], secrets: [], chases: [], races: [], twins: [], splates: [], sgates: [], stickers: [], wardrobes: [], gwalls: [], crates: [], bplates: [], bgates: [], owls: [], pieces: [], ptiles: [], pgates: [], carries: [], dgates: [], critters: [], clams: [], conches: [], anchors: [], icicles: [], garlands: [], starfalls: [], seesaws: [], dbridges: [], asteroids: [], zerogs: [], slings: [], flies43: [], sylls: [], qsands: [], sstorms: [], antLoops: [], maples: [] };
   const later = [];
   const api = {
     ground(x0, x1, top) { top = top == null ? 10 : top; for (let x = x0; x < x1; x++) for (let y = top; y < ROWS; y++) set(x, y, 1); },
@@ -22820,6 +23264,27 @@ function buildLevel(idx) {
     },
     // річка з течією (частина 43): дно на рядку 11, течія зносить назад, тож уплав не перебратися
     river(x0, x1) { for (let x = x0; x < x1; x++) set(x, 11, 1); L.water.push({ x0: x0 * T, x1: x1 * T, y: 10 * T + 6, flow: -140 }); },
+    // частина 45: мурахи несуть листочки вгору по стеблині в x0, через верх (рядок top) і вниз у x1, а тоді під землею назад; n листочків
+    antloop(x0, x1, top, n) {
+      later.push(() => {
+        // висота землі біля мурашника: верх суцільної землі знизу (двері й кубики над нею не рахуються)
+        const gtop = x => { let y = ROWS - 1; while (y > 0 && map[(y - 1) * W + x] === 1) y--; return y * T; };
+        const a = { cx0: x0 * T + 12, cx1: x1 * T + 12, top: top * T, gy0: gtop(x0), gy1: gtop(x1), n: n || 5 };
+        a.U = Math.max(a.gy0, a.gy1) + 30;
+        const li = L.antLoops.length; L.antLoops.push(a);
+        for (let k = 0; k < a.n; k++) L.movers.push({ special15: true, leaf45: true, loop: li, k, w: 2 * T - 4, bx: a.cx0 - T, by: a.U, ax: 0, ay: 0, period: 1, state: 'gone' });
+      });
+    },
+    // кленові крилатки падають у стовпчику x кожні period секунд; ph — скільки секунд уже падає наймолодша
+    maple(x, ph, period, vy) { L.maples.push({ x, ph: ph || 0, period: period || 2.4, vy: vy || 42 }); },
+    // «Скільки ніжок?»: who — хто на дошці (ant, spider, ladybug, bird, cat, snail), відповідь — сума ніжок
+    legsq(x, who, wrong, door, pos) {
+      const LG = { ant: 6, spider: 8, ladybug: 6, bird: 2, cat: 4, snail: 0 }, ans = who.reduce((s, k) => s + LG[k], 0), nums = wrong.slice(); nums.splice(pos || 0, 0, ans);
+      const opts = nums.map((n, j) => ({ tx: x + j * 3, ty: 6, n }));
+      for (const o of opts) set(o.tx, o.ty, 2);
+      for (let y = 1; y < 10; y++) set(door, y, 2);
+      L.quizzes.push({ kind: 'legs', who, ans, opts, door, top: 1 });
+    },
     // частина 44: зибучий пісок у стовпчиках x0..x1-1 (на рядку 10 — пісок, дно на 11)
     quicksand(x0, x1) { for (let x = x0; x < x1; x++) { set(x, 10, 0); set(x, 11, 1); } L.qsands.push({ x0, x1 }); },
     // піщана буря між стовпчиками x0..x1; ph — зсув у циклі (спокій 3 с, попередження 1,2 с, вітер 2,2 с)
@@ -23369,6 +23834,7 @@ function updateBoss(dt) {
   if (B.kind === 'comet') return updateCometBoss(dt);
   if (B.kind === 'pecker') return updatePeckerBoss(dt);
   if (B.kind === 'sphinx') return updateSphinxBoss(dt);
+  if (B.kind === 'spider') return updateSpiderBoss(dt);
   if (B.kind === 'wizard') return updateWizardBoss(dt);
   if (B.kind === 'medusa') return updateMedusaBoss(dt);
   if (B.kind === 'robot') return updateRobotBoss(dt);
@@ -31389,6 +31855,170 @@ resetBoss19 = function (B) {
   resetBoss19base44(B);
 };
 
+/* ===== Частина 45 «Мурашине царство»: мурахи-носії з листочками, кленові крилатки, «Скільки ніжок?» і Павук Плетун ===== */
+Object.assign(TUNES, {
+  grassjungle: { base: 659.25, ms: 180, n: [0, 2, 4, 7, 4, 2, 0, null, 9, 7, 4, 2, 4, null, null, null, 0, 2, 4, 7, 9, 12, 9, null, 7, 4, 2, 4, 0, null, null, null], b: [0, -5, -3, -7] },
+  anthill: { base: 523.25, ms: 170, n: [0, null, 0, 3, 5, null, 3, 0, 7, null, 5, 3, 0, null, null, null, 0, null, 0, 3, 5, null, 7, 10, 7, null, 5, 3, 0, null, null, null], b: [0, -4, -5, -2] },
+  maplegrove: { base: 587.33, ms: 210, n: [0, 4, 7, 9, 7, null, 4, null, 5, 4, 2, null, 0, null, null, null, 2, 5, 9, 12, 9, null, 7, null, 5, 4, 2, null, 0, null, null, null], b: [0, -3, -5, -7] },
+  dewgarden: { base: 698.46, ms: 200, n: [0, null, 4, 7, 12, null, 7, 4, 2, null, 5, 9, 7, null, null, null, 0, null, 4, 7, 12, null, 14, 12, 9, 7, 5, 4, 0, null, null, null], b: [0, -5, -7, -3] },
+  spiderweb: { base: 493.88, ms: 160, n: [0, 3, 7, 3, 0, null, 8, 7, 5, 3, 2, 3, 0, null, null, null, 0, 3, 7, 10, 12, null, 10, 7, 8, 7, 5, 3, 0, null, null, null], b: [0, -2, -5, -4] },
+});
+STICKERS.push(
+  { id: 'grassjungle', k: 'ant45', name: 'Мурашка з листочком' },
+  { id: 'anthill', k: 'anthill45', name: 'Мурашник' },
+  { id: 'maplegrove', k: 'maple45', name: 'Кленова крилатка' },
+  { id: 'dewgarden', k: 'ladybug45', name: 'Сонечко' },
+  { id: 'spiderweb', k: 'spider45', name: 'Павук Плетун' },
+);
+const ANT_V = 55, MAPLE_V = 42;
+const LEGS45 = { ant: 6, spider: 8, ladybug: 6, bird: 2, cat: 4, snail: 0 };
+const LEGS_NAME = { ant: 'мурахи', spider: 'павука', ladybug: 'сонечка', bird: 'пташки', cat: 'котика', snail: 'равлика' };
+
+/* ===== Підготовка рівня ===== */
+function initLevel40(G, L) {
+  G.antLoops = (L.antLoops || []).map(a => Object.assign({}, a));
+  G.maples = (L.maples || []).map(s => Object.assign({}, s, { t: s.ph || 0 }));
+  G.antHint = false; G.mapleHint = false; G.P.webT = 0;
+  // крилатки вже падають, коли рівень починається
+  for (const s of G.maples) for (let age = s.ph; age < (VIEW_H + 40) / s.vy; age += s.period) spawnMaple(s, age);
+}
+
+/* ===== Мурахи-носії: несуть листочки вгору по стеблині, через верх і вниз у мурашник ===== */
+function antPath(a, s) {
+  const h = a.U - a.top, w = a.cx1 - a.cx0, L = 2 * h + 2 * w; s = ((s % L) + L) % L;
+  if (s < h) return [a.cx0, a.U - s];
+  s -= h; if (s < w) return [a.cx0 + s, a.top];
+  s -= w; if (s < h) return [a.cx1, a.top + s];
+  s -= h; return [a.cx1 - s, a.U];
+}
+function antLen(a) { return 2 * (a.U - a.top) + 2 * (a.cx1 - a.cx0); }
+function updateLeaf45(m, dt) {
+  const a = G.antLoops[m.loop]; if (!a) return;
+  const L = antLen(a), [px, py] = antPath(a, G.mt * ANT_V + m.k * L / a.n);
+  const nx = px - m.w / 2, ny = py;
+  m.dx = m.init ? nx - m.x : 0; m.dy = m.init ? ny - m.y : 0; m.init = true; m.x = nx; m.y = ny;
+  // під землею листочок не тримає (і його не видно)
+  const gy = px < (a.cx0 + a.cx1) / 2 ? a.gy0 : a.gy1;
+  m.state = ny > gy + 1 && (Math.abs(px - a.cx0) < 2 || Math.abs(px - a.cx1) < 2) || ny >= a.U - 1 ? 'gone' : 'on';
+  if (G.P.onMover === m && !G.antHint) { G.antHint = true; say('Мурашки несуть листочок! Стій на ньому — вони перенесуть тебе через верх', 3); }
+}
+
+/* ===== Кленові крилатки: падають, кружляючи; по них можна перестрибувати ===== */
+function spawnMaple(s, age) {
+  const x = s.x * T + 12 - 18, y = -18 + s.vy * (age || 0);
+  G.movers.push({ special15: true, maple45: true, bx: x, by: y, x, y, w: 36, vy: s.vy, ph: Math.random() * 6, ax: 0, ay: 0, period: 1, state: 'on', dx: 0, dy: 0 });
+}
+function updateMaple45(m, dt) {
+  if (m.state === 'gone') { m.dx = m.dy = 0; return; }
+  m.ph += dt; const ny = m.y + m.vy * dt, nx = m.bx + Math.sin(m.ph * 1.6) * 7;
+  m.dx = nx - m.x; m.dy = ny - m.y; m.x = nx; m.y = ny;
+  if (m.y > VIEW_H + 30) m.state = 'gone';
+  if (G.P.onMover === m && !G.mapleHint) { G.mapleHint = true; say('Кленова крилатка! Вона повільно падає — перестрибуй на наступну, поки не впала', 3); }
+}
+const updatePlatform18base45 = updatePlatform18;
+updatePlatform18 = function (m, dt) {
+  if (m.leaf45) return updateLeaf45(m, dt);
+  if (m.maple45) return updateMaple45(m, dt);
+  return updatePlatform18base45(m, dt);
+};
+function updateMaples(dt) {
+  if (!G.maples.length) return;
+  if (!(G.timeStop > 0)) for (const s of G.maples) { s.t += dt; if (s.t >= s.period) { s.t -= s.period; spawnMaple(s, 0); } }
+  if (G.movers.some(m => m.maple45 && m.state === 'gone' && G.P.onMover !== m)) G.movers = G.movers.filter(m => !(m.maple45 && m.state === 'gone' && G.P.onMover !== m));
+}
+
+function update40(dt) {
+  updateMaples(dt);
+  const P = G.P;
+  if (P.webT > 0) { P.webT -= dt; P.sticky = true; }
+  if (typeof update41 === 'function') update41(dt);
+}
+const initLevel40base = initLevel40;
+initLevel40 = function (G, L) { initLevel40base(G, L); if (typeof initLevel41 === 'function') initLevel41(G, L); };
+
+/* ===== «Скільки ніжок?» ===== */
+const quizMsg45 = quizMsg;
+quizMsg = function (q, what) {
+  if (q.kind === 'legs') return {
+    hint: 'Скільки ніжок разом? Порахуй ніжки в усіх на дошці й стукни головою знизу кубик із відповіддю',
+    ok: 'Правильно! ' + q.who.map(k => 'у ' + LEGS_NAME[k] + ' ' + LEGS45[k]).join(', ') + ' — разом ' + q.ans + '. Двері відчинилися',
+    bad: 'Ой, ні. Порахуй ніжки ще раз: у комах по 6, у павука 8',
+  }[what];
+  return quizMsg45(q, what);
+};
+
+/* ===== Павук Плетун: висить на павутинці, плюється липкими клубочками й падає згори; перебий ниточку! ===== */
+BOSS2.spider = L => {
+  const A = L.arena;
+  return { kind: 'spider', name: 'Павук Плетун', acc: 'Павука Плетуна', win: ' Тепер він плете павутинки тільки для краси.', x: (A.x0 + A.x1) / 2, y: 2.4 * T, top: 2.4 * T, gy: 10 * T, hw: 18, hh: 15, hp: 30, max: 30, t: 0, st: 0, state: 'wait', dir: -1, flash: 0, dead: false, deadT: 0, alpha: 1, spitT: 1.4, tx: 0, hpB: 0, n: 0 };
+};
+function spiderThreadHit(B) {
+  for (const s of G.shots) if (s.life > 0 && Math.abs(s.x - B.x) < 9 + (s.r || 4) && s.y < B.y - 18 && s.y > 10) { s.life = 0; return true; }
+  return false;
+}
+function updateSpiderBoss(dt) {
+  const B = G.boss, P = G.P, A = G.arena, pcx = P.x + P.w / 2, angry = B.hp <= B.max / 2;
+  B.t += dt; if (B.flash > 0) B.flash -= dt;
+  if (B.dead) { B.deadT += dt; B.state = 'happy'; B.y += (B.top - B.y) * Math.min(1, dt * 2); return; }
+  if (!G.bossActive) {
+    if (P.x > A.x0 + 2 * T) { G.bossActive = true; G.arenaLock = true; B.state = 'intro'; B.st = 0; Music.start('boss'); G.flash = 0.3; say('Павук Плетун: «Хто це заплутався в моєму царстві? Зараз я тебе обплету павутинкою!»', 3.2); }
+    return;
+  }
+  B.st += dt;
+  const box = { x: B.x - 16, y: B.y - 14, w: 32, h: 28 }, lo = A.x0 + 5 * T, hi = A.x1 - 5 * T;
+  if (B.state === 'intro') { if (B.st > 2) { B.state = 'hang'; B.st = 0; } }
+  else if (B.state === 'hang') {
+    // повзає вздовж павутини й плюється липкими клубочками
+    B.y = B.top + Math.sin(B.t * 2) * 4;
+    B.x = clamp(B.x + Math.sign(pcx - B.x) * (angry ? 70 : 55) * dt, lo, hi);
+    B.spitT -= dt;
+    if (B.spitT <= 0) {
+      B.spitT = angry ? 1.3 : 1.7;
+      const tt = 0.9, vx = clamp((pcx - B.x) / tt, -240, 240), vy = (P.y + P.h - 10 - B.y - 0.5 * 700 * tt * tt) / tt;
+      G.bolts.push({ kind: 'web45', x: B.x, y: B.y + 10, vx, vy: clamp(vy, -300, 400), g: 700, r: 7, t: 0 });
+      Snd.tone(500, 0.1, 'triangle', 0.04, 300);
+    }
+    if (B.st > (angry ? 3.2 : 4)) { B.state = 'aim'; B.st = 0; B.tx = clamp(pcx, lo, hi); Snd.tone(700, 0.3, 'square', 0.03, 1200); }
+  } else if (B.state === 'aim') {
+    // тінь на землі показує, куди впаде
+    B.x += (B.tx - B.x) * Math.min(1, dt * 6); B.y = B.top - 6 + Math.sin(B.st * 30) * 2;
+    if (B.st > (angry ? 0.7 : 0.9)) { B.state = 'drop'; B.st = 0; B.vy = 0; }
+  } else if (B.state === 'drop') {
+    B.vy = Math.min(700, (B.vy || 0) + 1800 * dt); B.y += B.vy * dt;
+    if (B.y >= B.gy - 15) { B.y = B.gy - 15; B.state = 'bottom'; B.st = 0; G.flash = 0.1; Snd.tone(150, 0.2, 'square', 0.05, 90); burst(B.x, B.gy - 4, 12, ['#ffffff', '#d8d0e8'], 110); if (!G.spHint) { G.spHint = true; say('Павук унизу! Стрибни й стрельни рогом у ниточку над ним!', 2.6); } }
+  } else if (B.state === 'bottom') {
+    if (spiderThreadHit(B)) { B.state = 'snap'; B.st = 0; hitBoss(4); Snd.tone(900, 0.15, 'triangle', 0.05, 300); burst(B.x, B.y - 40, 10, ['#ffffff'], 90); if (!B.dead) say('Ниточку перебито! Павук перекинувся — бий його!', 2.2); }
+    else if (B.st > (angry ? 2 : 2.4)) { B.state = 'climb'; B.st = 0; }
+  } else if (B.state === 'snap') {
+    if (B.st > 0.3) { B.state = 'dizzy'; B.st = 0; B.hpB = B.hp; }
+  } else if (B.state === 'dizzy') {
+    if (overlap(P, box) && P.vy > 40 && P.y + P.h - box.y < 16) { hitBoss(3); P.vy = -480; P.cut = true; }
+    if (B.st > (angry ? 3.2 : 3.8) || B.hpB - B.hp >= 8) { B.state = 'climb'; B.st = 0; Snd.tone(400, 0.4, 'triangle', 0.04, 900); }
+  } else if (B.state === 'climb') {
+    B.y -= (angry ? 190 : 160) * dt;
+    if (B.y <= B.top) { B.y = B.top; B.state = 'hang'; B.st = 0; B.spitT = 0.8; }
+  }
+  if ((B.state === 'drop' || B.state === 'bottom' || B.state === 'hang' || B.state === 'climb' || B.state === 'aim') && overlap(P, box)) hurtPlayer(false);
+  // липкий клубочок: влучив — єдиноріжка йде повільніше
+  for (const b of G.bolts) if (b.kind === 'web45' && !b.dead && overlap(P, { x: b.x - 7, y: b.y - 7, w: 14, h: 14 })) { b.dead = true; P.webT = 2.4; Snd.tone(260, 0.2, 'triangle', 0.04, 200); burst(b.x, b.y, 8, ['#ffffff', '#e8e0f8'], 80); if (!G.webHint) { G.webHint = true; say('Липка павутинка! Кілька секунд ти ходитимеш повільніше. Клубочки можна збивати рогом', 2.6); } }
+}
+SHOOTABLE.web45 = 1;
+const armored19base45 = armored19;
+armored19 = function (s, B) {
+  if (B.kind === 'spider') {
+    if (B.state === 'dizzy' && !(B.hpB - B.hp >= 8)) return false;
+    Snd.tink(); burst(s.x, s.y, 4, ['#fff'], 70); s.vx *= -0.6; s.life = Math.min(s.life, 0.25);
+    if (!B.armHint) { B.armHint = true; say('Павук ховається в лапках! Коли він спуститься донизу — стрибни й стрельни в ниточку над ним', 3); }
+    return true;
+  }
+  return armored19base45(s, B);
+};
+const resetBoss19base45 = resetBoss19;
+resetBoss19 = function (B) {
+  if (B.kind === 'spider') { B.state = 'climb'; B.st = 0; return; }
+  resetBoss19base45(B);
+};
+
 /* ===== Збереження ===== */
 const SAVE_KEY = 'zoriana-ednorizhka-v1';
 function defaultSave() { return { profile: { name: '', body: 'white', mane: 'rainbow', acc: ['crown', 'stars'], friend: 'cat', easy: false }, unlocked: 1, best: {}, bestR: {}, bestF: {}, record: 0, sound: true, finished: false }; }
@@ -31628,6 +32258,7 @@ function renderGame(dt) {
     else if (B.kind === 'comet') drawCometBoss(c, B, B.t);
     else if (B.kind === 'pecker') drawPeckerBoss(c, B, B.t);
     else if (B.kind === 'sphinx') drawSphinxBoss(c, B, B.t);
+    else if (B.kind === 'spider') drawSpiderBoss(c, B, B.t);
     else if (B.kind === 'wizard') {
       for (const cl of B.clones) if (!cl.dead) drawWizard(c, cl.x, cl.fy, B.t + 1.3, B.state === 'cast' ? 'laugh' : B.state, B.st, B.dir, cl.alpha, false, false);
       drawWizard(c, B.x, B.fy, B.t, B.state, B.st, B.dir, B.alpha, B.flash > 0, true);
@@ -31848,7 +32479,7 @@ function showCreate() {
   mode = 'create'; Music.stop(); setPlayUi(false); show('scrCreate');
   $('inName').value = save.profile.name || ''; refreshCreate(); requestAnimationFrame(sizePreviews);
 }
-const PARTS = ['Король Похмурої Хмари', 'Пан Колючка', 'Дракон Чхун', 'Чарівник Плутанко', 'Медуза Желейка', 'Робот Брязкало', 'Король Кротів Копайло', 'Будильник Дзеленчик', 'Восьминіжка Ласунка', 'Сорока Блискітка', 'Хамелеон Барвик', 'Кіт Мурко', 'Кубик Кидайло', 'Ведмідь Бурмило', 'Лис Хитрик', 'Павич Пишнохвіст', 'Мавпочка Шкода', 'Пінгвін Ковзанчик', 'Гусениця Ненажерка', 'Жабка Квакуша', 'Сумний Смайлик', 'Сова Ухнюшка', 'Цуцик Гавчик', 'Мишеня Клацик', 'Клякса Бризка', "Хом'ячок Жуйко", 'Єнот Шкодько', 'Бобер Тріско', 'Гусак Шипун', 'Сніговик Хрумко', 'Крокодильчик Буквоїд', 'Хмара Буркотуха', 'Панда Бамбуся', 'Кролик Фокус-Покус', 'Мильний Бульбах', 'Робот-пилосос Хрумчик', 'Пітьмик', 'Акуленя Зубчик', 'Гном Бурчик', 'Хлопавка Бабах', 'Лицар Бляшанко', 'Комета Хвостатка', 'Дятел Тук-Тук', 'Сфінкс Загадко'];
+const PARTS = ['Король Похмурої Хмари', 'Пан Колючка', 'Дракон Чхун', 'Чарівник Плутанко', 'Медуза Желейка', 'Робот Брязкало', 'Король Кротів Копайло', 'Будильник Дзеленчик', 'Восьминіжка Ласунка', 'Сорока Блискітка', 'Хамелеон Барвик', 'Кіт Мурко', 'Кубик Кидайло', 'Ведмідь Бурмило', 'Лис Хитрик', 'Павич Пишнохвіст', 'Мавпочка Шкода', 'Пінгвін Ковзанчик', 'Гусениця Ненажерка', 'Жабка Квакуша', 'Сумний Смайлик', 'Сова Ухнюшка', 'Цуцик Гавчик', 'Мишеня Клацик', 'Клякса Бризка', "Хом'ячок Жуйко", 'Єнот Шкодько', 'Бобер Тріско', 'Гусак Шипун', 'Сніговик Хрумко', 'Крокодильчик Буквоїд', 'Хмара Буркотуха', 'Панда Бамбуся', 'Кролик Фокус-Покус', 'Мильний Бульбах', 'Робот-пилосос Хрумчик', 'Пітьмик', 'Акуленя Зубчик', 'Гном Бурчик', 'Хлопавка Бабах', 'Лицар Бляшанко', 'Комета Хвостатка', 'Дятел Тук-Тук', 'Сфінкс Загадко', 'Павук Плетун'];
 function showAlbum() {
   show('scrAlbum');
   const n = STICKERS.filter(st => hasSticker(st.id)).length;
@@ -31972,7 +32603,8 @@ function showWin() {
   if (i === 204 && LEVELS[205]) { $('winTitle').textContent = 'Турнір виграно!'; $('winText').textContent = 'Лицар Бляшанко тепер чемний! А далі — космічна подорож: ракета між астероїдами, невагомість і загадки «Яке число пропущено?». У зоряному небі мчить Комета Хвостатка. Наступна країна: ' + LEVELS[205].name + '.'; }
   if (i === 209 && LEVELS[210]) { $('winTitle').textContent = 'Комету спіймано!'; $('winText').textContent = 'Комета Хвостатка тепер світить усім мандрівникам! А далі — літній табір: рогатка з пунктиром, світлячки в баночці й загадки «Склади слово». На старому дубі стукає Дятел Тук-Тук. Наступна країна: ' + LEVELS[210].name + '.'; }
   if (i === 214 && LEVELS[215]) { $('winTitle').textContent = 'Дятла заспокоєно!'; $('winText').textContent = 'Дятел Тук-Тук тепер стукає тільки добрі мелодії! А далі — пустеля пірамід: зибучий пісок, піщана буря й загадки «Скільки гривень?». Біля брами чекає Сфінкс Загадко. Наступна країна: ' + LEVELS[215].name + '.'; }
-  if (i === 219 && !LEVELS[220]) { $('winTitle').textContent = 'Загадки відгадано!'; $('winText').textContent = 'Сфінкс Загадко тепер загадує загадки тільки для розваги! Ти пройшла двісті двадцять країн! Єдиноріжка пишається тобою. Далі буде ще більше пригод!'; }
+  if (i === 219 && LEVELS[220]) { $('winTitle').textContent = 'Загадки відгадано!'; $('winText').textContent = 'Сфінкс Загадко тепер загадує загадки тільки для розваги! А далі — мурашине царство: мурашки з листочками, кленові крилатки й загадки «Скільки ніжок?». У павутині чекає Павук Плетун. Наступна країна: ' + LEVELS[220].name + '.'; }
+  if (i === 224 && !LEVELS[225]) { $('winTitle').textContent = 'Павутину розплутано!'; $('winText').textContent = 'Павук Плетун тепер плете павутинки тільки для краси! Ти пройшла двісті двадцять п’ять країн! Єдиноріжка пишається тобою. Далі буде ще більше пригод!'; }
   if (i === 154) { $('winTitle').textContent = 'Крокодильчик Буквоїд повернув букви!'; $('winText').textContent = 'Далі — пригоди без меж: повітряні змії, вагонетки, гірки, батути й колеса огляду, а в небі бурчить Хмара Буркотуха. Наступна країна: ' + LEVELS[155].name + '.'; }
   if (i === 149 && LEVELS[150]) { $('winTitle').textContent = 'Ура! 150 рівнів!'; $('winText').textContent = 'Сніговик Хрумко переможений, і ти пройшла аж сто п’ятдесят рівнів! А пригоди тривають: далі — абетка й порядок, а за ними ховається Крокодильчик Буквоїд. Наступна країна: ' + LEVELS[150].name + '.'; }
   else   if (i === 149) { $('winTitle').textContent = 'Ура! 150 рівнів!'; $('winText').textContent = 'Сніговик Хрумко переможений, і ти пройшла аж сто п’ятдесят рівнів! Єдиноріжка пишається тобою. Далі буде ще більше пригод!'; }

@@ -8386,6 +8386,170 @@ const LEVELS = [
       L.gate(164);
     }
   },
+  {
+    id: 'grassjungle', theme: 'grassjungle', name: 'Трав\'яні джунглі', blurb: 'Мурашки переносять на листочках через провалля й стіни', w: 200,
+    build(L) {
+      L.ground(0, 40);
+      L.sign(3, 'Мурашине царство! Тут травинки як дерева, а мурашки носять листочки. Стань біля мурашника — листочок підхопить тебе');
+      L.row(6, 9, 3);
+      L.enemy('ladybug', 12, 10);
+      L.qblock(15, 6, 'star'); L.qblock(16, 6, 'shield');
+      L.legsq(20, ['ant'], [4, 8], 31, 1);
+      L.check(34);
+      L.antloop(38, 50, 3, 5); L.row(41, 2, 7);
+      L.ground(49, 200);
+      L.check(53);
+      L.enemy('beetle', 58, 10);
+      L.power('magnet', 62, 8);
+      L.ground(66, 74, 6); L.secret(66, 7, 8, 3); L.sticker(70, 8); L.rainbow(72, 8);
+      L.enemy('bee', 78, 6);
+      L.legsq(82, ['spider'], [6, 10], 93, 0);
+      L.check(96);
+      L.antloop(99, 112, 2, 5); L.block(103, 3, 5, 7); L.row(103, 1, 5);
+      L.check(116);
+      L.enemy('snail', 122, 10);
+      L.qblock(126, 6, 'star5');
+      L.row(130, 9, 5);
+      L.legsq(136, ['ant', 'bird'], [7, 9], 147, 1);
+      L.enemy('butterfly', 152, 6);
+      L.row(160, 9, 4);
+      L.enemy('worm', 168, 10);
+      L.row(174, 7, 3);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'anthill', theme: 'anthill', name: 'Мурашник', blurb: 'Тунелі, листочки-ліфти й високі уступи', w: 200,
+    build(L) {
+      L.ground(0, 28);
+      L.sign(3, 'Мурашник! Мурашки носять листочки вгору й униз. Чекай біля мурашника, поки підхопить листочок');
+      L.row(6, 9, 3);
+      L.enemy('ant', 9, 10);
+      L.legsq(12, ['ladybug', 'bird'], [6, 10], 23, 1);
+      L.antloop(26, 38, 3, 5); L.row(29, 2, 7);
+      L.ground(37, 60);
+      L.check(41);
+      L.enemy('beetle', 46, 10);
+      L.power('magnet', 50, 8);
+      L.row(52, 9, 4);
+      L.ground(60, 68);
+      L.antloop(62, 70, 2, 4); L.ground(68, 92, 4); L.row(71, 3, 6); L.sticker(84, 3);
+      L.enemy('ant', 78, 4);
+      L.ground(92, 200);
+      L.rainbow(94, 6);
+      L.check(98);
+      L.legsq(102, ['cat'], [2, 6], 113, 1);
+      L.enemy('worm', 118, 10);
+      L.qblock(122, 6, 'shield');
+      L.antloop(128, 141, 2, 5); L.block(132, 3, 5, 7); L.row(132, 1, 5);
+      L.check(145);
+      L.enemy('ant', 152, 10);
+      L.ground(156, 164, 6); L.secret(156, 7, 8, 3); L.rainbow(160, 8); L.row(158, 9, 2);
+      L.enemy('beetle', 170, 10);
+      L.row(176, 9, 5);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'maplegrove', theme: 'maplegrove', name: 'Кленовий гай', blurb: 'Крилатки клена падають, кружляючи, — по них можна перебратися', w: 200,
+    build(L) {
+      L.ground(0, 34);
+      L.sign(3, 'Кленовий гай! Крилатки клена повільно падають, кружляючи. Перестрибуй з однієї на іншу, поки не впала');
+      L.row(6, 9, 3);
+      L.enemy('snail', 12, 10);
+      L.legsq(16, ['bird', 'bird'], [3, 6], 27, 1);
+      L.ground(30, 40, 6); L.row(31, 5, 4);
+      L.maple(42, 1.0); L.maple(45, 0.5); L.maple(48, 0);
+      L.row(42, 4, 7);
+      L.ground(52, 90);
+      L.check(55);
+      L.enemy('ladybug', 60, 10);
+      L.power('magnet', 64, 8);
+      L.ground(68, 76, 6); L.secret(68, 7, 8, 3); L.sticker(72, 8); L.rainbow(74, 8);
+      L.enemy('butterfly', 80, 6);
+      L.ground(84, 92, 6);
+      L.maple(94, 1.6); L.maple(97, 1.1); L.maple(100, 0.6); L.maple(103, 0.1);
+      L.row(94, 4, 10);
+      L.ground(106, 200);
+      L.check(109);
+      L.legsq(113, ['ant', 'snail'], [7, 8], 124, 0);
+      L.enemy('beetle', 128, 10);
+      L.qblock(132, 6, 'star5');
+      L.antloop(136, 148, 3, 5); L.hole(139, 10, 2, 7); L.row(139, 2, 7);
+      L.check(152);
+      L.enemy('worm', 158, 10);
+      L.row(164, 9, 6);
+      L.enemy('dragonfly', 172, 6);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'dewgarden', theme: 'dewgarden', name: 'Сад росинок', blurb: 'Листочки-ліфти, крилатки й складні приклади з ніжками', w: 200,
+    build(L) {
+      L.ground(0, 36);
+      L.sign(3, 'Сад росинок! Тут і мурашки з листочками, і крилатки. А ще — рахуємо ніжки');
+      L.row(6, 9, 3);
+      L.enemy('ladybug', 12, 10);
+      L.legsq(16, ['spider', 'bird'], [8, 12], 27, 1);
+      L.antloop(31, 43, 3, 5); L.row(34, 2, 7);
+      L.ground(42, 60);
+      L.check(45);
+      L.enemy('bee', 50, 6);
+      L.power('magnet', 53, 8);
+      L.ground(56, 62, 6); L.row(57, 5, 4);
+      L.maple(64, 1.2); L.maple(67, 0.7); L.maple(70, 0.2);
+      L.row(64, 4, 7);
+      L.ground(74, 200);
+      L.check(77);
+      L.qblock(81, 6, 'shield');
+      L.legsq(85, ['cat', 'bird'], [4, 8], 96, 1);
+      L.enemy('butterfly', 100, 6);
+      L.antloop(104, 117, 2, 5); L.block(108, 3, 5, 7); L.row(108, 1, 5);
+      L.check(121);
+      L.ground(126, 134, 6); L.secret(126, 7, 8, 3); L.sticker(130, 8); L.rainbow(132, 8);
+      L.enemy('snail', 138, 10);
+      L.ground(142, 148, 6); L.row(143, 5, 4);
+      L.maple(150, 1.0); L.maple(153, 0.5); L.maple(156, 0);
+      L.hole(148, 10, 2, 10);
+      L.row(150, 4, 7);
+      L.check(163);
+      L.enemy('dragonfly', 170, 6);
+      L.row(174, 9, 5);
+      L.sign(185, 'Ворота вже близько!');
+      L.gate(193);
+    }
+  },
+  {
+    id: 'spiderweb', theme: 'spiderweb', name: 'Павутина Плетуна', blurb: 'Битва з Павуком Плетуном, що висить на ниточці', w: 176, boss: 'spider',
+    build(L) {
+      L.ground(0, 34);
+      L.sign(3, 'Павутина Плетуна! Павук Плетун обплутав мурашине царство. Мурашки й крилатки допоможуть дістатися до нього');
+      L.row(6, 9, 3);
+      L.enemy('ant', 11, 10);
+      L.legsq(15, ['ladybug', 'cat'], [9, 12], 26, 1);
+      L.antloop(30, 42, 3, 5); L.row(33, 2, 7);
+      L.ground(41, 60);
+      L.check(44);
+      L.enemy('beetle', 50, 10);
+      L.ground(54, 60, 6); L.row(55, 5, 4);
+      L.maple(62, 1.0); L.maple(65, 0.5); L.maple(68, 0);
+      L.row(62, 4, 7); L.sticker(65, 2);
+      L.ground(72, 176);
+      L.check(75);
+      L.power('magnet', 80, 8);
+      L.enemy('snail', 86, 10);
+      L.qblock(92, 6, 'star5');
+      L.check(104);
+      L.qblock(110, 6, 'shield');
+      L.sign(119, 'Павук Плетун плюється липкими клубочками — збивай їх рогом! Коли він упаде донизу, стрибни й стрельни в ниточку над ним, а тоді бий перекинутого павука');
+      L.power('candy', 125, 8);
+      L.arena(130, 168);
+      L.gate(164);
+    }
+  },
 ];
 
 const DECOR_UNDER = {
@@ -8480,6 +8644,11 @@ const DECOR = {
   nyrink: (R, x, y) => DECOR.winterfest(R, x, y),
   nycity: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'lampS', x, y } : r < 0.5 ? { k: 'presentS', x, y, c: ['#ff7ab8', '#7fb8ff', '#ffd23f'][Math.floor(R() * 3)] } : DECOR.winterfest(R, x, y); },
   nysquare: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'presentS', x, y, c: ['#ff7ab8', '#7fb8ff', '#ffd23f'][Math.floor(R() * 3)] } : r < 0.45 ? { k: 'lampS', x, y } : DECOR.winterfest(R, x, y); },
+  grassjungle: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'flower', x, y, c: ['#ff7ab8', '#ffd54a', '#ffffff'][Math.floor(R() * 3)] } : r < 0.45 ? { k: 'mushS', x, y } : { k: 'tuft', x, y }; },
+  anthill: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'mushS', x, y } : r < 0.5 ? { k: 'stumpS', x, y } : { k: 'tuft', x, y }; },
+  maplegrove: (R, x, y) => { const r = R(); return r < 0.35 ? { k: 'leafpile', x, y } : r < 0.5 ? { k: 'mushS', x, y } : { k: 'tuft', x, y }; },
+  dewgarden: (R, x, y) => { const r = R(); return r < 0.4 ? { k: 'flower', x, y, c: ['#ff7ab8', '#c890ff', '#ffd54a'][Math.floor(R() * 3)] } : { k: 'tuft', x, y }; },
+  spiderweb: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'mushS', x, y } : { k: 'tuft', x, y }; },
   dunes: (R, x, y) => { const r = R(); return r < 0.25 ? { k: 'cactusS', x, y } : r < 0.4 ? { k: 'obelisk', x, y } : { k: 'tuft', x, y }; },
   oasis: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'flower', x, y, c: ['#ff7ab8', '#ffd54a'][Math.floor(R() * 2)] } : r < 0.45 ? { k: 'cactusS', x, y } : { k: 'tuft', x, y }; },
   sandstorm: (R, x, y) => { const r = R(); return r < 0.3 ? { k: 'cactusS', x, y } : { k: 'tuft', x, y }; },
@@ -8617,7 +8786,7 @@ const DECOR = {
 function buildLevel(idx) {
   const def = LEVELS[idx], W = def.w, map = new Uint8Array(W * ROWS);
   const set = (x, y, v) => { if (x >= 0 && x < W && y >= 0 && y < ROWS) map[y * W + x] = v; };
-  const L = { def, W, map, stars: [], powers: [], enemies: [], movers: [], checks: [], signs: [], springs: [], water: [], winds: [], belts: [], beltDir: new Int8Array(W * ROWS), qContent: new Map(), portals: [], buttons: [], keys: [], hasDoors: false, gate: null, arena: null, decor: [], vines: [], launchers: [], wheels: [], beans: [], lanterns: [], rails: [], zips: [], breezes: [], storms: [], lowgravs: [], kites: [], bumpers: [], lightSets: [], flips: [], buckets: [], plates: [], boosts: [], stones: [], chicks: [], coops: [], duckSets: [], roos: [], totems: [], rings: [], dominoes: [], letterSpots: [], crystals: [], pendulums: [], soaps: [], nutWheels: [], swCannons: [], tramps: [], balls12: [], goals: [], mirrors: [], lamps: [], suns: [], swappers: [], foods: [], animals: [], padSets: [], runners: [], sleds: [], bridges19: [], planeRings: [], seahorses: [], sadClouds: [], tickles: [], mcol: new Map(), ropes: [], rockets: [], parcels: [], lockers: [], pdoors: [], fires: [], switches: [], swBlocks: [], ghosts: [], quizzes: [], words25: [], pots: [], cgates: [], shops26: [], hiders: [], fgates: [], shapes26: [], sdoors: [], candles: [], cakes: [], gifts: [], kdoors: [], planks: [], pbridges: [], babies: [], moms: [], trashes: [], bins: [], cleangates: [], seeds29: [], soils: [], hops: [], snowkits: [], seqs: [], dnBlocks: [], secrets: [], chases: [], races: [], twins: [], splates: [], sgates: [], stickers: [], wardrobes: [], gwalls: [], crates: [], bplates: [], bgates: [], owls: [], pieces: [], ptiles: [], pgates: [], carries: [], dgates: [], critters: [], clams: [], conches: [], anchors: [], icicles: [], garlands: [], starfalls: [], seesaws: [], dbridges: [], asteroids: [], zerogs: [], slings: [], flies43: [], sylls: [], qsands: [], sstorms: [] };
+  const L = { def, W, map, stars: [], powers: [], enemies: [], movers: [], checks: [], signs: [], springs: [], water: [], winds: [], belts: [], beltDir: new Int8Array(W * ROWS), qContent: new Map(), portals: [], buttons: [], keys: [], hasDoors: false, gate: null, arena: null, decor: [], vines: [], launchers: [], wheels: [], beans: [], lanterns: [], rails: [], zips: [], breezes: [], storms: [], lowgravs: [], kites: [], bumpers: [], lightSets: [], flips: [], buckets: [], plates: [], boosts: [], stones: [], chicks: [], coops: [], duckSets: [], roos: [], totems: [], rings: [], dominoes: [], letterSpots: [], crystals: [], pendulums: [], soaps: [], nutWheels: [], swCannons: [], tramps: [], balls12: [], goals: [], mirrors: [], lamps: [], suns: [], swappers: [], foods: [], animals: [], padSets: [], runners: [], sleds: [], bridges19: [], planeRings: [], seahorses: [], sadClouds: [], tickles: [], mcol: new Map(), ropes: [], rockets: [], parcels: [], lockers: [], pdoors: [], fires: [], switches: [], swBlocks: [], ghosts: [], quizzes: [], words25: [], pots: [], cgates: [], shops26: [], hiders: [], fgates: [], shapes26: [], sdoors: [], candles: [], cakes: [], gifts: [], kdoors: [], planks: [], pbridges: [], babies: [], moms: [], trashes: [], bins: [], cleangates: [], seeds29: [], soils: [], hops: [], snowkits: [], seqs: [], dnBlocks: [], secrets: [], chases: [], races: [], twins: [], splates: [], sgates: [], stickers: [], wardrobes: [], gwalls: [], crates: [], bplates: [], bgates: [], owls: [], pieces: [], ptiles: [], pgates: [], carries: [], dgates: [], critters: [], clams: [], conches: [], anchors: [], icicles: [], garlands: [], starfalls: [], seesaws: [], dbridges: [], asteroids: [], zerogs: [], slings: [], flies43: [], sylls: [], qsands: [], sstorms: [], antLoops: [], maples: [] };
   const later = [];
   const api = {
     ground(x0, x1, top) { top = top == null ? 10 : top; for (let x = x0; x < x1; x++) for (let y = top; y < ROWS; y++) set(x, y, 1); },
@@ -9034,6 +9203,27 @@ function buildLevel(idx) {
     },
     // річка з течією (частина 43): дно на рядку 11, течія зносить назад, тож уплав не перебратися
     river(x0, x1) { for (let x = x0; x < x1; x++) set(x, 11, 1); L.water.push({ x0: x0 * T, x1: x1 * T, y: 10 * T + 6, flow: -140 }); },
+    // частина 45: мурахи несуть листочки вгору по стеблині в x0, через верх (рядок top) і вниз у x1, а тоді під землею назад; n листочків
+    antloop(x0, x1, top, n) {
+      later.push(() => {
+        // висота землі біля мурашника: верх суцільної землі знизу (двері й кубики над нею не рахуються)
+        const gtop = x => { let y = ROWS - 1; while (y > 0 && map[(y - 1) * W + x] === 1) y--; return y * T; };
+        const a = { cx0: x0 * T + 12, cx1: x1 * T + 12, top: top * T, gy0: gtop(x0), gy1: gtop(x1), n: n || 5 };
+        a.U = Math.max(a.gy0, a.gy1) + 30;
+        const li = L.antLoops.length; L.antLoops.push(a);
+        for (let k = 0; k < a.n; k++) L.movers.push({ special15: true, leaf45: true, loop: li, k, w: 2 * T - 4, bx: a.cx0 - T, by: a.U, ax: 0, ay: 0, period: 1, state: 'gone' });
+      });
+    },
+    // кленові крилатки падають у стовпчику x кожні period секунд; ph — скільки секунд уже падає наймолодша
+    maple(x, ph, period, vy) { L.maples.push({ x, ph: ph || 0, period: period || 2.4, vy: vy || 42 }); },
+    // «Скільки ніжок?»: who — хто на дошці (ant, spider, ladybug, bird, cat, snail), відповідь — сума ніжок
+    legsq(x, who, wrong, door, pos) {
+      const LG = { ant: 6, spider: 8, ladybug: 6, bird: 2, cat: 4, snail: 0 }, ans = who.reduce((s, k) => s + LG[k], 0), nums = wrong.slice(); nums.splice(pos || 0, 0, ans);
+      const opts = nums.map((n, j) => ({ tx: x + j * 3, ty: 6, n }));
+      for (const o of opts) set(o.tx, o.ty, 2);
+      for (let y = 1; y < 10; y++) set(door, y, 2);
+      L.quizzes.push({ kind: 'legs', who, ans, opts, door, top: 1 });
+    },
     // частина 44: зибучий пісок у стовпчиках x0..x1-1 (на рядку 10 — пісок, дно на 11)
     quicksand(x0, x1) { for (let x = x0; x < x1; x++) { set(x, 10, 0); set(x, 11, 1); } L.qsands.push({ x0, x1 }); },
     // піщана буря між стовпчиками x0..x1; ph — зсув у циклі (спокій 3 с, попередження 1,2 с, вітер 2,2 с)

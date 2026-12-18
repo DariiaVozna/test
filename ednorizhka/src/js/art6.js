@@ -484,6 +484,7 @@ function drawBolt2(c, b) {
     case 'acorn43': drawAcorn43(c, b); return true;
     case 'chip43': drawChip43(c, b); return true;
     case 'sball44': drawSBall44(c, b); return true;
+    case 'web45': drawWeb45(c, b); return true;
   }
   return false;
 }

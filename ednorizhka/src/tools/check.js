@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const dir = path.join(__dirname, '..', 'js');
-const order = ['art.js', 'world.js', 'art2.js', 'art3.js', 'art4.js', 'art5.js', 'art6.js', 'art7.js', 'art8.js', 'art9.js', 'art10.js', 'art11.js', 'art12.js', 'art13.js', 'art14.js', 'art15.js', 'art16.js', 'art17.js', 'art18.js', 'art19.js', 'art20.js', 'art21.js', 'art22.js', 'art23.js', 'art24.js', 'art25.js', 'art26.js', 'art27.js', 'art28.js', 'art29.js', 'art30.js', 'art31.js', 'art32.js', 'art33.js', 'art34.js', 'art35.js', 'art36.js', 'art37.js', 'art38.js', 'art39.js', 'art40.js', 'art41.js', 'art42.js', 'art43.js', 'levels.js', 'engine.js', 'engine2.js', 'engine3.js', 'engine4.js', 'engine5.js', 'engine6.js', 'engine7.js', 'engine8.js', 'engine9.js', 'engine10.js', 'engine11.js', 'engine12.js', 'engine13.js', 'engine14.js', 'engine15.js', 'engine16.js', 'engine17.js', 'engine18.js', 'engine19.js', 'engine20.js', 'engine21.js', 'engine22.js', 'engine23.js', 'engine24.js', 'engine25.js', 'engine26.js', 'engine27.js', 'engine28.js', 'engine29.js', 'engine30.js', 'engine31.js', 'engine32.js', 'engine33.js', 'engine34.js', 'engine35.js', 'engine36.js', 'engine37.js', 'engine38.js', 'engine39.js'].filter(f => fs.existsSync(path.join(dir, f)));
+const order = ['art.js', 'world.js', 'art2.js', 'art3.js', 'art4.js', 'art5.js', 'art6.js', 'art7.js', 'art8.js', 'art9.js', 'art10.js', 'art11.js', 'art12.js', 'art13.js', 'art14.js', 'art15.js', 'art16.js', 'art17.js', 'art18.js', 'art19.js', 'art20.js', 'art21.js', 'art22.js', 'art23.js', 'art24.js', 'art25.js', 'art26.js', 'art27.js', 'art28.js', 'art29.js', 'art30.js', 'art31.js', 'art32.js', 'art33.js', 'art34.js', 'art35.js', 'art36.js', 'art37.js', 'art38.js', 'art39.js', 'art40.js', 'art41.js', 'art42.js', 'art43.js', 'art44.js', 'levels.js', 'engine.js', 'engine2.js', 'engine3.js', 'engine4.js', 'engine5.js', 'engine6.js', 'engine7.js', 'engine8.js', 'engine9.js', 'engine10.js', 'engine11.js', 'engine12.js', 'engine13.js', 'engine14.js', 'engine15.js', 'engine16.js', 'engine17.js', 'engine18.js', 'engine19.js', 'engine20.js', 'engine21.js', 'engine22.js', 'engine23.js', 'engine24.js', 'engine25.js', 'engine26.js', 'engine27.js', 'engine28.js', 'engine29.js', 'engine30.js', 'engine31.js', 'engine32.js', 'engine33.js', 'engine34.js', 'engine35.js', 'engine36.js', 'engine37.js', 'engine38.js', 'engine39.js', 'engine40.js'].filter(f => fs.existsSync(path.join(dir, f)));
 let src = order.map(f => fs.readFileSync(path.join(dir, f), 'utf8').replace(/^'use strict';$/m, '')).join('\n');
 src += `
 var save = { profile: { name: 'Тест', body: 'white', mane: 'rainbow', acc: [], friend: 'cat', easy: true }, unlocked: 99, best: {}, bestR: {}, bestF: {}, record: 0 };
@@ -418,6 +418,50 @@ function runLevel(idx, maxT) {
       if (sheltered(P)) { In.right = In.left = false; In.jumpP = false; In.jump = false; }
       else { In.right = true; In.left = false; }
     }
+    // мурахи з листочками: чекаємо біля мурашника, поки листочок підхопить, і їдемо не рухаючись
+    if (P.onMover && P.onMover.leaf45) { In.left = In.right = false; In.jumpP = false; In.jump = false; }
+    else if (G.antLoops && G.antLoops.length && P.onGround) {
+      const al = G.antLoops.find(a => pcxB() > a.cx0 - 5 * T && pcxB() < a.cx0 + T && Math.abs(P.y + P.h - a.gy0) < 4);
+      if (al) { const d = al.cx0 - pcxB(); In.jumpP = false; In.jump = false; if (Math.abs(d) > 4) { In.right = d > 0; In.left = d < 0; } else In.left = In.right = false; }
+    }
+    // кленові крилатки: з краю уступу чи з крилатки стрибаємо лише тоді, коли симуляція каже, що приземлимося на наступну
+    if (G.maples && G.maples.length) {
+      // крилатки об'єднуємо в переправи (сусідні стовпчики ближче ніж 5 плиток) і беремо ту, біля якої стоїмо
+      const xs0 = G.maples.map(q => q.x).sort((a, b) => a - b), groups = [[xs0[0]]];
+      for (let k = 1; k < xs0.length; k++) { if (xs0[k] - xs0[k - 1] > 5) groups.push([]); groups[groups.length - 1].push(xs0[k]); }
+      const xs = groups.find(g => pcxB() > g[0] * T - 5 * T && pcxB() < (g[g.length - 1] + 1) * T + T) || groups[0], fx0 = Math.min(...xs) * T, fx1 = (Math.max(...xs) + 1) * T;
+      if (pcxB() > fx0 - 5 * T && pcxB() < fx1 + T) {
+        const feet = P.y + P.h, onM = P.onMover && P.onMover.maple45 ? P.onMover : null;
+        let bank = null; for (let tx = Math.floor(fx1 / T); tx < Math.floor(fx1 / T) + 6; tx++) if (solid(tileAt(tx, 10)) || solid(tileAt(tx, 9))) { bank = tx; break; }
+        const sim = tg => {
+          let x = P.x, y = P.y, vx = P.vx, vy = -JUMP;
+          for (let k = 0; k < 120; k++) {
+            const tt = k * STEP, ty = tg.m ? tg.m.y + tg.m.vy * tt : tg.y, tx = tg.m ? tg.m.x + tg.m.w / 2 : tg.x;
+            const want = Math.abs(tx - (x + P.w / 2)) > 4 ? Math.sign(tx - (x + P.w / 2)) * SPEED : 0;
+            if (vx < want) vx = Math.min(want, vx + 950 * STEP); else if (vx > want) vx = Math.max(want, vx - 650 * STEP);
+            const pb = y + P.h; vy = Math.min(vy + GRAV * STEP, 620); x += vx * STEP; y += vy * STEP;
+            if (vy > 0 && pb <= ty + 2 && y + P.h >= ty && Math.abs(x + P.w / 2 - tx) < (tg.m ? tg.m.w / 2 - 3 : tg.w / 2)) return true;
+            if (y > VIEW_H) return false;
+          }
+          return false;
+        };
+        const onLedge = !onM && P.onGround, edgeAhead = !solid(tileAt(Math.floor((P.x + P.w + 6) / T), Math.floor((feet + 2) / T)));
+        if (onM || (onLedge && edgeAhead && pcxB() < fx0 + T)) {
+          In.left = In.right = false; In.jumpP = false; In.jump = false;
+          if (!G._mtg && (P.onGround || onM) && !(G._mcool > t)) {
+            const cands = G.movers.filter(m => m.maple45 && m.state !== 'gone' && m !== onM && m.x + m.w / 2 - pcxB() > 20 && m.x + m.w / 2 - pcxB() < 120 && m.y > feet - 100 && m.y < feet + 60).sort((a, b) => b.x - a.x);
+            let tg = null;
+            if (bank != null && bank * T - pcxB() < 140) { let by = 0; while (by < ROWS && !solid(tileAt(bank, by))) by++; const b = { x: bank * T + 18, y: by * T, w: 30 }; if (sim(b)) tg = b; }
+            if (!tg) for (const m of cands) if (sim({ m })) { tg = { m }; break; }
+            if (tg) { G._mtg = tg; In.jumpP = true; In.jump = true; G._mcool = t + 0.3; }
+          }
+        }
+        if (G._mtg && !P.onGround) {
+          const tg = G._mtg, tx = tg.m ? tg.m.x + tg.m.w / 2 : tg.x; In.jump = P.vy < 0;
+          In.right = tx - pcxB() > 4; In.left = tx - pcxB() < -4;
+        } else if (G._mtg && P.onGround && !(G._mcool > t)) G._mtg = null;
+      }
+    }
     // катапульта-терези: стаємо на сидіння, стріляємо в мішень на стовпі й летимо праворуч
     const ss = G.seesaws && G.seesaws.find(q => pcxB() > q.x * T - 4 * T && pcxB() < (q.x + 7) * T && P.y + P.h > q.gy - 40);
     if (ss && P.onGround) {
@@ -696,7 +740,29 @@ function fightBoss(idx) {
         if (ball && P.onGround) { In.jumpP = true; In.jump = true; }
         if (!P.onGround && P.vy < 0) In.jump = true;
       }
-      if (i % 10 === 0 && B.kind !== 'sphinx' && B.kind !== 'pecker' && B.kind !== 'hatrabbit' && B.kind !== 'soapy' && B.kind !== 'vacuum' && B.kind !== 'gloom' && B.kind !== 'shark' && B.kind !== 'gnome' && B.kind !== 'popper' && B.kind !== 'tinknight' && B.kind !== 'comet') fire(false);
+      // Павук Плетун: збиваємо клубочки, тікаємо з-під тіні, а внизу стрибаємо й стріляємо в ниточку; перекинутого — б'ємо
+      if (B.kind === 'spider') {
+        In.left = In.right = false; In.jumpP = false; In.jump = false;
+        const A = G.arena, wb = G.bolts.find(b => b.kind === 'web45' && !b.dead && Math.abs(b.x - pcx) < 150);
+        let goal = pcx;
+        if (B.state === 'bottom') {
+          const side = pcx < B.x ? -1 : 1; goal = B.x + side * 56; P.dir = -side;
+          if (Math.abs(goal - pcx) < 10 && P.onGround) { In.jumpP = true; In.jump = true; }
+          if (!P.onGround && P.y + P.h < B.gy - 70 && i % 4 === 0) fire(false);
+        } else if (B.state === 'dizzy' || B.state === 'snap') {
+          goal = B.x; P.dir = B.x > pcx ? 1 : -1;
+          if (Math.abs(B.x - pcx) < 40 && P.onGround) { In.jumpP = true; In.jump = true; }
+          if (i % 9 === 0) fire(false);
+        } else if (B.state === 'aim' || B.state === 'drop') {
+          const away = pcx < B.tx ? -1 : 1; goal = clamp(B.tx + away * 90, A.x0 + 2 * T, A.x1 - 2 * T); if (Math.abs(goal - B.tx) < 80) goal = B.tx - away * 90;
+        } else {
+          goal = clamp(B.x + (pcx < B.x ? -110 : 110), A.x0 + 2 * T, A.x1 - 2 * T);
+          if (wb) { P.dir = wb.x > pcx ? 1 : -1; if (i % 5 === 0) fire(false); if (Math.abs(wb.x - pcx) < 40 && P.onGround) { In.jumpP = true; In.jump = true; } }
+        }
+        if (Math.abs(goal - pcx) > 6) { In.right = goal > pcx; In.left = goal < pcx; }
+        if (!P.onGround && P.vy < 0) In.jump = true;
+      }
+      if (i % 10 === 0 && B.kind !== 'spider' && B.kind !== 'sphinx' && B.kind !== 'pecker' && B.kind !== 'hatrabbit' && B.kind !== 'soapy' && B.kind !== 'vacuum' && B.kind !== 'gloom' && B.kind !== 'shark' && B.kind !== 'gnome' && B.kind !== 'popper' && B.kind !== 'tinknight' && B.kind !== 'comet') fire(false);
       if (!P.onGround && P.vy < 0 && !(B.kind === 'comet' && B.lane === 'mid' && (B.state === 'warn' || B.state === 'pass'))) In.jump = true;
     } else if (!G.bossActive) In.right = true;
     else { if (G.gate.x > pcx) In.right = true; else In.left = true; if (waterAt(pcx, P.y + P.h / 2)) { In.jump = true; if (i % 12 === 0) In.jumpP = true; } }
