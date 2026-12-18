@@ -478,6 +478,9 @@ function drawBolt2(c, b) {
     case 'gloomorb': drawGloomOrb(c, b); return true;
     case 'squirt': drawSquirt(c, b); return true;
     case 'bauble': drawBauble39(c, b); return true;
+    case 'popbomb': drawPopBomb40(c, b); return true;
+    case 'confetti': drawConfetti40(c, b); return true;
+    case 'kshield': drawKShield41(c, b); return true;
   }
   return false;
 }

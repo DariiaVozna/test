@@ -274,6 +274,8 @@ function updatePlayer(dt) {
   if (P.hang) return hangStep(P, dt);
   if (P.hook) return hookStep(P, dt);
   if (P.dashT > 0) return dashStep(P, dt);
+  if (P.ship) return shipStep(P, dt);
+  if (P.zeroG) return zeroGStep(P, dt);
   flipCheck(P);
   let ax = (In.right ? 1 : 0) - (In.left ? 1 : 0);
   if (P.sled) ax = P.sledStun > 0 ? 0 : 1;
@@ -441,6 +443,9 @@ function updateBoss(dt) {
   if (B.kind === 'gloom') return updateGloomBoss(dt);
   if (B.kind === 'shark') return updateSharkBoss(dt);
   if (B.kind === 'gnome') return updateGnomeBoss(dt);
+  if (B.kind === 'popper') return updatePopperBoss(dt);
+  if (B.kind === 'tinknight') return updateKnightBoss(dt);
+  if (B.kind === 'comet') return updateCometBoss(dt);
   if (B.kind === 'wizard') return updateWizardBoss(dt);
   if (B.kind === 'medusa') return updateMedusaBoss(dt);
   if (B.kind === 'robot') return updateRobotBoss(dt);
@@ -747,7 +752,7 @@ function update(dt) {
   // камера
   const viewWNow = viewW;
   // на паперовому літачку камера дивиться далі вперед, щоб перешкоди було видно заздалегідь
-  const camTarget = pcx - viewWNow * (P.plane ? 0.3 : 0.42) + P.dir * 18;
+  const camTarget = pcx - viewWNow * (P.plane || P.ship ? 0.3 : 0.42) + P.dir * 18;
   const minCam = G.arenaLock ? G.arena.x0 - T : 0, maxCam = Math.max(0, G.Wpx - viewWNow);
   G.cam += (Math.max(minCam, Math.min(maxCam, camTarget)) - G.cam) * Math.min(1, dt * 6);
   G.cam = Math.max(0, Math.min(maxCam, G.cam));

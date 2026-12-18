@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const dir = path.join(__dirname, '..', 'js');
-const order = ['art.js', 'world.js', 'art2.js', 'art3.js', 'art4.js', 'art5.js', 'art6.js', 'art7.js', 'art8.js', 'art9.js', 'art10.js', 'art11.js', 'art12.js', 'art13.js', 'art14.js', 'art15.js', 'art16.js', 'art17.js', 'art18.js', 'art19.js', 'art20.js', 'art21.js', 'art22.js', 'art23.js', 'art24.js', 'art25.js', 'art26.js', 'art27.js', 'art28.js', 'art29.js', 'art30.js', 'art31.js', 'art32.js', 'art33.js', 'art34.js', 'art35.js', 'art36.js', 'art37.js', 'art38.js', 'levels.js', 'engine.js', 'engine2.js', 'engine3.js', 'engine4.js', 'engine5.js', 'engine6.js', 'engine7.js', 'engine8.js', 'engine9.js', 'engine10.js', 'engine11.js', 'engine12.js', 'engine13.js', 'engine14.js', 'engine15.js', 'engine16.js', 'engine17.js', 'engine18.js', 'engine19.js', 'engine20.js', 'engine21.js', 'engine22.js', 'engine23.js', 'engine24.js', 'engine25.js', 'engine26.js', 'engine27.js', 'engine28.js', 'engine29.js', 'engine30.js', 'engine31.js', 'engine32.js', 'engine33.js', 'engine34.js'].filter(f => fs.existsSync(path.join(dir, f)));
+const order = ['art.js', 'world.js', 'art2.js', 'art3.js', 'art4.js', 'art5.js', 'art6.js', 'art7.js', 'art8.js', 'art9.js', 'art10.js', 'art11.js', 'art12.js', 'art13.js', 'art14.js', 'art15.js', 'art16.js', 'art17.js', 'art18.js', 'art19.js', 'art20.js', 'art21.js', 'art22.js', 'art23.js', 'art24.js', 'art25.js', 'art26.js', 'art27.js', 'art28.js', 'art29.js', 'art30.js', 'art31.js', 'art32.js', 'art33.js', 'art34.js', 'art35.js', 'art36.js', 'art37.js', 'art38.js', 'art39.js', 'art40.js', 'art41.js', 'levels.js', 'engine.js', 'engine2.js', 'engine3.js', 'engine4.js', 'engine5.js', 'engine6.js', 'engine7.js', 'engine8.js', 'engine9.js', 'engine10.js', 'engine11.js', 'engine12.js', 'engine13.js', 'engine14.js', 'engine15.js', 'engine16.js', 'engine17.js', 'engine18.js', 'engine19.js', 'engine20.js', 'engine21.js', 'engine22.js', 'engine23.js', 'engine24.js', 'engine25.js', 'engine26.js', 'engine27.js', 'engine28.js', 'engine29.js', 'engine30.js', 'engine31.js', 'engine32.js', 'engine33.js', 'engine34.js', 'engine35.js', 'engine36.js', 'engine37.js'].filter(f => fs.existsSync(path.join(dir, f)));
 let src = order.map(f => fs.readFileSync(path.join(dir, f), 'utf8').replace(/^'use strict';$/m, '')).join('\n');
 src += `
 var save = { profile: { name: 'Тест', body: 'white', mane: 'rainbow', acc: [], friend: 'cat', easy: true }, unlocked: 99, best: {}, bestR: {}, bestF: {}, record: 0 };
@@ -386,6 +386,61 @@ function runLevel(idx, maxT) {
         if (P.onGround && top * T < P.y + P.h - 4 && Math.abs(d) < 34) { In.jumpP = true; In.jump = true; } else In.jumpP = false;
       } else if (under) G.botIce = null;
     }
+    // гірлянда-місток: на краю чекаємо, поки засвітиться перший вогник, і біжимо разом зі світлом, не стрибаючи
+    const gl = G.garlands && G.garlands.find(g => pcxB() > g.x0 * T - 2.5 * T && pcxB() < g.x1 * T + 6);
+    if (gl) {
+      const onBulb = P.onMover && P.onMover.garland;
+      In.jumpP = false; In.jump = false; In.left = false;
+      if (!onBulb && P.onGround && pcxB() < gl.x0 * T) In.right = pcxB() < gl.x0 * T - 30 || (gl.p >= 0.3 && gl.p < 1.6);
+      else In.right = true;
+    }
+    // катапульта-терези: стаємо на сидіння, стріляємо в мішень на стовпі й летимо праворуч
+    const ss = G.seesaws && G.seesaws.find(q => pcxB() > q.x * T - 4 * T && pcxB() < (q.x + 7) * T && P.y + P.h > q.gy - 40);
+    if (ss && P.onGround) {
+      const sx = ss.x * T + T, d = sx - pcxB(); In.jumpP = false; In.jump = false;
+      if (Math.abs(d) > 4) { In.right = d > 0; In.left = d < 0; }
+      else { In.right = In.left = false; if (ss.state === 'ready' && P.onMover === ss.seat) { P.dir = 1; fire(false); } }
+    }
+    // підйомний міст: стаємо перед ровом, стрибаємо й стріляємо в мішень, коли постріл на її висоті; поки міст опускається — чекаємо
+    const db = G.dbridges && G.dbridges.find(q => q.state !== 'down' && pcxB() > q.x0 * T - 8 * T && pcxB() < q.x1 * T);
+    if (db) {
+      const sx = db.x0 * T - 3 * T, ty = db.ty * T + 12; In.jumpP = false; In.jump = false;
+      if (db.state === 'lower') { In.right = In.left = false; }
+      else if (P.onGround && Math.abs(pcxB() - sx) > 6) { In.right = pcxB() < sx; In.left = !In.right; }
+      else { In.right = In.left = false; P.dir = 1; if (P.onGround) { In.jumpP = true; In.jump = true; } else { In.jump = true; if (Math.abs(P.y + P.h - 15 - ty) < 9) fire(false); } }
+    }
+    // ракета й невагомість: шукаємо попереду вільний прохід між скелями й астероїдами й тримаємося його середини
+    const lane42 = (left, right, top, bot) => {
+      // маска зайнятих висот від поточного місця до першої перешкоди на нашій висоті: вибираємо прохід, вільний на всьому цьому шляху
+      const h = bot - top, cy = (top + bot) / 2, N = Math.ceil(VIEW_H / 4) + 1, blocked = new Uint8Array(N);
+      const busy = (x, y) => solid(tileAt(Math.floor(x / T), Math.floor(y / T))) || G.asteroids.some(a => !a.dead && Math.abs(a.x - x) < a.r + 4 && Math.abs(a.y - y) < a.r + 4);
+      for (let x = left + 2; x <= right + 230; x += 8) {
+        for (let k = 0; k < N; k++) if (!blocked[k] && busy(x, k * 4)) blocked[k] = 1;
+        let hit = false; for (let y = Math.max(0, top - 8); y <= Math.min(VIEW_H, bot + 8); y += 4) if (blocked[Math.round(y / 4)]) hit = true;
+        if (!hit) continue;
+        let best = null, y0 = -1;
+        for (let k = 0; k <= N; k++) {
+          const free = k < N && !blocked[k], y = k * 4;
+          if (free && y0 < 0) y0 = y;
+          if (!free && y0 >= 0) { if (y - y0 >= h + 34) { const cc = clamp(cy, y0 + h / 2 + 16, y - h / 2 - 16); if (best == null || Math.abs(cc - cy) < Math.abs(best - cy)) best = cc; } y0 = -1; }
+        }
+        return best;
+      }
+      return null;
+    };
+    const sp42 = G.movers.find(m => m.ship && m.state === 'idle' && m.x - (P.x + P.w) > -16 && m.x - (P.x + P.w) < 34);
+    if (sp42 && P.onGround && !P.ship && P.onMover !== sp42 && cool <= 0) { In.jumpP = true; In.jump = true; cool = 0.4; G._bt = { x: sp42.x, w: sp42.w }; }
+    if (P.ship) {
+      const m = P.ship, top = m.y - 26, bot = m.y + 18, cy = (top + bot) / 2;
+      let tg = lane42(m.x, m.x + m.w, top, bot); if (tg == null) tg = cy;
+      In.left = In.right = false; In.jumpP = false; In.jump = cy > tg + 3 || (Math.abs(cy - tg) <= 3 && m.vy > 20);
+      const ast = G.asteroids.find(a => !a.dead && a.x > m.x + m.w && a.x - m.x < 260 && Math.abs(a.y - (P.y + P.h - 15)) < a.r + 3);
+      if (ast && Math.floor(t * 10) % 2 === 0) { if (!In.shoot) { In.shootP = true; In.shoot = true; } else { In.shootR = true; In.shoot = false; } }
+    } else if (P.zeroG) {
+      let tg = lane42(P.x, P.x + P.w, P.y, P.y + P.h); const cy = P.y + P.h / 2;
+      if (tg == null) tg = Math.min(cy, 9 * T);
+      In.right = true; In.left = false; In.jumpP = false; In.jump = cy > tg + 2 || (Math.abs(cy - tg) <= 2 && P.vy > 20);
+    }
     // лагуна з мушлею-сурмою: вода спала, а ми ще в лагуні — повертаємося до мушлі
     if (G.conches.length) { const cz = G.conches.find(c => c.state === 'low' && pcxB() > c.zone.x0 && pcxB() < c.zone.x1 && waterAt(pcxB(), P.y + P.h / 2) && solid(tileAt(Math.floor((c.zone.x1 + 4) / T), Math.floor(c.zone.conch.hi / T) + 1))); if (cz) { In.right = false; In.left = true; } }
     if (typeof checkHooks === 'function') checkHooks(t);
@@ -520,8 +575,60 @@ function fightBoss(idx) {
           const bb = G.bolts.find(b => b.kind === 'bauble'); if (bb && i % 8 === 0) { P.dir = bb.x > pcx ? 1 : -1; fire(false); }
         }
       }
-      if (i % 10 === 0 && B.kind !== 'hatrabbit' && B.kind !== 'soapy' && B.kind !== 'vacuum' && B.kind !== 'gloom' && B.kind !== 'shark' && B.kind !== 'gnome') fire(false);
-      if (!P.onGround && P.vy < 0) In.jump = true;
+      // Хлопавка Бабах: стаємо збоку від неї на землі чи на хмаринці, стрибаємо й стріляємо, коли постріл на висоті кульки
+      if (B.kind === 'popper') {
+        In.left = In.right = false;
+        if (B.state === 'float' && B.balloons.some(b => b.up >= 1)) {
+          const bl = B.balloons.filter(b => b.up >= 1).map(b => popperBalloonPos(B, b, B.t)).sort((a, b) => b.y - a.y)[0];
+          const high = bl.y < 118; if (P.onGround) G._popCloud = P.y + P.h <= 7 * T + 1; const onCloud = G._popCloud;
+          const clouds = [135, 147, 158].map(x => (x + 2) * T);
+          let want;
+          if (high) want = clouds.slice().sort((a, b) => Math.abs(Math.abs(a - bl.x) - 130) - Math.abs(Math.abs(b - bl.x) - 130))[0];
+          else want = bl.x + (pcx < bl.x ? -130 : 130);
+          want = Math.max(G.arena.x0 + 2 * T, Math.min(G.arena.x1 - 2 * T, want));
+          const d = want - pcx;
+          if (high && !onCloud) { if (Math.abs(d) > 10) { In.right = d > 0; In.left = d < 0; } else if (P.onGround) { In.jumpP = true; In.jump = true; } }
+          else if (Math.abs(d) > 40 && P.onGround) { In.right = d > 0; In.left = d < 0; }
+          else {
+            P.dir = bl.x > pcx ? 1 : -1;
+            const sy = P.y + P.h - 15;
+            if (P.onGround && Math.abs(bl.x - pcx) < 230 && Math.abs(bl.x - pcx) > 50) { In.jumpP = true; In.jump = true; }
+            else if (!P.onGround) { In.jump = true; if (Math.abs(sy - bl.y) < 9) fire(false); }
+          }
+        } else if (B.state === 'dizzy') {
+          const d = B.x - pcx; P.dir = d > 0 ? 1 : -1;
+          if (Math.abs(d) > 26) { In.right = d > 0; In.left = d < 0; }
+          if (Math.abs(d) < 40 && P.onGround) { In.jumpP = true; In.jump = true; }
+          if (i % 9 === 0) fire(false);
+        }
+        if (danger && P.onGround) { In.jumpP = true; In.jump = true; }
+        const bb = G.bolts.find(b => b.kind === 'popbomb' && Math.abs(b.x - pcx) < 160); if (bb && i % 7 === 0 && B.state !== 'float') { P.dir = bb.x > pcx ? 1 : -1; fire(false); }
+      }
+      // Лицар Бляшанко: тримаємо відстань, перестрибуємо, коли мчить, і щит; застряг — стріляємо й стрибаємо на нього
+      if (B.kind === 'tinknight') {
+        In.left = In.right = false;
+        const d = B.x - pcx, ad = Math.abs(d), A = G.arena, nearWall = pcx < A.x0 + 4 * T || pcx > A.x1 - 4 * T;
+        if (B.state === 'stuck') { P.dir = d > 0 ? 1 : -1; if (ad > 30) { In.right = d > 0; In.left = d < 0; } if (ad < 46 && P.onGround) { In.jumpP = true; In.jump = true; } if (i % 9 === 0) fire(false); }
+        else if (B.state === 'charge') { if (Math.sign(pcx - B.x) === Math.sign(B.vx) && ad < 100 && ad > 36 && P.onGround) { In.jumpP = true; In.jump = true; } }
+        else if (B.state === 'throw') { const sh = G.bolts.find(b => b.kind === 'kshield'); if (sh && Math.abs(sh.x - pcx) < 70 && Math.abs(sh.x - pcx) > 20 && P.onGround) { In.jumpP = true; In.jump = true; } if (ad < 90) { In.left = d > 0; In.right = d < 0; } }
+        else { if (ad < 120 && !nearWall) { In.left = d > 0; In.right = d < 0; } else if (ad > 220 || (nearWall && ad < 120)) { In.right = d > 0; In.left = d < 0; } }
+        if (danger && P.onGround && B.state !== 'stuck') { In.jumpP = true; In.jump = true; }
+      }
+      // Комета Хвостатка: низько — перестрибуємо, посередині — стоїмо на землі, високо — злазимо з хмаринки; сіла — б'ємо
+      if (B.kind === 'comet') {
+        In.left = In.right = false;
+        const mid = (G.arena.x0 + G.arena.x1) / 2;
+        if (B.state === 'dizzy') { const d = B.x - pcx; P.dir = d > 0 ? 1 : -1; if (Math.abs(d) > 26) { In.right = d > 0; In.left = d < 0; } if (Math.abs(d) < 40 && P.onGround) { In.jumpP = true; In.jump = true; } if (i % 9 === 0) fire(false); }
+        else if (B.state === 'warn' || B.state === 'pass') {
+          const app = B.state === 'warn' ? 999 : (B.side > 0 ? pcx - B.x : B.x - pcx);
+          if (B.lane === 'low' && app > 30 && app < 120 && P.onGround) { In.jumpP = true; In.jump = true; }
+          if (B.lane === 'mid') { In.jumpP = false; In.jump = false; }
+          if (B.lane === 'high' && P.y + P.h <= 7 * T + 1) { In.left = pcx < mid; In.right = !In.left; }
+        } else { const d = mid - pcx; if (Math.abs(d) > 30) { In.right = d > 0; In.left = d < 0; } }
+        if (!P.onGround && P.vy < 0 && B.lane !== 'mid') In.jump = true;
+      }
+      if (i % 10 === 0 && B.kind !== 'hatrabbit' && B.kind !== 'soapy' && B.kind !== 'vacuum' && B.kind !== 'gloom' && B.kind !== 'shark' && B.kind !== 'gnome' && B.kind !== 'popper' && B.kind !== 'tinknight' && B.kind !== 'comet') fire(false);
+      if (!P.onGround && P.vy < 0 && !(B.kind === 'comet' && B.lane === 'mid' && (B.state === 'warn' || B.state === 'pass'))) In.jump = true;
     } else if (!G.bossActive) In.right = true;
     else { if (G.gate.x > pcx) In.right = true; else In.left = true; if (waterAt(pcx, P.y + P.h / 2)) { In.jump = true; if (i % 12 === 0) In.jumpP = true; } }
     update(STEP); t += STEP;

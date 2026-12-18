@@ -24,6 +24,7 @@ function initLevel34(G, L) {
   G.iceBlocks = [];
   G.iceHint = false;
   G.P.dashPow = false; G.P.dashT = 0; G.P.dashUsed = false;
+  initLevel35(G, L);
 }
 
 /* ===== Підкови Оленятка: у стрибку «Ріг» — ривок уперед ===== */
@@ -93,6 +94,7 @@ function updateIcicles(dt) {
 function update34(dt) {
   updateDash(dt);
   updateIcicles(dt);
+  update35(dt);
 }
 
 /* ===== Бонус «Підкови Оленятка» ===== */
