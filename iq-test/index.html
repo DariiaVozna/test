@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IQ-тест для 7 років</title>
+<meta name="claude:search" content="Ігровий тест на кмітливість для дітей 7 років у морському стилі з восьминогом: 21 загадка на закономірності, матриці, зайвий предмет, логіку, рахунок, пам'ять і просторове мислення. Дитина обирає відповіді великими кнопками, а наприкінці бачить зібрані перлини й зірочки по розділах. Для дорослих є розбір кожної відповіді, час і результат по розділах. Схоже на дитячий IQ-тест, тест Равена, розвивальну вікторину.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--deep:#062f57;--foam:#eefbff;--coral:#ff6f59;--coral2:#d94a34;--sun:#ffe066;--pearl:#fff7e8;--ink:#10263d;--mute:#4d6a85}
+*{box-sizing:border-box;min-width:0}
+html{background:#062f57;height:100%}
+body{margin:0;min-height:100%;color:#fff;font:17px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.big{background:var(--coral);color:#fff;border:0;border-radius:999px;min-height:56px;padding:12px 32px;font-weight:900;font-size:21px;box-shadow:0 6px 0 var(--coral2);transition:transform .1s}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--coral2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#1279b8 0%,#0a5592 45%,#062f57 100%);overflow:hidden}
+.bg i{position:absolute;bottom:-40px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);animation:up var(--d) linear var(--t) infinite}
+@keyframes up{to{transform:translateY(-115vh)}}
+</style>
+<div class="bg" aria-hidden="true">
+<i style="--x:6%;--s:14px;--d:11s;--t:-2s"></i><i style="--x:14%;--s:8px;--d:9s;--t:-6s"></i><i style="--x:23%;--s:20px;--d:14s;--t:-9s"></i><i style="--x:37%;--s:10px;--d:10s;--t:-1s"></i><i style="--x:48%;--s:16px;--d:13s;--t:-7s"></i><i style="--x:61%;--s:9px;--d:8s;--t:-4s"></i><i style="--x:70%;--s:22px;--d:15s;--t:-11s"></i><i style="--x:79%;--s:12px;--d:10s;--t:-3s"></i><i style="--x:88%;--s:18px;--d:12s;--t:-8s"></i><i style="--x:95%;--s:8px;--d:9s;--t:-5s"></i>
+</div>
+
+<main class="wrap">
+
+<style>
+#intro{display:grid;gap:16px}
+.scene{display:block;width:100%;height:auto;max-height:48vh;border-radius:26px}
+.octo{animation:bob 3.4s ease-in-out infinite;transform-origin:200px 140px}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.weed{animation:sway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sway{50%{transform:rotate(5deg)}}
+h1{font:900 clamp(34px,7.5vw,52px)/1.05 Nunito,system-ui,sans-serif;margin:4px 0 0}
+.lead{font-size:18px;margin:0;max-width:36em}
+.note{background:rgba(3,30,58,.5);border-radius:18px;padding:12px 16px;margin:0;font-size:15px;color:#d9f4ff;max-width:44em}
+#go{justify-self:start}
+</style>
+<section id="intro">
+<svg class="scene" viewBox="0 0 400 240" role="img" aria-label="Усміхнений восьминіг під водою серед рибок, водоростей і мушлі з перлиною">
+<defs>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9eeaf8"/><stop offset="1" stop-color="#1e93d2"/></linearGradient>
+<radialGradient id="pg" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fdf0dc"/><stop offset="1" stop-color="#e2c08a"/></radialGradient>
+<clipPath id="hc"><ellipse cx="200" cy="108" rx="58" ry="54"/></clipPath>
+</defs>
+<rect width="400" height="240" fill="url(#w)"/>
+<path d="M70 0h46l60 240h-34z" fill="#fff" opacity=".13"/><path d="M190 0h30l40 240h-24z" fill="#fff" opacity=".1"/><path d="M290 0h40l20 240h-30z" fill="#fff" opacity=".12"/>
+<path class="weed" d="M34 240C24 212 48 194 36 166S46 124 40 100" stroke="#20a86a" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path class="weed" d="M58 240C66 214 46 198 58 176S50 146 60 128" stroke="#2fc27f" stroke-width="9" fill="none" stroke-linecap="round" style="animation-delay:-2s"/>
+<path class="weed" d="M372 240C382 214 360 196 372 170S362 132 370 112" stroke="#20a86a" stroke-width="11" fill="none" stroke-linecap="round" style="animation-delay:-1s"/>
+<path d="M0 204Q100 188 200 206T400 198V240H0z" fill="#f6d68f"/>
+<path d="M0 222Q120 210 220 226T400 218V240H0z" fill="#e8bd66"/>
+<ellipse cx="200" cy="226" rx="78" ry="8" fill="#c99a45" opacity=".45"/>
+<g transform="translate(84 74)"><ellipse rx="22" ry="13" fill="#ffbe0b"/><path d="M18 0 38-13V13z" fill="#ffbe0b"/><path d="M-3-12Q4 0-3 12" stroke="#f08c00" stroke-width="3" fill="none"/><circle cx="-11" cy="-3" r="3.2" fill="#10263d"/></g>
+<g transform="translate(318 66) scale(-.8 .8)"><ellipse rx="22" ry="13" fill="#ff8c42"/><path d="M18 0 38-13V13z" fill="#ff8c42"/><path d="M-3-12Q4 0-3 12" stroke="#fff" stroke-width="4" fill="none"/><circle cx="-11" cy="-3" r="3.2" fill="#10263d"/></g>
+<g class="octo">
+<g stroke="#ff6f59" stroke-width="15" stroke-linecap="round" fill="none">
+<path d="M166 146C148 172 136 186 116 190"/><path d="M178 154C174 184 166 198 150 208"/><path d="M194 158C196 188 190 204 180 216"/><path d="M208 158C212 188 220 204 232 214"/><path d="M222 154C230 182 242 196 258 204"/><path d="M234 146C254 168 266 180 286 182"/>
+</g>
+<g fill="#ffc9bd"><circle cx="128" cy="186" r="3"/><circle cx="160" cy="200" r="3"/><circle cx="186" cy="206" r="3"/><circle cx="226" cy="204" r="3"/><circle cx="248" cy="196" r="3"/><circle cx="274" cy="180" r="3"/></g>
+<ellipse cx="200" cy="108" rx="58" ry="54" fill="#ff6f59"/>
+<ellipse cx="220" cy="140" rx="74" ry="36" fill="#e9533e" clip-path="url(#hc)"/>
+<ellipse cx="178" cy="80" rx="24" ry="12" fill="#fff" opacity=".38" transform="rotate(-24 178 80)"/>
+<circle cx="178" cy="110" r="13" fill="#fff"/><circle cx="222" cy="110" r="13" fill="#fff"/>
+<circle cx="181" cy="113" r="7" fill="#10263d"/><circle cx="225" cy="113" r="7" fill="#10263d"/>
+<circle cx="184" cy="109" r="2.6" fill="#fff"/><circle cx="228" cy="109" r="2.6" fill="#fff"/>
+<ellipse cx="163" cy="130" rx="8" ry="5" fill="#ffa3b4"/><ellipse cx="237" cy="130" rx="8" ry="5" fill="#ffa3b4"/>
+<path d="M188 132q12 12 24 0" stroke="#10263d" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+<ellipse cx="330" cy="214" rx="30" ry="9" fill="#ff93ae"/>
+<circle cx="330" cy="205" r="10" fill="url(#pg)"/>
+<path d="M300 210Q314 176 358 192Z" fill="#ffc2d1"/>
+<g fill="none" stroke="#fff" stroke-width="2" opacity=".8"><circle cx="262" cy="70" r="7"/><circle cx="272" cy="48" r="4.5"/><circle cx="266" cy="30" r="3"/><circle cx="130" cy="120" r="5"/><circle cx="138" cy="100" r="3"/></g>
+</svg>
+<h1>IQ-тест для 7 років</h1>
+<p class="lead">Морська експедиція: 21 загадка про рибок, фігурки й числа. Обирай відповідь, яка здається правильною. Якщо не знаєш, натискай «Не знаю»: так теж можна.</p>
+<button class="big" id="go">Почати експедицію</button>
+<p class="note">Для дорослих: 21 завдання, 10–15 хвилин. Сядьте поруч, за потреби прочитайте питання вголос, але не підказуйте. Дитина не бачить, де помилилась; розбір по розділах буде в кінці.</p>
+<p class="note" id="prev" hidden></p>
+</section>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cnt{font-weight:800;font-size:16px;color:#d9f4ff}
+.chip{background:var(--sun);color:#4a3500;font-weight:800;border-radius:999px;padding:4px 14px;font-size:15px}
+.pearls{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 4px}
+.pearls i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.2)}
+.pearls i.on{background:radial-gradient(circle at 35% 35%,#fff,#fdf0dc 60%,#e2c08a)}
+.pearls i.now{box-shadow:0 0 0 2px #fff}
+.qrow{display:flex;gap:12px;align-items:flex-start;margin:12px 0 16px}
+#qt{font:800 clamp(22px,4.8vw,28px)/1.25 Nunito,system-ui,sans-serif;margin:0;flex:1}
+.say{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.card{background:var(--foam);color:var(--ink);border-radius:26px;padding:18px;min-height:120px;display:grid;place-items:center;gap:12px;box-shadow:0 8px 0 rgba(3,30,58,.4)}
+.timer{height:12px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:18px}
+.timer b{display:block;height:100%;width:100%;background:var(--sun)}
+.opts{display:grid;gap:12px;margin-top:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.tx{grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.opts.o4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.opt{background:#fff;color:var(--ink);border:0;border-radius:22px;min-height:100px;padding:10px 8px;display:grid;place-items:center;align-content:center;gap:2px;box-shadow:0 6px 0 #9fd3e8;font-weight:900;font-size:36px;line-height:1.1;transition:transform .12s,background .12s}
+.opt:active{transform:translateY(3px)}
+.opt.pick{background:var(--sun);box-shadow:0 6px 0 #d4a600}
+.opt.tl{font-size:20px;font-weight:800;min-height:68px;padding:12px 18px}
+.opt small{font-size:15px;font-weight:800}
+.skip{display:block;margin:18px auto 0;background:rgba(255,255,255,.14);border:0;border-radius:999px;color:#fff;font-weight:800;min-height:48px;padding:10px 24px}
+.emo{display:inline-block;font-size:46px;line-height:1.1}
+.xl{font-size:88px}
+.sil{filter:brightness(0);opacity:.85}
+.shp{width:64px;height:64px;display:block}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
+.seq{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.seq>span{width:clamp(38px,11.5vw,60px);height:clamp(38px,11.5vw,60px);display:grid;place-items:center}
+.seq .emo{font-size:clamp(30px,9vw,46px)}
+.seq .shp{width:100%;height:100%}
+.seq.lg>span{width:clamp(54px,17vw,80px);height:clamp(54px,17vw,80px)}
+.seq.lg .emo{font-size:clamp(42px,13vw,62px)}
+.q{border:3px dashed #7ab8d4;border-radius:14px;font-weight:900;font-size:28px;color:#3b7aa0}
+.mx{display:grid;gap:8px}
+.mx>div{width:clamp(66px,19vw,92px);aspect-ratio:1;background:#fff;border:2px solid #cfeaf5;border-radius:14px;display:grid;place-items:center}
+.mx>div.q{background:transparent;border:3px dashed #7ab8d4}
+.mx .shp{width:72%;height:72%}
+.many{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px;width:100%;height:100%;padding:6px}
+.many svg,.mx .many svg,.opt .many svg{width:clamp(20px,6vw,28px);height:clamp(20px,6vw,28px)}
+.mx>div{overflow:hidden}
+.opt .many{width:76px;height:76px}
+.opt .emo{font-size:54px}
+.card>.shp{width:120px;height:120px}
+.opt .shp{width:72px;height:72px}
+.mg{width:180px;height:180px;display:block}
+.opt .mg{width:84px;height:84px}
+.pair{font-size:26px;font-weight:800;display:flex;gap:10px;align-items:center}
+.eq{display:flex;gap:10px;align-items:center;font-size:40px;font-weight:900}
+.eq .q{width:54px;height:54px;display:grid;place-items:center}
+.fishes{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.fishes span{font-size:clamp(38px,11vw,54px)}
+.fishes span:nth-child(2n){transform:translateY(-14px)}
+.fishes span:nth-child(3n){transform:translateY(10px) scaleX(-1)}
+.mirror{width:14px;height:96px;border-radius:7px;background:linear-gradient(90deg,#a9cfe0,#fff,#8fbad0);box-shadow:0 0 0 2px #cfe6f0}
+.nm{font-size:30px}
+.gone{margin:0;font-size:20px;font-weight:800;color:var(--mute)}
+</style>
+<section id="quiz" hidden>
+<div class="top"><span class="cnt" id="cnt"></span><span class="chip" id="chip"></span></div>
+<div class="pearls" id="pearls" aria-hidden="true"></div>
+<div class="qrow">
+<h2 id="qt" aria-live="polite"></h2>
+<button class="say" id="say" type="button" aria-label="Прочитати питання вголос" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+</div>
+<div class="card" id="card"></div>
+<div class="timer" id="timer" hidden><b></b></div>
+<div class="opts" id="opts"></div>
+<button class="skip" id="skip" type="button">Не знаю</button>
+</section>
+
+<style>
+#done{display:grid;gap:20px}
+.res{background:var(--pearl);color:var(--ink);border-radius:28px;padding:22px clamp(16px,4vw,28px);box-shadow:0 8px 0 rgba(3,30,58,.4)}
+.rtop{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.rtop svg{width:110px;height:auto;flex:none}
+.rl{margin:0;font-weight:800;color:var(--mute)}
+.score{font:900 clamp(60px,15vw,92px)/1 Nunito,system-ui,sans-serif;color:var(--coral)}
+.score small{font-size:.32em;color:var(--ink);font-weight:800}
+.msg{font:900 clamp(24px,5vw,32px)/1.15 Nunito,system-ui,sans-serif;margin:4px 0 0}
+.doms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.dom{background:#fff;border-radius:16px;padding:10px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stars{color:#ffae00;font-size:22px;letter-spacing:1px;white-space:nowrap}
+.stars span{color:#dbe5ec}
+.par{background:#fff;color:var(--ink);border-radius:28px;padding:22px clamp(16px,4vw,28px)}
+.par h2{font:900 clamp(28px,6vw,36px)/1.05 Nunito,system-ui,sans-serif;margin:0 0 10px}
+.par h3{font-size:20px;margin:22px 0 6px}
+.par p{margin:8px 0;max-width:62ch}
+.kpi{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 10px}
+.kpi div{font-weight:800;color:var(--mute)}
+.kpi b{display:block;font-size:30px;color:var(--ink);line-height:1.1}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,160px) 56px;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid #e3eef4}
+.bar span{display:block;color:var(--mute);font-size:15px;line-height:1.35}
+.bt{height:14px;border-radius:9px;background:#e6f2f7;overflow:hidden}
+.bt i{display:block;height:100%;background:var(--coral);border-radius:9px}
+.bn{font-weight:900;text-align:right;white-space:nowrap}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) auto}.bt{grid-column:1/-1;grid-row:2}}
+.rev{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 24px}
+.rev li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:0 6px;padding:10px 0;border-bottom:1px solid #eef4f7;font-size:15px;line-height:1.4}
+.rev li>b{color:var(--mute)}
+.rev small{display:block;color:var(--mute);font-weight:800}
+.rev .y{color:#13804f;font-weight:800}
+.rev .n{color:#c0392b;font-weight:800}
+.rev i{font-style:normal;color:var(--mute);display:block}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.ghost{background:#e9f5fa;color:var(--ink);border:0;border-radius:999px;min-height:56px;padding:12px 24px;font-weight:800}
+</style>
+<section id="done" hidden>
+<div class="res">
+<div class="rtop">
+<svg viewBox="0 0 120 90" aria-hidden="true"><defs><radialGradient id="pg2" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fdf0dc"/><stop offset="1" stop-color="#e2c08a"/></radialGradient></defs><path d="M10 52q50 40 100 0z" fill="#ff93ae"/><path d="M14 50Q20 4 104 30Z" fill="#ffc2d1"/><path d="M30 46Q40 22 60 16M48 47Q58 26 82 22" stroke="#ff93ae" stroke-width="3" fill="none"/><circle cx="60" cy="52" r="16" fill="url(#pg2)"/></svg>
+<div><p class="rl">Перлин у скарбничці</p><div class="score" id="score"></div></div>
+</div>
+<p class="msg" id="msg"></p>
+<div class="doms" id="doms"></div>
+</div>
+
+<div class="par">
+<h2>Для батьків</h2>
+<div class="kpi" id="kpi"></div>
+<p id="sw"></p>
+<h3>Результат по розділах</h3>
+<div id="bars"></div>
+<h3>Чому тут немає IQ-бала</h3>
+<p>IQ рахують, порівнюючи результат дитини з нормами, зібраними на тисячах однолітків, за стандартизованою методикою (наприклад, WISC-V), і проводить її психолог. Цей тест таких норм не має. Він показує інше: які типи завдань даються дитині легко, а де помилок більше. Типи завдань ті самі, що в дитячих тестах інтелекту; у кожному розділі 3 завдання, від легкого до складного.</p>
+<p id="prev2" hidden></p>
+<h3>Усі відповіді</h3>
+<p style="color:var(--mute);font-size:15px">Клітинки в завданні 18 рахуються зліва направо, зверху вниз.</p>
+<ol class="rev" id="rev"></ol>
+<div class="acts"><button class="big" id="again" type="button">Пройти ще раз</button><button class="ghost" id="copy" type="button">Скопіювати результат</button></div>
+</div>
+</section>
+
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const COL={r:'#ff4f5a',b:'#2f80ed',y:'#ffbe0b',p:'#9b5de5'};
+const STAR=(()=>{const p=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?17:40;p.push((50+r*Math.cos(a)).toFixed(1)+','+(54+r*Math.sin(a)).toFixed(1))}return p.join(' ')})();
+const body=(k,c)=>{const f=COL[c];
+  if(k==='c')return `<circle cx="50" cy="50" r="35" fill="${f}"/>`;
+  if(k==='s')return `<rect x="17" y="17" width="66" height="66" rx="9" fill="${f}"/>`;
+  if(k==='t')return `<path d="M50 17 86 80H14Z" fill="${f}" stroke="${f}" stroke-width="8" stroke-linejoin="round"/>`;
+  if(k==='st')return `<polygon points="${STAR}" fill="${f}" stroke="${f}" stroke-width="4" stroke-linejoin="round"/>`;
+  if(k==='h')return `<path d="M50 85C20 64 9 46 17 31 25 17 44 17 50 32 56 17 75 17 83 31 91 46 80 64 50 85Z" fill="${f}"/>`;
+  if(k==='ar')return `<path d="M50 10 84 48H62V90H38V48H16Z" fill="${f}" stroke="${f}" stroke-width="4" stroke-linejoin="round"/>`;
+  return '';};
+const sh=(k,c,tf='')=>`<svg class="shp" viewBox="0 0 100 100" aria-hidden="true"><g transform="${tf}">${body(k,c)}</g></svg>`;
+const many=(k,c,n)=>`<div class="many">${Array(n).fill(sh(k,c)).join('')}</div>`;
+const E=(e,cls='',tf='')=>`<span class="emo ${cls}"${tf?` style="transform:${tf}"`:''}>${e}</span>`;
+const seq=(a,cls='')=>`<div class="seq ${cls}">${a.map(x=>x==='?'?'<span class="q">?</span>':`<span>${x}</span>`).join('')}</div>`;
+const mx=(n,a)=>`<div class="mx" style="grid-template-columns:repeat(${n},auto)">${a.map(x=>x==='?'?'<div class="q">?</div>':`<div>${x}</div>`).join('')}</div>`;
+const mg=cells=>{let s='';for(let i=0;i<9;i++){s+=`<rect x="${5+(i%3)*31}" y="${5+Math.floor(i/3)*31}" width="28" height="28" rx="6" fill="${cells.includes(i)?'#ffbe0b':'#d3eaf4'}"/>`}return `<svg class="mg" viewBox="0 0 100 100" aria-hidden="true">${s}</svg>`};
+const L=tf=>`<svg class="shp" viewBox="0 0 100 100" aria-hidden="true"><g transform="${tf}">${[[0,0],[0,1],[0,2],[1,2]].map(([x,y])=>`<rect x="${26+x*24}" y="${14+y*24}" width="23" height="23" rx="4" fill="#2f80ed"/>`).join('')}</g></svg>`;
+const O=(h,t,c='')=>({h,t,c});
+const OE=(e,t,cap)=>O(E(e)+(cap?`<small>${t}</small>`:''),`${e} ${t}`);
+const OT=t=>O(t,t,'tl');
+const ON=n=>O(String(n),String(n));
+const R='rotate(90 50 50)',M='translate(100 0) scale(-1 1)';
+
+const DOM={
+  seq:['Закономірності','Бачити правило в ряду й продовжувати його'],
+  odd:['Зайве','Групувати предмети за спільною ознакою'],
+  num:['Числа','Рахунок і задачі на кількість'],
+  mem:['Пам’ять','Утримувати в голові побачене кілька секунд'],
+  spc:['Простір','Уявляти фігуру повернутою чи в дзеркалі'],
+  mat:['Матриці','Знаходити правило в таблиці фігур, як у тесті Равена'],
+  log:['Логіка','Робити висновки з того, що сказано словами']
+};
+
+const QS=[
+/* 1 — легкі */
+{d:'seq',lv:1,q:'Хто буде наступним?',show:seq([E('🐟'),E('🐙'),E('🐟'),E('🐙'),E('🐟'),'?']),o:[OE('🐙','восьминіг'),OE('🐟','рибка'),OE('🦀','краб')],a:0},
+{d:'odd',lv:1,q:'Хто тут зайвий?',o:[OE('🐟','рибка'),OE('🐠','рибка-клоун'),OE('🐡','риба-їжак'),OE('🐈','кіт')],a:3},
+{d:'num',lv:1,q:'Скільки рибок у зграйці?',show:'<div class="fishes"><span>🐠</span><span>🐠</span><span>🐠</span><span>🐠</span><span>🐠</span></div>',o:[ON(4),ON(5),ON(6)],a:1},
+{d:'mem',lv:1,mem:4000,mt:'Подивись уважно і запам’ятай, хто тут є!',q:'Хто був на картинці?',show:seq([E('🐙'),E('🐢'),E('🦀')],'lg'),o:[OE('🐬','дельфін'),OE('🐢','черепаха'),OE('🐳','кит')],a:1},
+{d:'spc',lv:1,q:'Чия це тінь?',show:E('🦀','xl sil'),o:[OE('🐙','восьминіг'),OE('🦀','краб'),OE('🐢','черепаха')],a:1},
+{d:'mat',lv:1,q:'Яка фігурка сховалася за знаком питання?',show:mx(2,[sh('c','b'),sh('s','b'),sh('c','r'),'?']),o:[O(sh('s','r'),'червоний квадрат'),O(sh('s','b'),'синій квадрат'),O(sh('c','r'),'червоне коло'),O(sh('t','r'),'червоний трикутник')],a:0},
+{d:'log',lv:1,q:'Пташка живе в гнізді. А де живе бджілка?',show:`<div class="pair">${E('🐦')} → гніздо</div><div class="pair">${E('🐝')} → ?</div>`,o:[OT('у норі'),OT('у вулику'),OT('у будці')],a:1,tx:1},
+/* 2 — середні */
+{d:'seq',lv:2,q:'Куди дивитиметься наступна стрілка?',show:seq([0,90,180,270,0].map(g=>sh('ar','b',`rotate(${g} 50 50)`)).concat('?')),o:[O(sh('ar','b','rotate(270 50 50)'),'стрілка вліво'),O(sh('ar','b','rotate(90 50 50)'),'стрілка вправо'),O(sh('ar','b','rotate(180 50 50)'),'стрілка вниз')],a:1},
+{d:'odd',lv:2,q:'Що тут зайве?',o:[OE('🍎','яблуко'),OE('🍌','банан'),OE('🥕','морква'),OE('🍐','груша')],a:2},
+{d:'num',lv:2,q:'На камені сиділо 6 чайок. 2 полетіли, а потім прилетіли ще 3. Скільки чайок тепер на камені?',o:[ON(5),ON(7),ON(9)],a:1},
+{d:'mem',lv:2,mem:5000,mt:'Запам’ятай, хто за ким пливе!',q:'Хто плив другим?',show:seq([E('🐳'),E('🐠'),E('🦑'),E('🐚')],'lg'),o:[OE('🐳','кит'),OE('🐠','рибка'),OE('🦑','кальмар'),OE('🐚','мушля')],a:1},
+{d:'spc',lv:2,q:'Якою рибка буде в дзеркалі?',show:`<div class="row">${E('🐠','xl')}<span class="mirror" aria-label="дзеркало"></span></div>`,o:[O(E('🐠'),'така сама рибка'),O(E('🐠','','scaleY(-1)'),'рибка догори дриґом'),O(E('🐠','','scaleX(-1)'),'рибка дивиться в інший бік')],a:2},
+{d:'mat',lv:2,q:'Що має бути замість знака питання?',show:mx(3,[many('st','y',1),many('st','y',2),many('st','y',3),many('h','r',1),many('h','r',2),many('h','r',3),many('c','b',1),many('c','b',2),'?']),o:[O(many('c','b',2),'два сині кола'),O(many('h','r',3),'три червоні серця'),O(many('c','b',3),'три сині кола'),O(many('c','b',4),'чотири сині кола')],a:2},
+{d:'log',lv:2,q:'Кит більший за дельфіна. Дельфін більший за рибку. Хто найменший?',o:[OE('🐋','кит',1),OE('🐬','дельфін',1),OE('🐟','рибка',1)],a:2},
+/* 3 — складні */
+{d:'seq',lv:3,q:'Яка фігурка буде наступною?',show:seq([sh('c','r'),sh('s','b'),sh('c','y'),sh('s','r'),sh('c','b'),'?']),o:[O(sh('c','y'),'жовте коло'),O(sh('s','r'),'червоний квадрат'),O(sh('s','y'),'жовтий квадрат'),O(sh('s','b'),'синій квадрат')],a:2},
+{d:'odd',lv:3,q:'Яке число зайве?',o:[ON(2),ON(4),ON(7),ON(8)],a:2},
+{d:'num',lv:3,q:'Один кавун важить як 3 яблука. Скільки яблук важать як 2 кавуни?',show:'<div class="eq"><span>🍉</span><span>=</span><span>🍎🍎🍎</span></div><div class="eq"><span>🍉🍉</span><span>=</span><span class="q">?</span></div>',o:[ON(3),ON(5),ON(6)],a:2},
+{d:'mem',lv:3,mem:5000,mt:'Запам’ятай, які клітинки жовті!',q:'Де були жовті клітинки?',show:mg([1,3,8]),o:[O(mg([1,5,8]),'клітинки 2, 6, 9'),O(mg([1,3,8]),'клітинки 2, 4, 9'),O(mg([1,3,6]),'клітинки 2, 4, 7')],a:1},
+{d:'spc',lv:3,q:'Яка фігура — це та сама, тільки повернута?',show:L(''),o:[O(L(M),'віддзеркалена'),O(L(R),'повернута'),O(L(R+' '+M),'віддзеркалена й повернута')],a:1},
+{d:'mat',lv:3,q:'Яка фігурка пропущена?',show:mx(3,[sh('c','r'),sh('s','r'),sh('t','r'),sh('s','b'),sh('t','b'),sh('c','b'),sh('t','p'),sh('c','p'),'?']),o:[O(sh('c','p'),'фіолетове коло'),O(sh('s','b'),'синій квадрат'),O(sh('t','p'),'фіолетовий трикутник'),O(sh('s','p'),'фіолетовий квадрат')],a:3},
+{d:'log',lv:3,q:'Усі краби мають клешні. Кузя — краб. Що точно правда?',show:`<div class="row">${E('🦀','xl')}<b class="nm">Кузя</b></div>`,o:[OT('Кузя червоний'),OT('У Кузі є клешні'),OT('Кузя великий')],a:1,tx:1}
+];
+
+const LS='iq7-sea-v1';
+const S={scr:'intro',i:0,ph:'',ans:[],t:[],ord:[],saved:0,lock:false};
+let t0=0,memT=0,UK=null;
+
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const hist=()=>{try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return []}};
+const today=()=>new Date().toLocaleDateString('uk-UA',{day:'numeric',month:'long'});
+
+const findV=()=>{try{UK=speechSynthesis.getVoices().find(v=>/^uk/i.test(v.lang))||null}catch(e){UK=null}$('say').hidden=!UK};
+if('speechSynthesis' in window){findV();try{speechSynthesis.addEventListener('voiceschanged',findV)}catch(e){}}
+const say=t=>{if(!UK)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=UK;u.lang=UK.lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+
+const show=scr=>{S.scr=scr;for(const id of['intro','quiz','done'])$(id).hidden=id!==scr;window.scrollTo(0,0)};
+
+function render(){
+  const Q=QS[S.i],card=$('card'),op=$('opts'),tm=$('timer');
+  clearTimeout(memT);
+  $('cnt').textContent=`Загадка ${S.i+1} з ${QS.length}`;
+  $('chip').textContent=`${DOM[Q.d][0]} · ${Q.lv} з 3`;
+  $('pearls').innerHTML=QS.map((_,k)=>`<i class="${k<S.i?'on':k===S.i?'now':''}"></i>`).join('');
+  if(Q.mem&&S.ph!=='ask'){
+    $('qt').textContent=Q.mt;
+    card.innerHTML=Q.show;card.hidden=false;
+    op.innerHTML='';op.className='opts';$('skip').hidden=true;tm.hidden=false;
+    const b=tm.firstElementChild;b.style.transition='none';b.style.width='100%';void b.offsetWidth;
+    b.style.transition=`width ${Q.mem}ms linear`;b.style.width='0%';
+    memT=setTimeout(()=>{S.ph='ask';render()},Q.mem);
+    return;
+  }
+  tm.hidden=true;$('skip').hidden=false;
+  $('qt').textContent=Q.q;
+  if(Q.mem){card.innerHTML='<p class="gone">Картинка сховалася</p>';card.hidden=false}
+  else if(Q.show){card.innerHTML=Q.show;card.hidden=false}
+  else{card.innerHTML='';card.hidden=true}
+  const ord=S.ord[S.i]||(S.ord[S.i]=shuffle(Q.o.map((_,k)=>k)));
+  op.className='opts '+(Q.tx?'tx':Q.o.length===4?'o4':'');
+  op.innerHTML=ord.map(k=>`<button class="opt ${Q.o[k].c}" type="button" data-k="${k}" aria-label="${Q.o[k].t}">${Q.o[k].h}</button>`).join('');
+  S.lock=false;t0=performance.now();
+}
+
+function answer(k,btn){
+  if(S.lock)return;S.lock=true;
+  if(btn)btn.classList.add('pick');
+  S.ans[S.i]=k;S.t[S.i]=Math.round((performance.now()-t0)/100)/10;
+  try{speechSynthesis.cancel()}catch(e){}
+  setTimeout(()=>{S.i++;S.ph='';if(S.i>=QS.length)finish();else render()},btn?450:150);
+}
+
+function finish(){
+  const ok=QS.map((Q,k)=>S.ans[k]===Q.a);
+  const sc=ok.filter(Boolean).length;
+  const dom={};for(const d in DOM)dom[d]=0;
+  QS.forEach((Q,k)=>{if(ok[k])dom[Q.d]++});
+  let h=hist();
+  if(!S.saved){h.push({d:today(),s:sc,dom});h=h.slice(-10);try{localStorage.setItem(LS,JSON.stringify(h))}catch(e){}S.saved=1}
+  show('done');
+
+  $('score').innerHTML=`${sc}<small> з ${QS.length}</small>`;
+  $('msg').textContent=sc>=18?'Справжній капітан глибин!':sc>=13?'Чудова експедиція!':sc>=8?'Гарне занурення!':'Дякуємо за сміливість! Море ще чекає.';
+  $('doms').innerHTML=Object.keys(DOM).map(d=>`<div class="dom">${DOM[d][0]}<span class="stars" aria-label="${dom[d]} з 3">${'★'.repeat(dom[d])}<span>${'★'.repeat(3-dom[d])}</span></span></div>`).join('');
+
+  const tot=S.t.reduce((a,b)=>a+(b||0),0),mm=Math.floor(tot/60),ss=Math.round(tot%60);
+  const skip=S.ans.filter(a=>a<0).length;
+  $('kpi').innerHTML=`<div><b>${sc} з ${QS.length}</b>правильних відповідей</div><div><b>${mm} хв ${ss} с</b>час на відповіді</div><div><b>${skip}</b>разів «Не знаю»</div>`;
+  const best=Object.keys(DOM).filter(d=>dom[d]===3).map(d=>DOM[d][0]);
+  const low=Object.keys(DOM).filter(d=>dom[d]<=1).map(d=>`${DOM[d][0]} (${dom[d]} з 3)`);
+  $('sw').textContent=[best.length?`Без жодної помилки: ${best.join(', ')}.`:'',low.length?`Найбільше помилок: ${low.join(', ')}.`:''].filter(Boolean).join(' ');
+  $('sw').hidden=!$('sw').textContent;
+  $('bars').innerHTML=Object.keys(DOM).map(d=>`<div class="bar"><div><b>${DOM[d][0]}</b><span>${DOM[d][1]}</span></div><div class="bt"><i style="width:${Math.round(dom[d]/3*100)}%"></i></div><b class="bn">${dom[d]} з 3</b></div>`).join('');
+  $('rev').innerHTML=QS.map((Q,k)=>{const a=S.ans[k],txt=a==null||a<0?'Не знаю':Q.o[a].t;return `<li><b>${k+1}</b><div><small>${DOM[Q.d][0]} · ${Q.lv} з 3</small>${Q.q}<span class="${ok[k]?'y':'n'}" style="display:block">${ok[k]?'✓':'✗'} ${txt}</span>${ok[k]?'':`<i>Правильна: ${Q.o[Q.a].t}</i>`}</div></li>`}).join('');
+  const p=h.length>1?h[h.length-2]:null;
+  $('prev2').hidden=!p;if(p)$('prev2').textContent=`Попередня спроба (${p.d}): ${p.s} з ${QS.length}.`;
+
+  $('copy').onclick=()=>{
+    const txt=`IQ-тест для 7 років, ${today()}\nПравильних відповідей: ${sc} з ${QS.length}\nЧас: ${mm} хв ${ss} с\n`+Object.keys(DOM).map(d=>`${DOM[d][0]}: ${dom[d]} з 3`).join('\n');
+    try{navigator.clipboard.writeText(txt).then(()=>$('copy').textContent='Скопійовано',()=>$('copy').textContent='Не вдалося скопіювати')}catch(e){$('copy').textContent='Не вдалося скопіювати'}
+  };
+}
+
+const start=()=>{Object.assign(S,{i:0,ph:'',ans:[],t:[],ord:[],saved:0,lock:false});$('copy').textContent='Скопіювати результат';show('quiz');render()};
+
+$('go').addEventListener('click',start);
+$('again').addEventListener('click',start);
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.k,b)});
+$('skip').addEventListener('click',()=>answer(-1,null));
+$('say').addEventListener('click',()=>{const Q=QS[S.i];say(Q.mem&&S.ph!=='ask'?Q.mt:Q.q)});
+
+const H=window.claude?.hot;
+H?.snapshot?.(()=>({scr:S.scr,i:S.i,ans:S.ans,t:S.t,ord:S.ord,saved:S.saved}));
+const boot=d=>{
+  const p=hist().slice(-1)[0];
+  if(p){$('prev').hidden=false;$('prev').textContent=`Минулого разу (${p.d}): ${p.s} з ${QS.length} правильних.`}
+  if(d&&d.scr==='quiz'&&d.i<QS.length){Object.assign(S,d,{ph:'',lock:false});show('quiz');render()}
+  else if(d&&d.scr==='done'){Object.assign(S,d);finish()}
+  else show('intro');
+};
+H?.ready?H.ready(boot):boot(H?.data??{});
+}
+</script>
+</body>
+</html>
