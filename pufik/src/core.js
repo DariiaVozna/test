@@ -41,6 +41,7 @@ function noise(t, d, f, v) { if (!S.sound || !AC) return; const n = Math.floor(A
 const SOUNDS = {
   tap: () => tone(620, 0, 0.07, 'triangle', 0.12), hop: () => tone(300, 0, 0.14, 'sine', 0.16, 560), jump: () => tone(340, 0, 0.18, 'triangle', 0.14, 720), spring: () => tone(260, 0, 0.32, 'triangle', 0.2, 1100),
   star: () => { tone(988, 0, 0.1, 'triangle', 0.13); tone(1319, 0.06, 0.18, 'triangle', 0.13); }, big: () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * 0.07, 0.3, 'triangle', 0.16)),
+  throw: () => { noise(0, 0.12, 1700, 0.22); tone(520, 0, 0.12, 'sine', 0.1, 300); }, bonk: () => { tone(720, 0, 0.08, 'triangle', 0.18, 360); tone(980, 0.08, 0.16, 'triangle', 0.13); },
   win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.35, 'triangle', 0.17)), munch: () => { for (let i = 0; i < 3; i++) noise(i * 0.17, 0.09, 900, 0.5); }, nope: () => { tone(240, 0, 0.12, 'sine', 0.18); tone(190, 0.12, 0.18, 'sine', 0.18); },
   purr: () => { for (let i = 0; i < 5; i++) tone(92 + i % 2 * 8, i * 0.05, 0.06, 'triangle', 0.22); }, giggle: () => [700, 880, 760, 960].forEach((f, i) => tone(f, i * 0.07, 0.07, 'sine', 0.13)), pop: () => tone(500, 0, 0.06, 'sine', 0.14, 1200),
   water: () => noise(0, 0.25, 2400, 0.16), duck: () => { tone(620, 0, 0.09, 'sawtooth', 0.07, 420); tone(560, 0.12, 0.1, 'sawtooth', 0.07, 380); }, ouch: () => tone(500, 0, 0.2, 'triangle', 0.15, 200), splash: () => { noise(0, 0.35, 900, 0.4); tone(400, 0.1, 0.4, 'sine', 0.12, 900); }, yawn: () => tone(420, 0, 0.7, 'sine', 0.13, 210),
